@@ -18,7 +18,7 @@
       "upTo": "1.1"
     }
   ],
-  "serial": 20,
+  "serial": 21,
   "sources": {
     "jenny.come-sto": {
       "2.3": {
@@ -66,6 +66,13 @@
       "1.3": {
         "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
         "path": "catalog/jenny.come-sto/parts/jenny.seduta",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      }
+    },
+    "jenny.study-together": {
+      "1.0": {
+        "commit": "cf3d87a9c53940a92a7e541ab890bf236099dd25",
+        "path": "catalog/jenny.study-together",
         "repo": "https://github.com/flagdizero/jenny-store"
       }
     },
@@ -145,6 +152,9 @@
     "jenny.spese-viaggio": {
       "1.0": "7546b35c36f30578da2164413161a32d6b01693c45742046c5501ed4d2dd9e8d",
       "1.1": "044a0ba91b0551546c5646ed95f7f62a8469e8bafd186b9d0535caf9c72f0e2a"
+    },
+    "jenny.study-together": {
+      "1.0": "fc014776969722119b327e3401ce421c02f7e8f5d1d2f9206f27a10393b994ca"
     },
     "jenny.tedesco": {
       "1.12": "ffa4bd7c701339d974b71e54e4d52163c655088f50c84de125cacbc71389ab98",
