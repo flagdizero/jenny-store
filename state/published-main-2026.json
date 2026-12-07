@@ -18,7 +18,7 @@
       "upTo": "1.1"
     }
   ],
-  "serial": 21,
+  "serial": 22,
   "sources": {
     "jenny.come-sto": {
       "2.3": {
@@ -72,6 +72,11 @@
     "jenny.study-together": {
       "1.0": {
         "commit": "cf3d87a9c53940a92a7e541ab890bf236099dd25",
+        "path": "catalog/jenny.study-together",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
+      "1.1": {
+        "commit": "b71c3b151e54f3b96954056464474d5bad406ccb",
         "path": "catalog/jenny.study-together",
         "repo": "https://github.com/flagdizero/jenny-store"
       }
@@ -154,7 +159,8 @@
       "1.1": "044a0ba91b0551546c5646ed95f7f62a8469e8bafd186b9d0535caf9c72f0e2a"
     },
     "jenny.study-together": {
-      "1.0": "fc014776969722119b327e3401ce421c02f7e8f5d1d2f9206f27a10393b994ca"
+      "1.0": "fc014776969722119b327e3401ce421c02f7e8f5d1d2f9206f27a10393b994ca",
+      "1.1": "031322a3d781782518b59cdb3e0360d88bee7a7f88cb07a9897e1f5dd3b876cb"
     },
     "jenny.tedesco": {
       "1.12": "ffa4bd7c701339d974b71e54e4d52163c655088f50c84de125cacbc71389ab98",

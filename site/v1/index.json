@@ -1856,15 +1856,15 @@
     },
     {
       "cover": {
-        "sha256": "86bdbebe93d4a82f4fcb1c0477bf604e5c0d5f757294d7a0899a26075c9bb2f0",
-        "size": 598,
-        "url": "c/86bdbebe93d4a82f4fcb1c0477bf604e5c0d5f757294d7a0899a26075c9bb2f0.svg"
+        "sha256": "602f36a2c762a405f0d323207dd66912c7db92daadcae4a413004640e935e273",
+        "size": 2523,
+        "url": "c/602f36a2c762a405f0d323207dd66912c7db92daadcae4a413004640e935e273.svg"
       },
       "hasCode": true,
       "icon": {
-        "sha256": "7b17efd536ef01b07282853894d6d98bab7dc09eb2c483527438d2b361fe8ac7",
-        "size": 268,
-        "url": "c/7b17efd536ef01b07282853894d6d98bab7dc09eb2c483527438d2b361fe8ac7.svg"
+        "sha256": "a10567691dddbfa632340dff14c8b351c7d91b6840d91866e222d39fb10bef35",
+        "size": 2107,
+        "url": "c/a10567691dddbfa632340dff14c8b351c7d91b6840d91866e222d39fb10bef35.svg"
       },
       "id": "jenny.study-together",
       "kind": "app",
@@ -1922,7 +1922,7 @@
           "en": "Study together",
           "it": "Studiamo insieme"
         },
-        "version": "1.0"
+        "version": "1.1"
       },
       "minJenny": 21,
       "outline": {
@@ -2539,15 +2539,15 @@
         "hasCode": true,
         "lives": "notebook"
       },
-      "sha256": "fc014776969722119b327e3401ce421c02f7e8f5d1d2f9206f27a10393b994ca",
-      "size": 18707,
+      "sha256": "031322a3d781782518b59cdb3e0360d88bee7a7f88cb07a9897e1f5dd3b876cb",
+      "size": 21760,
       "source": {
-        "commit": "cf3d87a9c53940a92a7e541ab890bf236099dd25",
+        "commit": "b71c3b151e54f3b96954056464474d5bad406ccb",
         "path": "catalog/jenny.study-together",
         "repo": "https://github.com/flagdizero/jenny-store"
       },
-      "url": "p/jenny.study-together/1.0.jenny",
-      "version": "1.0"
+      "url": "p/jenny.study-together/1.1.jenny",
+      "version": "1.1"
     },
     {
       "cover": {
@@ -4341,7 +4341,7 @@
       "version": "1.0"
     }
   ],
-  "published": "2026-12-07T18:38:37Z",
+  "published": "2026-12-07T18:43:05Z",
   "retired": [
     {
       "id": "jenny.colloquio",
@@ -4360,5 +4360,5 @@
       "upTo": "1.1"
     }
   ],
-  "serial": 21
+  "serial": 22
 }
