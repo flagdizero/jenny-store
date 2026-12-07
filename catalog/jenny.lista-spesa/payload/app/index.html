@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista della spesa</title>
+  <link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+  <script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+  <style>
+    .adder { position: relative; margin: 16px 0 18px; }
+    .addbar { display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 16px;
+      background: var(--bg2); border: var(--bw) solid var(--border2); border-radius: var(--btn-radius); box-shadow: var(--sheet-shadow); }
+    .addbar:focus-within { border-color: var(--accent); }
+    .addbar input { flex: 1; min-width: 0; margin: 0; padding: 9px 0; border: 0; background: none; box-shadow: none; font-size: 16px; }
+    .addbar button { flex: none; width: 42px; height: 42px; padding: 0; display: grid; place-items: center; border: 0;
+      border-radius: calc(var(--btn-radius) - 4px); background: var(--accent); color: var(--on-accent); font-size: 21px; }
+
+    .hints { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; overflow: hidden;
+      background: var(--bg-solid); border: var(--bw) solid var(--border2); border-radius: var(--sheet-radius);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .28); }
+    .hints[hidden] { display: none; }
+    .hint { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 16px; border: 0;
+      border-radius: 0; background: var(--bg2); color: var(--text); font-size: 15px; font-weight: 500; text-align: left; }
+    .hint + .hint { border-top: 1px solid var(--border); }
+    .hint i { color: var(--text3); font-size: 17px; }
+    .hint span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .hint mark { background: none; color: var(--heading); font-weight: 700; }
+    .hint:active { transform: none; background: var(--hover-bg); }
+    .note { margin: 6px 6px 0; font-size: 12.5px; color: var(--warning); }
+
+    .house .sheet.rows { padding: 2px 14px; }
+    .row { display: flex; align-items: center; gap: 13px; min-height: 54px; cursor: pointer; }
+    .row + .row { border-top: 1px solid var(--border); }
+    .tick { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%;
+      border: 2px solid var(--border2); color: transparent; font-size: 16px; }
+    .row b { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+    .row small { flex: none; font-size: 13px; }
+    .row.done .tick { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .row.done b { color: var(--text3); text-decoration: line-through; font-weight: 500; }
+
+    .clear { display: block; margin: 10px auto 0; border: 0; background: none; color: var(--text2); font-size: 13.5px; min-height: 44px; }
+
+    .blank { display: grid; justify-items: center; gap: 6px; padding: 40px 20px; text-align: center; }
+    .blank i { width: 84px; height: 84px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--accent-subtle); color: var(--accent); font-size: 40px; margin-bottom: 8px; }
+    .blank small { font-size: 13.5px; max-width: 250px; }
+  </style>
+</head>
+<body class="house">
+  <main id="app"></main>
+  <script>
+    const STRINGS = {
+      it: { eyebrow: 'Spesa', left: (n) => n === 1 ? 'Una cosa da prendere' : `${n} cose da prendere`, none: 'Niente da comprare.',
+            all: 'Preso tutto.', add: 'Cosa manca?', addBtn: 'Aggiungi', bought: 'Presi',
+            clear: 'Svuota i presi', blank: 'Scrivilo qui sopra, oppure dillo a Jenny: «aggiungi il latte alla spesa».',
+            failed: 'Non ci sono riuscita.' },
+      en: { eyebrow: 'Shopping', left: (n) => n === 1 ? 'One thing to get' : `${n} things to get`, none: 'Nothing to buy.',
+            all: 'Got everything.', add: 'What is missing?', addBtn: 'Add', bought: 'Bought',
+            clear: 'Clear bought', blank: 'Write it above, or tell Jenny: "add milk to the shopping list".',
+            failed: 'That did not work.' },
+    };
+    const T = STRINGS[jenny.lang] || STRINGS.en;
+    document.documentElement.lang = STRINGS[jenny.lang] ? jenny.lang : 'en';
+
+    const app = document.getElementById('app');
+    let items = [];
+    let known = [];
+    let note = '';
+    let draft = '';
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+    // «Caffè» e «caffe», «Pomodori» e «pomodori»: per cercare contano le lettere, non accenti e maiuscole.
+    const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+    async function load() {
+      try {
+        const [list, seen] = await Promise.all([jenny.call('items.query'), jenny.call('known.query', { limit: 1000 })]);
+        items = list.records.slice().reverse(); // i nuovi in cima
+        known = seen.records;
+      } catch (err) {
+        app.replaceChildren(el('div', 'empty', T.failed));
+        return;
+      }
+      paint();
+    }
+
+    async function add(what) {
+      what = what.trim();
+      if (!what) return;
+      draft = '';
+      try { await jenny.call('add', { what }); note = ''; }
+      catch (err) { note = String(err.message || T.failed).replace(/^Refused:\s*/, ''); }
+      load();
+    }
+
+    // Le cose già comprate che cominciano come quel che stai scrivendo (anche dalla seconda parola),
+    // tolte quelle già da prendere; prima quelle che compri più spesso.
+    function suggest(text) {
+      const q = fold(text);
+      if (!q) return [];
+      const onList = new Set(items.filter((i) => !i.done).map((i) => fold(i.what)));
+      return known
+        .map((k) => {
+          const name = fold(k.what);
+          const at = name.startsWith(q) ? 0 : name.indexOf(' ' + q) >= 0 ? name.indexOf(' ' + q) + 1 : -1;
+          return { k, at, name };
+        })
+        .filter((s) => s.at >= 0 && s.name !== q && !onList.has(s.name))
+        .sort((a, b) => (a.at > 0) - (b.at > 0) || b.k.times - a.k.times)
+        .slice(0, 5);
+    }
+
+    function adder() {
+      const wrap = el('div', 'adder');
+      const bar = el('div', 'addbar');
+      const input = el('input');
+      input.placeholder = T.add; input.autocomplete = 'off'; input.value = draft;
+      const go = el('button'); go.type = 'button'; go.setAttribute('aria-label', T.addBtn); go.append(el('i', 'ti ti-plus'));
+      const hints = el('div', 'hints'); hints.hidden = true;
+
+      const show = () => {
+        draft = input.value;
+        const list = suggest(input.value);
+        hints.replaceChildren(...list.map(({ k, at }) => {
+          const b = el('button', 'hint'); b.type = 'button';
+          const label = el('span');
+          const len = fold(input.value).length;
+          label.append(k.what.slice(0, at), el('mark', null, k.what.slice(at, at + len)), k.what.slice(at + len));
+          b.append(el('i', 'ti ti-history'), label);
+          // pointerdown non toglie il fuoco al campo: la tastiera resta su
+          b.addEventListener('pointerdown', (e) => e.preventDefault());
+          b.addEventListener('click', () => add(k.what));
+          return b;
+        }));
+        hints.hidden = !list.length;
+      };
+      input.addEventListener('input', show);
+      input.addEventListener('focus', show);
+      input.addEventListener('blur', () => setTimeout(() => { hints.hidden = true; }, 150));
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') add(input.value);
+        if (e.key === 'Escape') hints.hidden = true;
+      });
+      go.addEventListener('pointerdown', (e) => e.preventDefault());
+      go.addEventListener('click', () => add(input.value));
+      bar.append(input, go);
+      wrap.append(bar, hints);
+      if (note) wrap.append(el('div', 'note', note));
+      return { wrap, input };
+    }
+
+    function row(item) {
+      const r = el('div', 'row' + (item.done ? ' done' : ''));
+      const tick = el('span', 'tick'); tick.append(el('i', 'ti ti-check'));
+      r.append(tick, el('b', null, item.what));
+      if (item.qty) r.append(el('small', null, item.qty));
+      r.addEventListener('click', async () => {
+        try { await jenny.call('items.update', { id: item.id, done: !item.done }); } catch (err) { /* la lista riletta dice com'è */ }
+        load();
+      });
+      return r;
+    }
+    function sheet(list) {
+      const s = el('div', 'sheet rows');
+      list.forEach((i) => s.append(row(i)));
+      return s;
+    }
+
+    function paint() {
+      const hadFocus = document.activeElement && document.activeElement.tagName === 'INPUT';
+      const todo = items.filter((i) => !i.done);
+      const done = items.filter((i) => i.done);
+      const head = el('div', 'head');
+      head.append(el('div', 'eyebrow', T.eyebrow),
+                  el('h1', null, todo.length ? T.left(todo.length) : (done.length ? T.all : T.none)));
+      const { wrap, input } = adder();
+      const parts = [head, wrap];
+      if (todo.length) parts.push(sheet(todo));
+      if (!items.length) {
+        const blank = el('div', 'blank');
+        blank.append(el('i', 'ti ti-shopping-bag'), el('small', null, T.blank));
+        parts.push(blank);
+      }
+      if (done.length) {
+        parts.push(el('div', 'lab', `${T.bought} · ${done.length}`), sheet(done));
+        const clear = el('button', 'clear', T.clear); clear.type = 'button';
+        clear.addEventListener('click', async () => {
+          try { await jenny.call('clear_bought'); } catch (err) { /* idem */ }
+          load();
+        });
+        parts.push(clear);
+      }
+      app.replaceChildren(...parts);
+      if (hadFocus) input.focus();
+    }
+
+    window.addEventListener('jenny:data-changed', load);
+    load();
+  </script>
+</body>
+</html>

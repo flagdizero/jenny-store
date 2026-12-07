@@ -1,0 +1,58 @@
+{
+  "format": 3,
+  "name": {"it": "Lista della spesa", "en": "Shopping list"},
+  "description": "The household shopping list: what to buy, ticked off as you shop. Remembers everything ever added, to suggest it again",
+  "icon": "ti-shopping-bag",
+  "data": {
+    "items": {
+      "fields": {
+        "what": {"type": "string", "minLength": 1, "description": "What to buy, in the user's words"},
+        "qty": {"type": "string", "description": "How much, free text (e.g. 2 kg, 3)"},
+        "done": {"type": "boolean", "description": "True once it is in the trolley"}
+      },
+      "required": ["what", "done"],
+      "ops": {
+        "update": "Tick an item as bought (done: true), untick it, or change its qty",
+        "delete": "Remove one item from the list, only when the user asks",
+        "query": "Everything on the list, bought or not"
+      }
+    },
+    "known": {
+      "fields": {
+        "what": {"type": "string", "minLength": 1, "description": "A thing the user has put on the list at least once"},
+        "times": {"type": "integer", "minimum": 1, "description": "How many times it went on the list"}
+      },
+      "required": ["what", "times"],
+      "ops": {
+        "query": "Everything the user has ever put on the list, with how many times: what they usually buy"
+      }
+    }
+  },
+  "functions": {
+    "add": {
+      "description": "Put one thing on the shopping list, in the user's words, and remember it for next time. Call it once per thing. Refuses a thing already on the list and not bought.",
+      "params": {
+        "what": {"type": "string", "minLength": 1, "description": "What to buy, in the user's words, without the amount"},
+        "qty": {"type": "string", "description": "How much, free text (e.g. 2 kg, 3), if the user said it"}
+      },
+      "required": ["what"],
+      "writes": ["items", "known"]
+    },
+    "clear_bought": {
+      "description": "(screen) Take off the list everything already ticked as bought.",
+      "writes": ["items"]
+    }
+  },
+  "components": [
+    {
+      "id": "lista",
+      "name": {"it": "Da comprare", "en": "To buy"},
+      "collection": "items",
+      "where": {"done": false},
+      "meta": {"count": true, "where": {"done": false}, "label": {"it": "da comprare", "en": "to buy"}},
+      "blocks": [
+        {"kind": "table", "columns": {"what": {"label": ""}, "qty": {"label": ""}}, "max": 4}
+      ]
+    }
+  ]
+}

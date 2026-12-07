@@ -18,17 +18,35 @@
       "upTo": "1.0"
     }
   ],
-  "serial": 2,
+  "serial": 21,
+  "sources": {},
   "versions": {
     "jenny.colloquio": {
       "1.0": "23f9d4d52ca2aad0d7afe4526c98a0a9d0aefff378738a13fc1f1160dea63459",
       "1.1": "ad1c0cda2410b09fd5a3ad6be57abd3f871a9ca28216a0aa297a5dea6b52cbe5"
     },
+    "jenny.come-sto": {
+      "2.3": "4d19ca75a77706ee53e66c83d82cd774de82e2e6f044a3de7c261fa31013719b"
+    },
     "jenny.conversazione": {
-      "1.3": "6d858d665f5e045b8158bb83e657b35e693ba562d4cdd85e08c307e979e2ac92"
+      "1.3": "6d858d665f5e045b8158bb83e657b35e693ba562d4cdd85e08c307e979e2ac92",
+      "1.5": "20a3e19b8db7dbbb4d43d087f5df27328856cdf906b482da43a1573819409ec3"
     },
     "jenny.corso-tedesco": {
-      "1.9": "47d934effea86528bcc67e71eb2b3535e22c1582108430965c8a1242b12e19f5"
+      "1.9": "47d934effea86528bcc67e71eb2b3535e22c1582108430965c8a1242b12e19f5",
+      "2.3": "6621b9b6dfbb7f3ea8b49b1a2262d2661b2773d529385e59d2a7cdf003ddef92"
+    },
+    "jenny.lista-spesa": {
+      "1.0": "dbdd5a016447bbc163f11b49c28b3a6119e4b263feea91bf2d524d3bafb458c0"
+    },
+    "jenny.note": {
+      "2.3": "e93800cece52227811c0c1adcffc89cbfc4b928a443e9ea70b45a5e1b120211a"
+    },
+    "jenny.prima-porta": {
+      "1.11": "e8e57efaff7cc95030a5839d1a39535d8cf01ccf6955b285d1362122787c267e"
+    },
+    "jenny.seduta": {
+      "1.3": "a86ba309b24fbfc175099bfc26566593037babdb6b33fe475d29dcf02ae2fa62"
     },
     "jenny.spese-viaggio": {
       "1.0": "7546b35c36f30578da2164413161a32d6b01693c45742046c5501ed4d2dd9e8d"
@@ -37,7 +55,8 @@
       "1.12": "ffa4bd7c701339d974b71e54e4d52163c655088f50c84de125cacbc71389ab98"
     },
     "jenny.viaggio": {
-      "1.2": "a38fccf6dd1ed10d78b50a236d57aa4081994ae17e668c4b057dc6ec7162ef63"
+      "1.2": "a38fccf6dd1ed10d78b50a236d57aa4081994ae17e668c4b057dc6ec7162ef63",
+      "2.4": "3ea3d6796ab72ef7755a40663229a08243a7c4062d91c269b657781f6c8fab41"
     }
   }
 }

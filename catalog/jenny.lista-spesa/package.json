@@ -1,0 +1,21 @@
+{
+  "id": "jenny.lista-spesa",
+  "kind": "app",
+  "version": "1.0",
+  "group": {"it": "In casa", "en": "At home"},
+  "title": {"it": "Lista della spesa", "en": "Shopping list"},
+  "summary": {
+    "it": "Cosa comprare, da spuntare mentre fai la spesa. Si ricorda quello che compri.",
+    "en": "What to buy, ticked off as you shop. It remembers what you buy."
+  },
+  "description": {
+    "it": "Scrivi cosa manca e la lista ti suggerisce le cose che compri di solito: «pom» e c'è già «Pomodori». Al negozio tocchi una riga e finisce tra i presi; alla fine li svuoti con un tasto. Niente doppioni. Jenny sa usarla: le dici «aggiungi il latte alla spesa» e lo fa, e sa dirti cosa compri di solito.",
+    "en": "Write what is missing and the list suggests what you usually buy: \"tom\" and \"Tomatoes\" is already there. At the shop you tap a row and it moves to the bought ones; at the end one button clears them. No duplicates. Jenny knows how to use it: tell her \"add milk to the shopping list\" and she does, and she can tell you what you usually buy."
+  },
+  "say": {"it": "aggiungi il latte alla spesa", "en": "add milk to the shopping list"},
+  "preview": [
+    {"who": "user", "text": {"it": "Metti in lista latte e due pagnotte", "en": "Put milk and two loaves on the list"}},
+    {"who": "jenny", "text": {"it": "Fatto: latte, pane (2). Ora sono 5 cose.", "en": "Done: milk, bread (2). That makes 5 things."}}
+  ],
+  "minJenny": 21
+}
