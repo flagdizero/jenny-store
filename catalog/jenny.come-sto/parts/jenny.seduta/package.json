@@ -1,0 +1,22 @@
+{
+  "id": "jenny.seduta",
+  "kind": "skill",
+  "version": "1.3",
+  "lives": "notebook",
+  "group": {
+    "it": "Stare bene",
+    "en": "Wellbeing"
+  },
+  "title": {
+    "it": "Parlarne con calma",
+    "en": "Talking it through"
+  },
+  "summary": {
+    "it": "Un tempo a parte nel quaderno: Jenny ascolta, segue il tuo passo e alla fine scrive due righe con le tue parole.",
+    "en": "A time apart in the notebook: Jenny listens, follows your pace and at the end writes two lines in your words."
+  },
+  "say": {
+    "it": "parliamone con calma",
+    "en": "let's talk it through"
+  }
+}

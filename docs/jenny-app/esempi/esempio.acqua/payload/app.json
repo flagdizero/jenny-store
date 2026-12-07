@@ -1,0 +1,83 @@
+{
+  "format": 3,
+  "name": "Acqua",
+  "description": "Glasses of water drunk today, counted with a tap",
+  "icon": "ti-droplet",
+  "data": {
+    "glasses": {
+      "fields": {
+        "day": {
+          "type": "string",
+          "description": "The day on the user's clock, YYYY-MM-DD"
+        }
+      },
+      "ops": [
+        "query"
+      ]
+    }
+  },
+  "functions": {
+    "one_more": {
+      "description": "The user drank one glass of water",
+      "writes": [
+        "glasses"
+      ]
+    },
+    "one_less": {
+      "description": "Take back today's last glass, noted by mistake",
+      "writes": [
+        "glasses"
+      ]
+    },
+    "count": {
+      "description": "Counts today's glasses again (a new day starts at zero)",
+      "every": 60
+    }
+  },
+  "state": {
+    "fields": {
+      "today": {
+        "label": "Glasses today",
+        "type": "number",
+        "min": 0
+      },
+      "goal": {
+        "label": "Daily goal",
+        "type": "number",
+        "min": 1
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "oggi",
+      "name": {
+        "it": "Acqua",
+        "en": "Water"
+      },
+      "blocks": [
+        {
+          "kind": "numbers",
+          "items": [
+            {
+              "field": "today",
+              "label": {
+                "it": "bicchieri",
+                "en": "glasses"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "progress",
+          "field": "today",
+          "max": "goal"
+        },
+        {
+          "kind": "week",
+          "collection": "glasses"
+        }
+      ]
+    }
+  ]
+}

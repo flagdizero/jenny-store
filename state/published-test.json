@@ -1,0 +1,43 @@
+{
+  "featured": [],
+  "retired": [
+    {
+      "id": "jenny.colloquio",
+      "reason": {
+        "en": "Removed from the shop"
+      },
+      "security": false,
+      "upTo": "1.1"
+    },
+    {
+      "id": "jenny.spese-viaggio",
+      "reason": {
+        "en": "Removed from the shop"
+      },
+      "security": false,
+      "upTo": "1.0"
+    }
+  ],
+  "serial": 2,
+  "versions": {
+    "jenny.colloquio": {
+      "1.0": "23f9d4d52ca2aad0d7afe4526c98a0a9d0aefff378738a13fc1f1160dea63459",
+      "1.1": "ad1c0cda2410b09fd5a3ad6be57abd3f871a9ca28216a0aa297a5dea6b52cbe5"
+    },
+    "jenny.conversazione": {
+      "1.3": "6d858d665f5e045b8158bb83e657b35e693ba562d4cdd85e08c307e979e2ac92"
+    },
+    "jenny.corso-tedesco": {
+      "1.9": "47d934effea86528bcc67e71eb2b3535e22c1582108430965c8a1242b12e19f5"
+    },
+    "jenny.spese-viaggio": {
+      "1.0": "7546b35c36f30578da2164413161a32d6b01693c45742046c5501ed4d2dd9e8d"
+    },
+    "jenny.tedesco": {
+      "1.12": "ffa4bd7c701339d974b71e54e4d52163c655088f50c84de125cacbc71389ab98"
+    },
+    "jenny.viaggio": {
+      "1.2": "a38fccf6dd1ed10d78b50a236d57aa4081994ae17e668c4b057dc6ec7162ef63"
+    }
+  }
+}

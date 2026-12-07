@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect width="320" height="200" fill="#f6f1e7"/>
+  <rect x="0" y="0" width="320" height="22" fill="#1f1f1f"/>
+  <rect x="0" y="22" width="320" height="22" fill="#d62828"/>
+  <rect x="0" y="44" width="320" height="22" fill="#f2c230"/>
+  <g font-family="Georgia, serif" fill="#1f1f1f">
+    <text x="28" y="118" font-size="40" font-weight="bold">Hallo!</text>
+    <text x="28" y="152" font-size="18">der · die · das</text>
+  </g>
+  <g transform="translate(218 92)">
+    <rect width="76" height="84" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="3"/>
+    <text x="38" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#d62828">A1</text>
+    <text x="38" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#1f1f1f">33 Einheiten</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "id": "jenny.prima-porta",
+  "kind": "skill",
+  "version": "1.11",
+  "minJenny": 19,
+  "group": {
+    "it": "Stare bene",
+    "en": "Wellbeing"
+  },
+  "title": {
+    "it": "La prima porta",
+    "en": "The first door"
+  },
+  "summary": {
+    "it": "Jenny ti ascolta su come stai, ti dice cosa si sa e ti aiuta a capire da chi andare. In ogni chat.",
+    "en": "Jenny listens to how you are, tells you what is known and helps you see who to go to. In every chat."
+  },
+  "description": {
+    "it": "La parte di «Come sto» che vale in ogni chat: un modo di ascoltare che esplora prima di dare nomi, una biblioteca su condizioni, sintomi, etichette e situazioni di vita, i questionari liberi e cosa fare quando qualcuno è in pericolo, senza elenchi di numeri.",
+    "en": "The part of “How I feel” that works in every chat: a way of listening that explores before naming anything, a library on conditions, symptoms, labels and life situations, the free questionnaires, and what to do when someone is in danger, without lists of numbers."
+  }
+}

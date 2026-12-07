@@ -1,0 +1,115 @@
+{
+  "format": 3,
+  "name": "Meteo di casa",
+  "description": "The weather where the user lives, read every half hour",
+  "icon": "ti-cloud",
+  "net": [
+    "api.open-meteo.com"
+  ],
+  "data": {
+    "place": {
+      "fields": {
+        "name": {
+          "type": "string",
+          "description": "The place's name, e.g. Milano"
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": [
+        "name",
+        "lat",
+        "lon"
+      ],
+      "ops": {
+        "query": "Where the weather is read: name, latitude, longitude",
+        "set": "Change where the weather is read; always use id \"home\""
+      }
+    }
+  },
+  "functions": {
+    "refresh": {
+      "description": "Read the current weather of the place",
+      "net": "read",
+      "every": 30
+    }
+  },
+  "state": {
+    "fields": {
+      "temp": {
+        "label": "Temperatura",
+        "type": "number",
+        "unit": "°C",
+        "min": -60,
+        "max": 60
+      },
+      "feels": {
+        "label": "Percepita",
+        "type": "number",
+        "unit": "°C",
+        "min": -80,
+        "max": 70
+      },
+      "rain": {
+        "label": "Pioggia",
+        "type": "number",
+        "unit": "mm",
+        "min": 0
+      },
+      "wind": {
+        "label": "Vento",
+        "type": "number",
+        "unit": "km/h",
+        "min": 0
+      },
+      "sky": {
+        "label": "Cielo",
+        "type": "text"
+      },
+      "online": {
+        "label": "Raggiungibile",
+        "type": "bool"
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "adesso",
+      "name": {
+        "it": "Meteo",
+        "en": "Weather"
+      },
+      "staleAfterMinutes": 120,
+      "blocks": [
+        {
+          "kind": "value",
+          "field": "temp",
+          "unit": "°C",
+          "label": {
+            "it": "adesso",
+            "en": "now"
+          }
+        },
+        {
+          "kind": "chart",
+          "field": "temp",
+          "days": 7,
+          "unit": "°C"
+        },
+        {
+          "kind": "status",
+          "online": "online",
+          "text": "sky"
+        }
+      ]
+    }
+  ]
+}

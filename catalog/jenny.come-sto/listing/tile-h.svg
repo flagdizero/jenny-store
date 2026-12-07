@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><defs><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".25"/></filter><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f60b8"/><stop offset=".7" stop-color="#e9a0a0"/><stop offset="1" stop-color="#f8bb8c"/></linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9cc4"/><stop offset=".5" stop-color="#ffd9b0"/><stop offset="1" stop-color="#ffb37f"/></linearGradient><clipPath id="hc"><path transform="translate(170 96) scale(.8)" d="M190 430V368c-40-30-62-76-62-128 0-86 68-150 150-150 78 0 132 54 138 122l28 48c6 10 0 20-10 22l-18 4v36c0 22-18 38-40 38h-40v70z"/></clipPath></defs>
+<rect width="800" height="400" fill="url(#bg)"/><circle cx="250" cy="70" r="2.5" fill="#fff" opacity=".5"/><circle cx="640" cy="60" r="2.5" fill="#fff" opacity=".5"/><circle cx="700" cy="150" r="2" fill="#fff" opacity=".5"/><circle cx="220" cy="200" r="2" fill="#fff" opacity=".5"/>
+<g filter="url(#sh)"><path transform="translate(170 96) scale(.8)" d="M190 430V368c-40-30-62-76-62-128 0-86 68-150 150-150 78 0 132 54 138 122l28 48c6 10 0 20-10 22l-18 4v36c0 22-18 38-40 38h-40v70z" fill="#fff"/></g>
+<g clip-path="url(#hc)"><g transform="translate(170 96) scale(.8)">
+ <rect x="100" y="60" width="400" height="420" fill="url(#in)"/>
+ <circle cx="290" cy="270" r="96" fill="#ffcf6e" opacity=".35"/><circle cx="290" cy="270" r="64" fill="#ffcf6e"/>
+ <g fill="#fff"><circle cx="210" cy="178" r="34"/><circle cx="256" cy="158" r="46"/><circle cx="308" cy="180" r="32"/><rect x="176" y="178" width="166" height="36" rx="18"/></g>
+ <g fill="#fff" opacity=".8"><circle cx="372" cy="232" r="18"/><circle cx="396" cy="224" r="24"/><rect x="356" y="228" width="70" height="20" rx="10"/></g>
+</g></g>
+<path transform="translate(170 96) scale(.8)" d="M190 430V368c-40-30-62-76-62-128 0-86 68-150 150-150 78 0 132 54 138 122l28 48c6 10 0 20-10 22l-18 4v36c0 22-18 38-40 38h-40v70z" fill="none" stroke="#fff" stroke-width="12"/></svg>

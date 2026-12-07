@@ -1,0 +1,927 @@
+{"ex_tr": "Halo, aku Tom.", "id": "w-hallo", "tr": "halo"}
+{"ex_tr": "Selamat siang, Bu Müller!", "id": "w-gutentag", "tr": "selamat siang (salam umum)"}
+{"ex_tr": "Selamat pagi, Anna!", "id": "w-gutenmorgen", "tr": "selamat pagi"}
+{"ex_tr": "Selamat malam, Pak Schmidt!", "id": "w-gutenabend", "tr": "selamat malam"}
+{"ex_tr": "Dah, Tom!", "id": "w-tschuess", "tr": "dah (santai, saat berpisah)"}
+{"ex_tr": "Sampai jumpa lagi, Bu Weber!", "id": "w-aufwiedersehen", "tr": "sampai jumpa lagi"}
+{"ex_tr": "Aku Marco.", "id": "w-ich", "tr": "aku, saya"}
+{"ex_tr": "Kamu Lisa, ya?", "id": "w-du", "tr": "kamu"}
+{"ex_tr": "Aku Anna, dan kamu Tom.", "id": "w-sein", "tr": "adalah (sering tidak diterjemahkan)"}
+{"ex_tr": "Namaku Giulia.", "id": "w-heissen", "tr": "bernama"}
+{"ex_tr": "Namaku Paul.", "id": "w-name-der", "tr": "nama"}
+{"ex_tr": "Namaku Lisa.", "id": "w-mein", "tr": "-ku, milikku"}
+{"ex_tr": "Siapa namamu?", "id": "w-dein", "tr": "-mu, milikmu"}
+{"ex_tr": "Siapa namamu?", "id": "w-wie", "tr": "bagaimana"}
+{"ex_tr": "Kamu dari mana?", "id": "w-woher", "tr": "dari mana"}
+{"ex_tr": "Aku berasal dari Bologna.", "id": "w-kommen", "tr": "datang, berasal"}
+{"ex_tr": "Tom berasal dari Hamburg.", "id": "w-aus", "tr": "dari (asal); keluar"}
+{"ex_tr": "Marco berasal dari Italia.", "id": "w-italien-c", "tr": "Italia"}
+{"ex_tr": "Anna berasal dari Jerman.", "id": "w-deutschland-c", "tr": "Jerman"}
+{"ex_tr": "Ya, aku Anna.", "id": "w-ja", "tr": "ya"}
+{"ex_tr": "Bukan, aku Lisa.", "id": "w-nein", "tr": "tidak, bukan"}
+{"ex_tr": "Aku Tom. Kalau kamu?", "id": "w-und", "tr": "dan"}
+{"ex_tr": "Ini Pak Müller.", "id": "w-herr-der", "tr": "bapak, tuan"}
+{"ex_tr": "Ini Bu Rossi.", "id": "w-frau-die", "tr": "ibu; perempuan, istri"}
+{"ex_tr": "Anna dan Tom orang Jerman.", "id": "w-deutsche-der", "tr": "orang Jerman"}
+{"ex_tr": "Siapa nama ibu itu?", "id": "w-dame-die", "tr": "ibu, nyonya (sopan)"}
+{"ex_tr": "Selamat datang, Marco!", "id": "w-herzlichwillkommen", "tr": "selamat datang"}
+{"ex_tr": "Kamu dari mana? – Dari Eropa, dari Italia.", "id": "w-europa-c", "tr": "Eropa"}
+{"ex_tr": "Apa kabar, Anna?", "id": "w-gehen", "tr": "pergi, berjalan"}
+{"ex_tr": "Lumayan, terima kasih.", "id": "w-es", "tr": "itu (benda); subjek tanpa arti"}
+{"ex_tr": "Ini Tom. Dia dari Hamburg.", "id": "w-er", "tr": "dia (laki-laki)"}
+{"ex_tr": "Ini Lisa. Dia tinggal di Köln.", "id": "w-sie", "tr": "dia (perempuan); mereka"}
+{"ex_tr": "Kabarku baik.", "id": "w-gut", "tr": "baik, bagus"}
+{"ex_tr": "Kabarku kurang baik.", "id": "w-schlecht", "tr": "buruk, jelek"}
+{"ex_tr": "Aku capek sekali.", "id": "w-sehr", "tr": "sangat, sekali"}
+{"ex_tr": "Baik, terima kasih. Kamu?", "id": "w-danke", "tr": "terima kasih"}
+{"ex_tr": "Maaf, apa? Kamu tinggal di mana?", "id": "w-bitte", "tr": "tolong; silakan, sama-sama"}
+{"ex_tr": "Aku juga dari Italia.", "id": "w-auch", "tr": "juga"}
+{"ex_tr": "Tom tidak tinggal di Berlin.", "id": "w-nicht", "tr": "tidak"}
+{"ex_tr": "Luca capek, tapi tidak terlalu.", "id": "w-aber", "tr": "tetapi"}
+{"ex_tr": "Kamu capek, Sara?", "id": "w-muede", "tr": "capek, lelah"}
+{"ex_tr": "Aku tinggal di München.", "id": "w-wohnen", "tr": "tinggal"}
+{"ex_tr": "Kamu tinggal di mana?", "id": "w-wo", "tr": "di mana"}
+{"ex_tr": "Paul tinggal di Hamburg.", "id": "w-in", "tr": "di, dalam"}
+{"ex_tr": "Köln adalah sebuah kota di Jerman.", "id": "w-stadt-die", "tr": "kota"}
+{"ex_tr": "Nol tambah nol sama dengan nol.", "id": "w-null", "tr": "nol"}
+{"ex_tr": "Dua tambah satu sama dengan tiga.", "id": "w-eins", "tr": "satu (saat menghitung)"}
+{"ex_tr": "Satu tambah satu sama dengan dua.", "id": "w-zwei", "tr": "dua"}
+{"ex_tr": "Tiga tambah tiga sama dengan enam.", "id": "w-drei", "tr": "tiga"}
+{"ex_tr": "Dua tambah dua sama dengan empat.", "id": "w-vier", "tr": "empat"}
+{"ex_tr": "Empat tambah satu sama dengan lima.", "id": "w-fuenf", "tr": "lima"}
+{"ex_tr": "Enam tambah satu sama dengan tujuh.", "id": "w-sechs", "tr": "enam"}
+{"ex_tr": "Tujuh tambah satu sama dengan delapan.", "id": "w-sieben", "tr": "tujuh"}
+{"ex_tr": "Lima tambah tiga sama dengan delapan.", "id": "w-acht", "tr": "delapan"}
+{"ex_tr": "Sembilan, delapan, tujuh … nol!", "id": "w-neun", "tr": "sembilan"}
+{"ex_tr": "Lima tambah lima sama dengan sepuluh.", "id": "w-zehn", "tr": "sepuluh"}
+{"ex_tr": "Nah, kamu tinggal di mana?", "id": "w-also", "tr": "jadi, nah"}
+{"ex_tr": "Tom sebentar lagi datang.", "id": "w-gleich", "tr": "sebentar lagi; sama"}
+{"ex_tr": "Aku pesan satu kopi.", "id": "w-kaffee-der", "tr": "kopi"}
+{"ex_tr": "Kamu mau teh?", "id": "w-tee-der", "tr": "teh"}
+{"ex_tr": "Air putih satu, ya.", "id": "w-wasser-das", "tr": "air"}
+{"ex_tr": "Tom minum bir.", "id": "w-bier-das", "tr": "bir"}
+{"ex_tr": "Satu wine dan satu bir, ya.", "id": "w-wein-der", "tr": "anggur (minuman), wine"}
+{"ex_tr": "Aku mau tambah susu lagi, ya.", "id": "w-milch-die", "tr": "susu"}
+{"ex_tr": "Kuenya enak sekali!", "id": "w-kuchen-der", "tr": "kue"}
+{"ex_tr": "Rotinya dua euro.", "id": "w-brot-das", "tr": "roti"}
+{"ex_tr": "Permisi, kafenya di mana?", "id": "w-cafe-das", "tr": "kafe"}
+{"ex_tr": "Aku mau teh, ya.", "id": "w-moechten", "tr": "ingin, mau (sopan)"}
+{"ex_tr": "Kamu pesan apa, Lisa?", "id": "w-nehmen", "tr": "mengambil, memesan"}
+{"ex_tr": "Kamu minum apa?", "id": "w-trinken", "tr": "minum"}
+{"ex_tr": "Marco makan kue dan minum kopi.", "id": "w-essen", "tr": "makan"}
+{"ex_tr": "Kamu mau minum apa?", "id": "w-was", "tr": "apa"}
+{"ex_tr": "Berapa harga satu kopi?", "id": "w-kosten", "tr": "berharga"}
+{"ex_tr": "Tehnya tiga euro.", "id": "w-euro-der", "tr": "euro"}
+{"ex_tr": "Saya mau bayar.", "id": "w-zahlen", "tr": "membayar"}
+{"ex_tr": "Anna dan Tom bayar bersama.", "id": "w-zusammen", "tr": "bersama, jadi satu"}
+{"ex_tr": "Bayar bersama atau sendiri-sendiri?", "id": "w-getrennt", "tr": "terpisah (bayar sendiri-sendiri)"}
+{"ex_tr": "Kamu mau kopi atau teh?", "id": "w-oder", "tr": "atau"}
+{"ex_tr": "Bir satu lagi, ya!", "id": "w-noch", "tr": "lagi, masih"}
+{"ex_tr": "Harganya sebelas euro.", "id": "w-elf", "tr": "sebelas"}
+{"ex_tr": "Semuanya dua belas euro.", "id": "w-zwoelf", "tr": "dua belas"}
+{"ex_tr": "Satu minuman harganya tiga euro.", "id": "w-getraenk-das", "tr": "minuman"}
+{"ex_tr": "Aku mau jus, ya.", "id": "w-saft-der", "tr": "jus"}
+{"ex_tr": "Air putih segelas, ya.", "id": "w-glas-das", "tr": "gelas"}
+{"ex_tr": "Aku makan dua roti kecil.", "id": "w-broetchen-das", "tr": "roti kecil (roti bulat)"}
+{"ex_tr": "Teh tanpa susu, ya.", "id": "w-ohne", "tr": "tanpa"}
+{"ex_tr": "Selamat makan, Lisa!", "id": "w-gutenappetit", "tr": "selamat makan"}
+{"ex_tr": "Kita belajar bahasa Jerman bersama.", "id": "w-wir", "tr": "kami, kita"}
+{"ex_tr": "Kalian dari mana?", "id": "w-ihr", "tr": "kalian"}
+{"ex_tr": "Anda berasal dari mana, Bu Weber?", "id": "w-sie-c", "tr": "Anda (sopan)"}
+{"ex_tr": "Kami punya guru dari Wina.", "id": "w-haben", "tr": "punya"}
+{"ex_tr": "Apa yang kamu lakukan di Berlin?", "id": "w-machen", "tr": "membuat, melakukan"}
+{"ex_tr": "Lisa belajar bahasa Italia di Roma.", "id": "w-lernen", "tr": "belajar"}
+{"ex_tr": "Umurmu berapa?", "id": "w-alt", "tr": "tua; (untuk umur)"}
+{"ex_tr": "Umur Tom 25 tahun.", "id": "w-jahr-das", "tr": "tahun"}
+{"ex_tr": "Aku bekerja di Frankfurt.", "id": "w-arbeiten", "tr": "bekerja"}
+{"ex_tr": "Dia bekerja sebagai dokter.", "id": "w-als", "tr": "sebagai"}
+{"ex_tr": "Apa pekerjaanmu?", "id": "w-beruf-der", "tr": "pekerjaan, profesi"}
+{"ex_tr": "Pak Weber seorang guru.", "id": "w-lehrer-der", "tr": "guru (laki-laki)"}
+{"ex_tr": "Bu Fischer guru di Köln.", "id": "w-lehrerin-die", "tr": "guru (perempuan)"}
+{"ex_tr": "Max dokter di Berlin.", "id": "w-arzt-der", "tr": "dokter (laki-laki)"}
+{"ex_tr": "Anda dokter, Bu Wagner?", "id": "w-aerztin-die", "tr": "dokter (perempuan)"}
+{"ex_tr": "Aku mahasiswa di Bologna.", "id": "w-student-der", "tr": "mahasiswa"}
+{"ex_tr": "Lena mahasiswi di Wina.", "id": "w-studentin-die", "tr": "mahasiswi"}
+{"ex_tr": "Kamu bisa bahasa Inggris?", "id": "w-sprechen", "tr": "berbicara"}
+{"ex_tr": "Kamu belajar bahasa Jerman?", "id": "w-deutsch-c", "tr": "bahasa Jerman"}
+{"ex_tr": "Bahasa Italia Anna bagus sekali.", "id": "w-italienisch-c", "tr": "bahasa Italia"}
+{"ex_tr": "Dia bisa bahasa Inggris dan bahasa Jerman.", "id": "w-englisch-c", "tr": "bahasa Inggris"}
+{"ex_tr": "Aku bisa sedikit bahasa Jerman.", "id": "w-einbisschen", "tr": "sedikit"}
+{"ex_tr": "Kalian kerja banyak sekali!", "id": "w-viel", "tr": "banyak"}
+{"ex_tr": "Umurku dua puluh tahun.", "id": "w-zwanzig", "tr": "dua puluh"}
+{"ex_tr": "Kami tiga puluh mahasiswa.", "id": "w-dreissig", "tr": "tiga puluh"}
+{"ex_tr": "Kenapa kamu belajar bahasa Jerman?", "id": "w-warum", "tr": "kenapa, mengapa"}
+{"ex_tr": "Sara kuliah di Bologna.", "id": "w-studieren", "tr": "kuliah"}
+{"ex_tr": "Itu guru kalian?", "id": "w-euer", "tr": "… kalian (milik kalian)"}
+{"ex_tr": "Ini formulir pertamaku dalam bahasa Jerman.", "id": "w-erste", "tr": "pertama"}
+{"ex_tr": "Nama keduaku Sofia.", "id": "w-zweite", "tr": "kedua"}
+{"ex_tr": "Ini formulirnya, silakan.", "id": "w-formular-das", "tr": "formulir"}
+{"ex_tr": "Silakan isi formulirnya.", "id": "w-ausfuellen", "tr": "mengisi (formulir)"}
+{"ex_tr": "Silakan tanda tangani formulirnya.", "id": "w-unterschreiben", "tr": "menandatangani"}
+{"ex_tr": "Tanda tangan Anda, ya!", "id": "w-unterschrift-die", "tr": "tanda tangan"}
+{"ex_tr": "Nama depanku Luca.", "id": "w-vorname-der", "tr": "nama depan"}
+{"ex_tr": "Siapa nama keluarga Anda?", "id": "w-familienname-der", "tr": "nama keluarga"}
+{"ex_tr": "Tempat lahirku Napoli.", "id": "w-geburtsort-der", "tr": "tempat lahir"}
+{"ex_tr": "Tahun lahir Anda? – 1998.", "id": "w-geburtsjahr-das", "tr": "tahun lahir"}
+{"ex_tr": "Aku lahir di Turin.", "id": "w-geboren", "tr": "lahir"}
+{"ex_tr": "Umurku 25 dan aku masih lajang.", "id": "w-ledig", "tr": "lajang, belum menikah"}
+{"ex_tr": "Apa status pernikahan Anda? – Lajang.", "id": "w-familienstand-der", "tr": "status pernikahan"}
+{"ex_tr": "Nama Luca itu nama laki-laki.", "id": "w-maennlich", "tr": "laki-laki (jenis kelamin)"}
+{"ex_tr": "Laki-laki atau perempuan? – Perempuan.", "id": "w-weiblich", "tr": "perempuan (jenis kelamin)"}
+{"ex_tr": "Kode posku 50667.", "id": "w-postleitzahl-die", "tr": "kode pos"}
+{"ex_tr": "Kode areanya berapa?", "id": "w-vorwahl-die", "tr": "kode area (telepon)"}
+{"ex_tr": "Tanggal dan tanda tangannya, ya.", "id": "w-datum-das", "tr": "tanggal"}
+{"ex_tr": "Tolong dieja, ya.", "id": "w-buchstabieren", "tr": "mengeja"}
+{"ex_tr": "Namaku enam huruf.", "id": "w-buchstabe-der", "tr": "huruf"}
+{"ex_tr": "Tanpa tanda tangan, formulirnya tidak sah.", "id": "w-gueltig", "tr": "berlaku, sah"}
+{"ex_tr": "Sapaan: Bapak atau Ibu?", "id": "w-anrede-die", "tr": "sapaan (Herr, Frau)"}
+{"ex_tr": "Saya mau mendaftar.", "id": "w-anmelden", "tr": "mendaftar(kan)"}
+{"ex_tr": "Biaya pendaftarannya dua puluh euro.", "id": "w-anmeldung-die", "tr": "pendaftaran"}
+{"ex_tr": "Anda punya kerabat di Jerman?", "id": "w-verwandte-der", "tr": "kerabat, saudara"}
+{"ex_tr": "Suamiku berasal dari Hamburg.", "id": "w-ehemann-der", "tr": "suami"}
+{"ex_tr": "Di Köln banyak orang asing.", "id": "w-auslaender-der", "tr": "orang asing"}
+{"ex_tr": "Bianchi itu nama asing.", "id": "w-auslaendisch", "tr": "asing (dari luar negeri)"}
+{"ex_tr": "Petugasnya juga bisa bahasa Inggris.", "id": "w-beamte-der", "tr": "pegawai negeri, petugas"}
+{"ex_tr": "Silakan ambil lembarnya.", "id": "w-bogen-der", "tr": "lembar (formulir)"}
+{"ex_tr": "Ini keluargaku.", "id": "w-familie-die", "tr": "keluarga"}
+{"ex_tr": "Ibuku bernama Julia.", "id": "w-mutter-die", "tr": "ibu"}
+{"ex_tr": "Ayahku dokter.", "id": "w-vater-der", "tr": "ayah"}
+{"ex_tr": "Orang tuaku tinggal di Roma.", "id": "w-eltern-die", "tr": "orang tua"}
+{"ex_tr": "Kamu punya saudara laki-laki?", "id": "w-bruder-der", "tr": "saudara laki-laki (kakak atau adik)"}
+{"ex_tr": "Saudara perempuanku belajar bahasa Jerman.", "id": "w-schwester-die", "tr": "saudara perempuan (kakak atau adik)"}
+{"ex_tr": "Kami punya dua anak.", "id": "w-kind-das", "tr": "anak"}
+{"ex_tr": "Anak laki-lakinya mahasiswa.", "id": "w-sohn-der", "tr": "anak laki-laki"}
+{"ex_tr": "Anak perempuannya berumur sepuluh tahun.", "id": "w-tochter-die", "tr": "anak perempuan"}
+{"ex_tr": "Ini suamiku, Paul.", "id": "w-mann-der", "tr": "laki-laki, pria; suami"}
+{"ex_tr": "Kamu sudah menikah?", "id": "w-verheiratet", "tr": "sudah menikah"}
+{"ex_tr": "Paul dan istrinya tinggal di Wina.", "id": "w-seine", "tr": "-nya (milik dia laki-laki)"}
+{"ex_tr": "Lena dan ibunya minum kopi.", "id": "w-ihre", "tr": "-nya (milik dia perempuan); milik mereka"}
+{"ex_tr": "Anjing kami bernama Max.", "id": "w-unser", "tr": "… kami, … kita"}
+{"ex_tr": "Ini foto dari Italia.", "id": "w-foto-das", "tr": "foto"}
+{"ex_tr": "Ini dia saudara laki-lakiku.", "id": "w-hier", "tr": "di sini"}
+{"ex_tr": "Itu saudara perempuanku.", "id": "w-da", "tr": "di situ, di sana"}
+{"ex_tr": "Itu siapa?", "id": "w-wer", "tr": "siapa"}
+{"ex_tr": "Adikku masih kecil.", "id": "w-klein", "tr": "kecil"}
+{"ex_tr": "Anakmu tinggi sekali!", "id": "w-gross", "tr": "besar, tinggi"}
+{"ex_tr": "Ibumu muda sekali.", "id": "w-jung", "tr": "muda"}
+{"ex_tr": "Kami punya anjing.", "id": "w-hund-der", "tr": "anjing"}
+{"ex_tr": "Anak-anak sayang sekali sama anjingnya.", "id": "w-lieben", "tr": "mencintai, sangat sayang"}
+{"ex_tr": "Nenekku tinggal di Napoli.", "id": "w-grossmutter-die", "tr": "nenek"}
+{"ex_tr": "Kakekku sudah tua sekali.", "id": "w-grossvater-der", "tr": "kakek"}
+{"ex_tr": "Nek, apa kabar?", "id": "w-oma-die", "tr": "nenek (sapaan akrab)"}
+{"ex_tr": "Kakek minum kopi.", "id": "w-opa-der", "tr": "kakek (sapaan akrab)"}
+{"ex_tr": "Anak perempuan itu bernama Mia.", "id": "w-maedchen-das", "tr": "anak perempuan, gadis"}
+{"ex_tr": "Bayinya kecil sekali.", "id": "w-baby-das", "tr": "bayi"}
+{"ex_tr": "Lisa dan Tom menikah.", "id": "w-heiraten", "tr": "menikah"}
+{"ex_tr": "Umurku tiga belas tahun.", "id": "w-dreizehn", "tr": "tiga belas"}
+{"ex_tr": "Harganya empat belas euro.", "id": "w-vierzehn", "tr": "empat belas"}
+{"ex_tr": "Anak perempuanku berumur lima belas.", "id": "w-fuenfzehn", "tr": "lima belas"}
+{"ex_tr": "Kami enam belas mahasiswa.", "id": "w-sechzehn", "tr": "enam belas"}
+{"ex_tr": "Umur Lena tujuh belas tahun.", "id": "w-siebzehn", "tr": "tujuh belas"}
+{"ex_tr": "Semuanya delapan belas euro.", "id": "w-achtzehn", "tr": "delapan belas"}
+{"ex_tr": "Saudara laki-lakiku berumur sembilan belas.", "id": "w-neunzehn", "tr": "sembilan belas"}
+{"ex_tr": "Empat puluh sen, ya.", "id": "w-vierzig", "tr": "empat puluh"}
+{"ex_tr": "Satu apel harganya lima puluh sen.", "id": "w-fuenfzig", "tr": "lima puluh"}
+{"ex_tr": "Ibuku berumur enam puluh.", "id": "w-sechzig", "tr": "enam puluh"}
+{"ex_tr": "Satu buahnya tujuh puluh sen.", "id": "w-siebzig", "tr": "tujuh puluh"}
+{"ex_tr": "Pak Weber berumur delapan puluh tahun.", "id": "w-achtzig", "tr": "delapan puluh"}
+{"ex_tr": "Sembilan puluh sen? Murah!", "id": "w-neunzig", "tr": "sembilan puluh"}
+{"ex_tr": "Seratus euro? Mahal sekali!", "id": "w-hundert", "tr": "seratus"}
+{"ex_tr": "Pasar di Bologna besar sekali.", "id": "w-markt-der", "tr": "pasar"}
+{"ex_tr": "Apel sekilo, ya.", "id": "w-apfel-der", "tr": "apel"}
+{"ex_tr": "Tomatnya bagus sekali.", "id": "w-tomate-die", "tr": "tomat"}
+{"ex_tr": "Pisangnya berapa?", "id": "w-banane-die", "tr": "pisang"}
+{"ex_tr": "Sekilo dua euro.", "id": "w-kilo-das", "tr": "kilo"}
+{"ex_tr": "Kuenya sepotong, ya.", "id": "w-stueck-das", "tr": "potong, buah (satuan)"}
+{"ex_tr": "Semuanya dua euro sepuluh sen.", "id": "w-cent-der", "tr": "sen (seperseratus euro)"}
+{"ex_tr": "Sekilo berapa?", "id": "w-wieviel", "tr": "berapa"}
+{"ex_tr": "Pisangnya murah sekali.", "id": "w-billig", "tr": "murah"}
+{"ex_tr": "Wah, mahal!", "id": "w-teuer", "tr": "mahal"}
+{"ex_tr": "Aku beli tomat sekilo.", "id": "w-kaufen", "tr": "membeli"}
+{"ex_tr": "Harganya cuma satu euro.", "id": "w-nur", "tr": "hanya, cuma"}
+{"ex_tr": "Uangnya di sini.", "id": "w-geld-das", "tr": "uang"}
+{"ex_tr": "Aku beli pir sekilo.", "id": "w-birne-die", "tr": "pir"}
+{"ex_tr": "Pirnya murah sekali.", "id": "w-guenstig", "tr": "murah, terjangkau"}
+{"ex_tr": "Uangku cuma sedikit.", "id": "w-wenig", "tr": "sedikit"}
+{"ex_tr": "Seribu euro? Mahal sekali!", "id": "w-tausend", "tr": "seribu"}
+{"ex_tr": "Kita masih perlu apa lagi?", "id": "w-brauchen", "tr": "perlu, butuh"}
+{"ex_tr": "Kita tidak punya mentega.", "id": "w-kein", "tr": "tidak ada, bukan (di depan kata benda)"}
+{"ex_tr": "Di sini tidak ada beras.", "id": "w-esgibt", "tr": "ada"}
+{"ex_tr": "Supermarketnya besar sekali.", "id": "w-supermarkt-der", "tr": "supermarket"}
+{"ex_tr": "Kamu punya gula?", "id": "w-zucker-der", "tr": "gula"}
+{"ex_tr": "Aku perlu enam telur.", "id": "w-ei-das", "tr": "telur"}
+{"ex_tr": "Keju dari Italia enak sekali.", "id": "w-kaese-der", "tr": "keju"}
+{"ex_tr": "Menteganya di sana.", "id": "w-butter-die", "tr": "mentega"}
+{"ex_tr": "Berasnya di mana?", "id": "w-reis-der", "tr": "beras, nasi"}
+{"ex_tr": "Aku beli pasta dua kilo.", "id": "w-nudel-die", "tr": "mi, pasta (jamak: Nudeln)"}
+{"ex_tr": "Lisa tidak makan daging.", "id": "w-fleisch-das", "tr": "daging"}
+{"ex_tr": "Di sini ada ikan juga?", "id": "w-fisch-der", "tr": "ikan"}
+{"ex_tr": "Aku makan banyak buah.", "id": "w-obst-das", "tr": "buah-buahan"}
+{"ex_tr": "Sayurnya di mana?", "id": "w-gemuese-das", "tr": "sayur-sayuran"}
+{"ex_tr": "Satu liter air cuma 50 sen.", "id": "w-liter-der", "tr": "liter"}
+{"ex_tr": "Aku ambil dua botol air.", "id": "w-flasche-die", "tr": "botol"}
+{"ex_tr": "Aku cari gula.", "id": "w-suchen", "tr": "mencari"}
+{"ex_tr": "Aku tidak menemukan menteganya.", "id": "w-finden", "tr": "menemukan"}
+{"ex_tr": "Kasirnya di sana.", "id": "w-dort", "tr": "di sana"}
+{"ex_tr": "Itu saja, terima kasih.", "id": "w-alles", "tr": "semua"}
+{"ex_tr": "Kamu masih perlu sesuatu?", "id": "w-etwas", "tr": "sesuatu, sedikit"}
+{"ex_tr": "Permisi, kasirnya di mana?", "id": "w-kasse-die", "tr": "kasir"}
+{"ex_tr": "Aku tidak perlu apa-apa.", "id": "w-nichts", "tr": "tidak ada apa-apa"}
+{"ex_tr": "Kejunya dua ratus gram, ya.", "id": "w-gramm-das", "tr": "gram"}
+{"ex_tr": "Tomatnya setengah kilo, ya.", "id": "w-pfund-das", "tr": "setengah kilo"}
+{"ex_tr": "Pembeli itu mencari beras.", "id": "w-kunde-der", "tr": "pelanggan, pembeli"}
+{"ex_tr": "Pegawai itu bekerja di kasir.", "id": "w-verkaeufer-der", "tr": "penjual, pegawai toko"}
+{"ex_tr": "Ham seratus gram, ya.", "id": "w-schinken-der", "tr": "ham (daging babi asap)"}
+{"ex_tr": "Minyak zaitun dari Italia bagus sekali.", "id": "w-oel-das", "tr": "minyak"}
+{"ex_tr": "Permisi, garamnya di mana?", "id": "w-salz-das", "tr": "garam"}
+{"ex_tr": "Supermarket ini juga menjual roti.", "id": "w-verkaufen", "tr": "menjual"}
+{"ex_tr": "Kejunya sedang promo.", "id": "w-angebot-das", "tr": "promo, penawaran"}
+{"ex_tr": "Aku bangun jam enam.", "id": "w-aufstehen", "tr": "bangun (dari tempat tidur)"}
+{"ex_tr": "Malam hari aku belanja.", "id": "w-einkaufen", "tr": "belanja"}
+{"ex_tr": "Malam hari Lisa menonton TV.", "id": "w-fernsehen", "tr": "menonton TV"}
+{"ex_tr": "Kerjanya mulai jam delapan.", "id": "w-anfangen", "tr": "mulai"}
+{"ex_tr": "Aku sarapan jam tujuh.", "id": "w-fruehstuecken", "tr": "sarapan"}
+{"ex_tr": "Anak laki-lakiku masih tidur.", "id": "w-schlafen", "tr": "tidur"}
+{"ex_tr": "Sekarang jam delapan.", "id": "w-uhr-die", "tr": "jam (alat); pukul (um acht Uhr)"}
+{"ex_tr": "Kami makan jam dua belas.", "id": "w-um", "tr": "pada (jam); di sekitar"}
+{"ex_tr": "Sekarang jam setengah delapan.", "id": "w-halb", "tr": "setengah"}
+{"ex_tr": "Sekarang aku pulang.", "id": "w-jetzt", "tr": "sekarang"}
+{"ex_tr": "Sudah larut sekali!", "id": "w-spaet", "tr": "terlambat, malam (larut)"}
+{"ex_tr": "Aku bangun pagi-pagi.", "id": "w-frueh", "tr": "pagi-pagi, awal"}
+{"ex_tr": "Pagi hari aku minum kopi.", "id": "w-morgen-der", "tr": "pagi"}
+{"ex_tr": "Siang hari aku cuma makan roti.", "id": "w-mittag-der", "tr": "siang (tengah hari)"}
+{"ex_tr": "Malam hari aku capek sekali.", "id": "w-abend-der", "tr": "malam (sore sampai malam)"}
+{"ex_tr": "Selamat tidur, Lena! Tidur yang nyenyak!", "id": "w-nacht-die", "tr": "malam (waktu tidur)"}
+{"ex_tr": "Hariku mulai pagi-pagi.", "id": "w-tag-der", "tr": "hari"}
+{"ex_tr": "Pertama aku sarapan, lalu aku bekerja.", "id": "w-dann", "tr": "lalu, kemudian"}
+{"ex_tr": "Pertama-tama aku minum kopi.", "id": "w-zuerst", "tr": "pertama-tama"}
+{"ex_tr": "Jam lima aku pulang.", "id": "w-nachhause", "tr": "pulang (ke rumah)"}
+{"ex_tr": "Malam hari aku di rumah.", "id": "w-zuhause", "tr": "di rumah"}
+{"ex_tr": "Kerjaku mulai jam sembilan.", "id": "w-arbeit-die", "tr": "pekerjaan, kerja"}
+{"ex_tr": "Sekarang sudah sore.", "id": "w-nachmittag-der", "tr": "sore (sesudah tengah hari)"}
+{"ex_tr": "Pagi hari aku bekerja dari rumah.", "id": "w-vormittag-der", "tr": "pagi (sebelum tengah hari)"}
+{"ex_tr": "Sebentar, ya!", "id": "w-sekunde-die", "tr": "detik"}
+{"ex_tr": "Sekarang jam delapan lewat seperempat.", "id": "w-viertel-das", "tr": "seperempat (Viertel nach acht)"}
+{"ex_tr": "Aku beli koran.", "id": "w-zeitung-die", "tr": "koran"}
+{"ex_tr": "Aku segera datang!", "id": "w-sofort", "tr": "segera"}
+{"ex_tr": "Kamu sudah selesai?", "id": "w-fertig", "tr": "siap, selesai"}
+{"ex_tr": "Kerjanya mulai jam sembilan.", "id": "w-beginnen", "tr": "mulai"}
+{"ex_tr": "Di awal aku capek sekali.", "id": "w-anfang-der", "tr": "awal"}
+{"ex_tr": "Di akhir kami minum kopi.", "id": "w-ende-das", "tr": "akhir"}
+{"ex_tr": "Jam lima aku berhenti kerja.", "id": "w-aufhoeren", "tr": "berhenti"}
+{"ex_tr": "Aku suka sekali menari.", "id": "w-gern", "tr": "dengan senang hati (suka melakukan)"}
+{"ex_tr": "Jonas jago main sepak bola.", "id": "w-spielen", "tr": "bermain; memainkan (alat musik)"}
+{"ex_tr": "Aku suka membaca buku.", "id": "w-lesen", "tr": "membaca"}
+{"ex_tr": "Kamu suka nonton film?", "id": "w-sehen", "tr": "melihat, menonton"}
+{"ex_tr": "Hari Sabtu aku berenang.", "id": "w-schwimmen", "tr": "berenang"}
+{"ex_tr": "Kamu suka menari?", "id": "w-tanzen", "tr": "menari"}
+{"ex_tr": "Ayahku pintar sekali memasak.", "id": "w-kochen", "tr": "memasak"}
+{"ex_tr": "Kamu dengar itu?", "id": "w-hoeren", "tr": "mendengar, mendengarkan"}
+{"ex_tr": "Malam hari aku mendengarkan musik.", "id": "w-musik-die", "tr": "musik"}
+{"ex_tr": "Hari Sabtu aku nonton sepak bola.", "id": "w-fussball-der", "tr": "sepak bola"}
+{"ex_tr": "Bukunya bagus sekali.", "id": "w-buch-das", "tr": "buku"}
+{"ex_tr": "Filmnya mulai jam delapan.", "id": "w-film-der", "tr": "film"}
+{"ex_tr": "Hari Sabtu kita ke bioskop.", "id": "w-kino-das", "tr": "bioskop"}
+{"ex_tr": "Akhir pekan aku punya waktu.", "id": "w-wochenende-das", "tr": "akhir pekan"}
+{"ex_tr": "Hari Sabtu aku belanja.", "id": "w-samstag-der", "tr": "Sabtu"}
+{"ex_tr": "Hari Minggu aku bangun siang.", "id": "w-sonntag-der", "tr": "Minggu"}
+{"ex_tr": "Malam hari aku membaca buku.", "id": "w-am", "tr": "pada (hari: am Sonntag); di"}
+{"ex_tr": "Aku sering ke bioskop.", "id": "w-oft", "tr": "sering"}
+{"ex_tr": "Kadang-kadang aku masak ikan.", "id": "w-manchmal", "tr": "kadang-kadang"}
+{"ex_tr": "Aku selalu berenang hari Minggu.", "id": "w-immer", "tr": "selalu"}
+{"ex_tr": "Aku tidak pernah menari.", "id": "w-nie", "tr": "tidak pernah"}
+{"ex_tr": "Kamu ada waktu hari Sabtu?", "id": "w-zeit-die", "tr": "waktu"}
+{"ex_tr": "Temanku suka main sepak bola.", "id": "w-freund-der", "tr": "teman (laki-laki); pacar"}
+{"ex_tr": "Teman perempuanku sering membaca.", "id": "w-freundin-die", "tr": "teman (perempuan); pacar"}
+{"ex_tr": "Aku membaca setiap hari.", "id": "w-jeder", "tr": "setiap"}
+{"ex_tr": "Aku senang membaca, karena aku punya waktu.", "id": "w-denn", "tr": "karena"}
+{"ex_tr": "Di waktu luang aku suka membaca.", "id": "w-freizeit-die", "tr": "waktu luang"}
+{"ex_tr": "Aku suka berolahraga.", "id": "w-sport-der", "tr": "olahraga"}
+{"ex_tr": "Ayahku lari setiap pagi.", "id": "w-laufen", "tr": "berlari; berjalan kaki"}
+{"ex_tr": "Kamu suka dengar lagu-lagu Italia?", "id": "w-lied-das", "tr": "lagu"}
+{"ex_tr": "Aku datang sekitar jam delapan.", "id": "w-gegen", "tr": "sekitar (jam); melawan"}
+{"ex_tr": "Apartemenku kecil, tapi bagus.", "id": "w-wohnung-die", "tr": "apartemen, tempat tinggal"}
+{"ex_tr": "Kami tinggal di sebuah rumah.", "id": "w-haus-das", "tr": "rumah"}
+{"ex_tr": "Apartemennya punya tiga kamar.", "id": "w-zimmer-das", "tr": "kamar, ruangan"}
+{"ex_tr": "Dapurnya di mana?", "id": "w-kueche-die", "tr": "dapur"}
+{"ex_tr": "Kamar mandinya di atas.", "id": "w-bad-das", "tr": "kamar mandi"}
+{"ex_tr": "Kamar tidurnya tenang sekali.", "id": "w-schlafzimmer-das", "tr": "kamar tidur"}
+{"ex_tr": "Di ruang keluarga kami menonton TV.", "id": "w-wohnzimmer-das", "tr": "ruang tamu, ruang keluarga"}
+{"ex_tr": "Ada balkon juga.", "id": "w-balkon-der", "tr": "balkon"}
+{"ex_tr": "Anak-anak bermain di kebun.", "id": "w-garten-der", "tr": "kebun, taman"}
+{"ex_tr": "Sewanya terlalu mahal.", "id": "w-miete-die", "tr": "uang sewa"}
+{"ex_tr": "Ruang tamunya terang sekali.", "id": "w-hell", "tr": "terang"}
+{"ex_tr": "Kamar mandinya gelap sekali.", "id": "w-dunkel", "tr": "gelap"}
+{"ex_tr": "Balkonmu bagus sekali!", "id": "w-schoen", "tr": "indah, bagus"}
+{"ex_tr": "Dapurnya baru?", "id": "w-neu", "tr": "baru"}
+{"ex_tr": "Di sini tenang sekali.", "id": "w-ruhig", "tr": "tenang"}
+{"ex_tr": "Kotanya terlalu bising.", "id": "w-laut", "tr": "bising, berisik"}
+{"ex_tr": "Rumahnya baru dan modern.", "id": "w-modern", "tr": "modern"}
+{"ex_tr": "Dapurnya kecil, tapi nyaman.", "id": "w-gemuetlich", "tr": "nyaman"}
+{"ex_tr": "Kamar-kamar tidurnya di atas.", "id": "w-oben", "tr": "di atas"}
+{"ex_tr": "Dapurnya di bawah.", "id": "w-unten", "tr": "di bawah"}
+{"ex_tr": "Kamarnya terlalu kecil.", "id": "w-zu", "tr": "terlalu; ke"}
+{"ex_tr": "Apartemenku kecil, tapi terang.", "id": "w-apartment-das", "tr": "apartemen kecil (satu ruangan)"}
+{"ex_tr": "Apartemennya di lantai dua.", "id": "w-stock-der", "tr": "lantai, tingkat (im 2. Stock)"}
+{"ex_tr": "Kompornya baru.", "id": "w-herd-der", "tr": "kompor"}
+{"ex_tr": "Susunya di kulkas.", "id": "w-kuehlschrank-der", "tr": "kulkas"}
+{"ex_tr": "Tangganya gelap sekali.", "id": "w-treppe-die", "tr": "tangga"}
+{"ex_tr": "Permisi, toiletnya di mana?", "id": "w-toilette-die", "tr": "toilet, WC"}
+{"ex_tr": "Di ruang tamu banyak cahaya.", "id": "w-licht-das", "tr": "cahaya, lampu"}
+{"ex_tr": "Tolong nyalakan lampunya!", "id": "w-anmachen", "tr": "menyalakan"}
+{"ex_tr": "Aku matikan kompornya.", "id": "w-ausmachen", "tr": "mematikan"}
+{"ex_tr": "Apartemennya enam puluh meter persegi.", "id": "w-quadratmeter-der", "tr": "meter persegi"}
+{"ex_tr": "Permisi, kantor posnya di mana?", "id": "w-entschuldigung-die", "tr": "permisi, maaf"}
+{"ex_tr": "Bagaimana saya ke stasiun?", "id": "w-bahnhof-der", "tr": "stasiun"}
+{"ex_tr": "Museumnya di sini, di sebelah kanan.", "id": "w-museum-das", "tr": "museum"}
+{"ex_tr": "Jalan terus saja di jalan ini.", "id": "w-strasse-die", "tr": "jalan"}
+{"ex_tr": "Alun-alunnya indah sekali.", "id": "w-platz-der", "tr": "alun-alun, lapangan; tempat"}
+{"ex_tr": "Di sini ada bank?", "id": "w-bank-die", "tr": "bank"}
+{"ex_tr": "Apoteknya di sebelah bank.", "id": "w-apotheke-die", "tr": "apotek"}
+{"ex_tr": "Bagaimana saya ke kantor pos?", "id": "w-post-die", "tr": "kantor pos"}
+{"ex_tr": "Hotelnya tidak jauh.", "id": "w-hotel-das", "tr": "hotel"}
+{"ex_tr": "Gerejanya tua sekali.", "id": "w-kirche-die", "tr": "gereja"}
+{"ex_tr": "Banknya di pojok.", "id": "w-ecke-die", "tr": "sudut, pojok"}
+{"ex_tr": "Di lampu merah, Anda belok kiri.", "id": "w-ampel-die", "tr": "lampu lalu lintas"}
+{"ex_tr": "Kantor posnya di sini, sebelah kiri.", "id": "w-links", "tr": "di kiri, ke kiri"}
+{"ex_tr": "Lalu Anda belok kanan.", "id": "w-rechts", "tr": "di kanan, ke kanan"}
+{"ex_tr": "Jalan lurus terus.", "id": "w-geradeaus", "tr": "lurus"}
+{"ex_tr": "Museumnya jauh?", "id": "w-weit", "tr": "jauh"}
+{"ex_tr": "Stasiunnya dekat sekali.", "id": "w-nah", "tr": "dekat"}
+{"ex_tr": "Hotelnya di sebelah gereja.", "id": "w-neben", "tr": "di sebelah"}
+{"ex_tr": "Kafenya di seberang.", "id": "w-gegenueber", "tr": "di seberang"}
+{"ex_tr": "Aku tanya ibu yang di situ.", "id": "w-fragen", "tr": "bertanya"}
+{"ex_tr": "Saya tidak tahu.", "id": "w-wissen", "tr": "tahu"}
+{"ex_tr": "Maaf, saya tidak tahu.", "id": "w-tutmirleid", "tr": "maaf, sayang sekali"}
+{"ex_tr": "Kantor polisinya di sebelah kantor pos.", "id": "w-polizei-die", "tr": "polisi"}
+{"ex_tr": "Di situ ada papan: museum, ke kiri.", "id": "w-schild-das", "tr": "papan petunjuk"}
+{"ex_tr": "Di tengahnya ada alun-alun.", "id": "w-mitte-die", "tr": "tengah"}
+{"ex_tr": "Desaku kecil dan tenang.", "id": "w-dorf-das", "tr": "desa"}
+{"ex_tr": "Kota kecil itu cuma punya satu gereja.", "id": "w-ort-der", "tr": "tempat; kota kecil"}
+{"ex_tr": "Di kios aku beli koran.", "id": "w-kiosk-der", "tr": "kios (koran)"}
+{"ex_tr": "Toko roti itu punya roti kecil yang enak sekali.", "id": "w-baeckerei-die", "tr": "toko roti"}
+{"ex_tr": "Kami jalan-jalan menyusuri kota.", "id": "w-durch", "tr": "melalui, menyusuri"}
+{"ex_tr": "Saya mau lima prangko.", "id": "w-briefmarke-die", "tr": "prangko"}
+{"ex_tr": "Pengirimnya kakakku.", "id": "w-absender-der", "tr": "pengirim"}
+{"ex_tr": "Penerimanya tinggal di Wina.", "id": "w-empfaenger-der", "tr": "penerima"}
+{"ex_tr": "Aku punya rekening di Italia.", "id": "w-konto-das", "tr": "rekening (bank)"}
+{"ex_tr": "Aku transfer uang sewanya.", "id": "w-ueberweisen", "tr": "mentransfer (uang)"}
+{"ex_tr": "Silakan ke loket dua.", "id": "w-schalter-der", "tr": "loket"}
+{"ex_tr": "Saya perlu informasi.", "id": "w-information-die", "tr": "informasi, keterangan"}
+{"ex_tr": "Di printer tidak ada kertas.", "id": "w-papier-das", "tr": "kertas; dokumen"}
+{"ex_tr": "Aku cetak formulirnya.", "id": "w-drucken", "tr": "mencetak"}
+{"ex_tr": "Di sini ada printer?", "id": "w-drucker-der", "tr": "printer"}
+{"ex_tr": "Siapa yang masih punya faks?", "id": "w-fax-das", "tr": "faks"}
+{"ex_tr": "Aku bayar lewat internet.", "id": "w-internet-das", "tr": "internet"}
+{"ex_tr": "Aku sering sekali memakai internet.", "id": "w-benutzen", "tr": "memakai, menggunakan"}
+{"ex_tr": "Anda punya pulpen?", "id": "w-kugelschreiber-der", "tr": "pulpen"}
+{"ex_tr": "Jangan pakai pensil, silakan pakai pulpen.", "id": "w-bleistift-der", "tr": "pensil"}
+{"ex_tr": "Paul menerima koran dari Italia.", "id": "w-bekommen", "tr": "menerima, mendapat"}
+{"ex_tr": "Boleh aku minta kopi satu lagi?", "id": "w-kriegen", "tr": "dapat (bahasa lisan)"}
+{"ex_tr": "Brosurnya dalam bahasa Jerman dan bahasa Inggris.", "id": "w-prospekt-der", "tr": "brosur"}
+{"ex_tr": "Aku membaca iklan-iklan di koran.", "id": "w-anzeige-die", "tr": "iklan (di koran)"}
+{"ex_tr": "Mesinnya tidak jalan.", "id": "w-maschine-die", "tr": "mesin, alat"}
+{"ex_tr": "Itu bank internasional.", "id": "w-international", "tr": "internasional"}
+{"ex_tr": "Promonya: dua puluh persen lebih murah!", "id": "w-prozent-das", "tr": "persen"}
+{"ex_tr": "Dia pergi ke Hamburg.", "id": "w-fahren", "tr": "pergi (naik kendaraan); menyetir"}
+{"ex_tr": "Aku naik kereta bawah tanah.", "id": "w-mit", "tr": "dengan; naik (kendaraan)"}
+{"ex_tr": "Keretanya berangkat dari Berlin ke München.", "id": "w-von", "tr": "dari"}
+{"ex_tr": "Aku naik sampai stasiun.", "id": "w-bis", "tr": "sampai"}
+{"ex_tr": "Kami pergi ke Wina.", "id": "w-nach", "tr": "ke (kota, negara); sesudah"}
+{"ex_tr": "Busnya datang jam delapan.", "id": "w-bus-der", "tr": "bus"}
+{"ex_tr": "Keretanya cepat sekali.", "id": "w-zug-der", "tr": "kereta api"}
+{"ex_tr": "Naik kereta bawah tanah saja, cepat.", "id": "w-ubahn-die", "tr": "kereta bawah tanah"}
+{"ex_tr": "Tremnya ke alun-alun.", "id": "w-strassenbahn-die", "tr": "trem"}
+{"ex_tr": "Ayahku ke kantor naik mobil.", "id": "w-auto-das", "tr": "mobil"}
+{"ex_tr": "Lisa pulang naik sepeda.", "id": "w-fahrrad-das", "tr": "sepeda"}
+{"ex_tr": "Aku jalan kaki saja, tidak jauh.", "id": "w-zufuss", "tr": "jalan kaki"}
+{"ex_tr": "Tiket ke Köln satu, ya.", "id": "w-fahrkarte-die", "tr": "tiket (kendaraan)"}
+{"ex_tr": "Haltenya di pojok.", "id": "w-haltestelle-die", "tr": "halte"}
+{"ex_tr": "Kami naik di stasiun.", "id": "w-einsteigen", "tr": "naik (ke kendaraan)"}
+{"ex_tr": "Aku turun di kantor pos.", "id": "w-aussteigen", "tr": "turun (dari kendaraan)"}
+{"ex_tr": "Di stasiun Anda pindah kereta.", "id": "w-umsteigen", "tr": "pindah (kendaraan), transit"}
+{"ex_tr": "Busnya datang lima menit lagi.", "id": "w-minute-die", "tr": "menit"}
+{"ex_tr": "Ke kantor aku perlu satu jam.", "id": "w-stunde-die", "tr": "jam (lamanya)"}
+{"ex_tr": "Perjalananmu ke kantor lama?", "id": "w-lange", "tr": "lama"}
+{"ex_tr": "Kereta bawah tanah itu cepat.", "id": "w-schnell", "tr": "cepat"}
+{"ex_tr": "Keretanya langsung ke München.", "id": "w-direkt", "tr": "langsung"}
+{"ex_tr": "Berapa lama?", "id": "w-dauern", "tr": "berlangsung, makan waktu"}
+{"ex_tr": "Kamu mau ke mana?", "id": "w-wohin", "tr": "ke mana"}
+{"ex_tr": "Naik kereta komuter, sepuluh menit aku sudah sampai.", "id": "w-sbahn-die", "tr": "kereta komuter"}
+{"ex_tr": "Kita naik taksi?", "id": "w-taxi-das", "tr": "taksi"}
+{"ex_tr": "Kakakku menyetir truk.", "id": "w-lkw-der", "tr": "truk"}
+{"ex_tr": "Di jalan tol banyak truk.", "id": "w-autobahn-die", "tr": "jalan tol"}
+{"ex_tr": "Sopirnya cuma bisa bahasa Inggris.", "id": "w-fahrer-der", "tr": "sopir"}
+{"ex_tr": "Busnya berhenti di sini?", "id": "w-halten", "tr": "berhenti; memegang"}
+{"ex_tr": "Hari Minggu kami bersepeda.", "id": "w-radfahren-c", "tr": "bersepeda"}
+{"ex_tr": "Ke kantor jaraknya dua belas kilometer.", "id": "w-kilometer-der", "tr": "kilometer"}
+{"ex_tr": "Kamu bisa datang hari Senin?", "id": "w-koennen", "tr": "bisa, dapat"}
+{"ex_tr": "Hari ini aku harus kerja.", "id": "w-muessen", "tr": "harus"}
+{"ex_tr": "Hari Selasa aku ada janji.", "id": "w-termin-der", "tr": "janji (bertemu), jadwal"}
+{"ex_tr": "Sayang sekali, hari Senin aku tidak bisa.", "id": "w-montag-der", "tr": "Senin"}
+{"ex_tr": "Hari Selasa aku harus kerja sampai malam.", "id": "w-dienstag-der", "tr": "Selasa"}
+{"ex_tr": "Hari Rabu kamu ada waktu?", "id": "w-mittwoch-der", "tr": "Rabu"}
+{"ex_tr": "Setiap Kamis aku main sepak bola.", "id": "w-donnerstag-der", "tr": "Kamis"}
+{"ex_tr": "Hari Jumat kami nonton bioskop.", "id": "w-freitag-der", "tr": "Jumat"}
+{"ex_tr": "Minggu depan aku pergi ke Wina.", "id": "w-woche-die", "tr": "minggu (7 hari)"}
+{"ex_tr": "Hari ini aku tidak ada waktu.", "id": "w-heute", "tr": "hari ini"}
+{"ex_tr": "Besok kamu datang?", "id": "w-morgen", "tr": "besok"}
+{"ex_tr": "Kapan kamu ada waktu?", "id": "w-wann", "tr": "kapan"}
+{"ex_tr": "Jumat depan aku libur.", "id": "w-naechste", "tr": "depan, berikutnya"}
+{"ex_tr": "Sayangnya aku tidak bisa datang.", "id": "w-leider", "tr": "sayang sekali, sayangnya"}
+{"ex_tr": "Mungkin hari Kamis?", "id": "w-vielleicht", "tr": "mungkin"}
+{"ex_tr": "Tentu, aku mau datang!", "id": "w-klar", "tr": "tentu, jelas"}
+{"ex_tr": "Hari Rabu aku libur.", "id": "w-frei", "tr": "bebas, kosong; libur"}
+{"ex_tr": "Senin jam delapan cocok buatmu?", "id": "w-passen", "tr": "cocok, pas"}
+{"ex_tr": "Besok aku harus ke salon.", "id": "w-friseur-der", "tr": "tukang cukur, salon rambut"}
+{"ex_tr": "Hari ini saya boleh pulang lebih awal?", "id": "w-duerfen", "tr": "boleh"}
+{"ex_tr": "Ibuku tidak mengizinkannya.", "id": "w-erlauben", "tr": "mengizinkan"}
+{"ex_tr": "Sebentar, ya!", "id": "w-moment-der", "tr": "sebentar, saat"}
+{"ex_tr": "Di hari kerja aku bangun jam enam.", "id": "w-wochentag-der", "tr": "hari kerja"}
+{"ex_tr": "Aku sedang tidak ada waktu.", "id": "w-gerade", "tr": "sedang, baru saja"}
+{"ex_tr": "Aku buru-buru!", "id": "w-eilig", "tr": "terburu-buru, mendesak"}
+{"ex_tr": "Sekarang ini aku kerja banyak sekali.", "id": "w-zurzeit", "tr": "sekarang ini, saat ini"}
+{"ex_tr": "Filmnya selesai jam sepuluh.", "id": "w-enden", "tr": "berakhir, selesai"}
+{"ex_tr": "Hari Sabtu aku libur.", "id": "w-sonnabend-der", "tr": "Sabtu (di Jerman utara)"}
+{"ex_tr": "Aku tidak suka ikan.", "id": "w-moegen", "tr": "suka"}
+{"ex_tr": "Supnya enak sekali.", "id": "w-schmecken", "tr": "terasa (enak/tidak)"}
+{"ex_tr": "Saya mau salad, ya.", "id": "w-haettegern", "tr": "saya mau (sopan)"}
+{"ex_tr": "Restorannya di alun-alun.", "id": "w-restaurant-das", "tr": "restoran"}
+{"ex_tr": "Menunya, tolong!", "id": "w-speisekarte-die", "tr": "menu, daftar makanan"}
+{"ex_tr": "Meja ini kosong?", "id": "w-tisch-der", "tr": "meja"}
+{"ex_tr": "Pelayan bertanya: Mau pesan apa?", "id": "w-kellner-der", "tr": "pelayan (laki-laki)"}
+{"ex_tr": "Pelayannya dari Italia.", "id": "w-kellnerin-die", "tr": "pelayan (perempuan)"}
+{"ex_tr": "Supnya terlalu pedas.", "id": "w-suppe-die", "tr": "sup"}
+{"ex_tr": "Saya ambil salad pakai keju.", "id": "w-salat-der", "tr": "salad"}
+{"ex_tr": "Piza di sini enak.", "id": "w-pizza-die", "tr": "piza"}
+{"ex_tr": "Ayamnya dua belas euro.", "id": "w-haehnchen-das", "tr": "ayam (masakan)"}
+{"ex_tr": "Saya mau ikan dengan kentang, ya.", "id": "w-kartoffel-die", "tr": "kentang"}
+{"ex_tr": "Mau hidangan penutup juga?", "id": "w-nachtisch-der", "tr": "hidangan penutup"}
+{"ex_tr": "Minta bonnya, ya!", "id": "w-rechnung-die", "tr": "bon, tagihan"}
+{"ex_tr": "Kamu kasih tip berapa?", "id": "w-trinkgeld-das", "tr": "tip, uang tip"}
+{"ex_tr": "Aku lapar!", "id": "w-hunger-der", "tr": "lapar"}
+{"ex_tr": "Kamu haus?", "id": "w-durst-der", "tr": "haus"}
+{"ex_tr": "Kuenya enak sekali.", "id": "w-lecker", "tr": "enak, lezat"}
+{"ex_tr": "Supnya pedas?", "id": "w-scharf", "tr": "pedas"}
+{"ex_tr": "Terima kasih, saya sudah kenyang.", "id": "w-satt", "tr": "kenyang"}
+{"ex_tr": "Pizanya enak banget!", "id": "w-so", "tr": "begitu, sangat"}
+{"ex_tr": "Dua puluh euro, kembaliannya ambil saja.", "id": "w-stimmtso", "tr": "kembaliannya ambil saja"}
+{"ex_tr": "Kami mau pesan, ya.", "id": "w-bestellen", "tr": "memesan"}
+{"ex_tr": "Apa yang Anda sarankan?", "id": "w-empfehlen", "tr": "menyarankan, merekomendasikan"}
+{"ex_tr": "Boleh saya tawarkan kopi?", "id": "w-anbieten", "tr": "menawarkan"}
+{"ex_tr": "Tempatnya kecil, tapi nyaman.", "id": "w-lokal-das", "tr": "tempat makan, kedai"}
+{"ex_tr": "Kopinya pahit sekali.", "id": "w-bitter", "tr": "pahit"}
+{"ex_tr": "Boleh saya minta bonnya?", "id": "w-bitten", "tr": "meminta, memohon"}
+{"ex_tr": "Kuenya boleh dibungkus?", "id": "w-mitnehmen", "tr": "membawa pulang, membawa"}
+{"ex_tr": "Pakaian di sini mahal.", "id": "w-kleidung-die", "tr": "pakaian, baju"}
+{"ex_tr": "Tokonya di sebelah bank.", "id": "w-geschaeft-das", "tr": "toko"}
+{"ex_tr": "Aku suka jaketnya.", "id": "w-jacke-die", "tr": "jaket"}
+{"ex_tr": "Aku cari celana.", "id": "w-hose-die", "tr": "celana"}
+{"ex_tr": "Kemejanya terlalu kecil.", "id": "w-hemd-das", "tr": "kemeja"}
+{"ex_tr": "Gaunnya cantik sekali.", "id": "w-kleid-das", "tr": "gaun"}
+{"ex_tr": "Aku tidak suka sepatunya.", "id": "w-schuh-der", "tr": "sepatu"}
+{"ex_tr": "Saya mau sweter.", "id": "w-pullover-der", "tr": "sweter"}
+{"ex_tr": "Kamu suka jaketnya?", "id": "w-gefallen", "tr": "disukai (barangnya yang jadi subjek)"}
+{"ex_tr": "Celananya boleh saya coba?", "id": "w-anprobieren", "tr": "mencoba (pakaian)"}
+{"ex_tr": "Ukuran Anda berapa?", "id": "w-groesse-die", "tr": "ukuran"}
+{"ex_tr": "Harganya bagus.", "id": "w-preis-der", "tr": "harga"}
+{"ex_tr": "Kamu ambil jaket yang mana?", "id": "w-welche", "tr": "yang mana"}
+{"ex_tr": "Aku ambil gaun yang merah.", "id": "w-rot", "tr": "merah"}
+{"ex_tr": "Celananya biru.", "id": "w-blau", "tr": "biru"}
+{"ex_tr": "Kamu suka sweter yang hijau?", "id": "w-gruen", "tr": "hijau"}
+{"ex_tr": "Kemeja kuning? Tidak, terima kasih!", "id": "w-gelb", "tr": "kuning"}
+{"ex_tr": "Aku cari sepatu hitam.", "id": "w-schwarz", "tr": "hitam"}
+{"ex_tr": "Kemeja putih itu pas.", "id": "w-weiss", "tr": "putih"}
+{"ex_tr": "Sweter abu-abu itu harganya 40 euro.", "id": "w-grau", "tr": "abu-abu"}
+{"ex_tr": "Aku suka sepatu yang cokelat.", "id": "w-braun", "tr": "cokelat"}
+{"ex_tr": "Jaketnya warna apa?", "id": "w-farbe-die", "tr": "warna"}
+{"ex_tr": "Warna kesukaanku biru.", "id": "w-lieblingsfarbe-die", "tr": "warna kesukaan"}
+{"ex_tr": "Aku perlu tas baru.", "id": "w-tasche-die", "tr": "tas"}
+{"ex_tr": "Hari Sabtu kamu pakai baju apa?", "id": "w-anziehen", "tr": "memakai (baju)"}
+{"ex_tr": "Jaketnya kelihatan bagus.", "id": "w-aussehen", "tr": "kelihatan, tampak"}
+{"ex_tr": "Rambutnya panjang dan hitam.", "id": "w-haar-das", "tr": "rambut"}
+{"ex_tr": "Celananya terlalu panjang.", "id": "w-lang", "tr": "panjang"}
+{"ex_tr": "Sepatunya terlalu lebar.", "id": "w-breit", "tr": "lebar"}
+{"ex_tr": "Kakakku tingginya dua meter!", "id": "w-meter-der", "tr": "meter"}
+{"ex_tr": "Celananya kepanjangan lima sentimeter.", "id": "w-zentimeter-der", "tr": "sentimeter"}
+{"ex_tr": "Tas ini harganya berapa?", "id": "w-diese", "tr": "ini"}
+{"ex_tr": "Bagaimana cuaca hari ini?", "id": "w-wetter-das", "tr": "cuaca"}
+{"ex_tr": "Hari ini hujan.", "id": "w-regnen", "tr": "hujan"}
+{"ex_tr": "Di musim dingin sering turun salju.", "id": "w-schneien", "tr": "turun salju"}
+{"ex_tr": "Hari ini cerah sekali.", "id": "w-sonne-die", "tr": "matahari"}
+{"ex_tr": "Besok matahari bersinar.", "id": "w-scheinen", "tr": "bersinar"}
+{"ex_tr": "Di musim panas cuacanya hangat.", "id": "w-warm", "tr": "hangat, panas"}
+{"ex_tr": "Hari ini dingin sekali.", "id": "w-kalt", "tr": "dingin"}
+{"ex_tr": "Suhunya dua puluh derajat.", "id": "w-grad-das", "tr": "derajat"}
+{"ex_tr": "Di musim semi cuacanya bagus.", "id": "w-fruehling-der", "tr": "musim semi"}
+{"ex_tr": "Di musim panas kami suka berenang.", "id": "w-sommer-der", "tr": "musim panas"}
+{"ex_tr": "Di musim gugur sering hujan.", "id": "w-herbst-der", "tr": "musim gugur"}
+{"ex_tr": "Musim dingin di Berlin itu dingin.", "id": "w-winter-der", "tr": "musim dingin"}
+{"ex_tr": "Satu tahun ada dua belas bulan.", "id": "w-monat-der", "tr": "bulan"}
+{"ex_tr": "Bulan Januari dingin sekali.", "id": "w-januar-der", "tr": "Januari"}
+{"ex_tr": "Bulan Februari di München turun salju.", "id": "w-februar-der", "tr": "Februari"}
+{"ex_tr": "Bulan Maret musim semi datang.", "id": "w-maerz-der", "tr": "Maret"}
+{"ex_tr": "Bulan April sering hujan.", "id": "w-april-der", "tr": "April"}
+{"ex_tr": "Bulan Mei hangat dan indah.", "id": "w-mai-der", "tr": "Mei"}
+{"ex_tr": "Bulan Juni aku libur.", "id": "w-juni-der", "tr": "Juni"}
+{"ex_tr": "Bulan Juli kami pergi ke Italia.", "id": "w-juli-der", "tr": "Juli"}
+{"ex_tr": "Bulan Agustus suhunya sering tiga puluh derajat.", "id": "w-august-der", "tr": "Agustus"}
+{"ex_tr": "Bulan September tidak terlalu hangat.", "id": "w-september-der", "tr": "September"}
+{"ex_tr": "Kakakku datang bulan Oktober.", "id": "w-oktober-der", "tr": "Oktober"}
+{"ex_tr": "Bulan November sering gelap.", "id": "w-november-der", "tr": "November"}
+{"ex_tr": "Bulan Desember kadang-kadang turun salju.", "id": "w-dezember-der", "tr": "Desember"}
+{"ex_tr": "Besok banyak hujan.", "id": "w-regen-der", "tr": "hujan"}
+{"ex_tr": "Hari ini anginnya dingin sekali.", "id": "w-wind-der", "tr": "angin"}
+{"ex_tr": "Di musim semi semuanya hijau.", "id": "w-fruehjahr-das", "tr": "musim semi"}
+{"ex_tr": "Di luar dingin.", "id": "w-draussen", "tr": "di luar"}
+{"ex_tr": "Di utara sering hujan.", "id": "w-norden-der", "tr": "utara"}
+{"ex_tr": "Di selatan cuacanya hangat.", "id": "w-sueden-der", "tr": "selatan"}
+{"ex_tr": "Di barat anginnya kencang.", "id": "w-westen-der", "tr": "barat"}
+{"ex_tr": "Di timur hari ini turun salju.", "id": "w-osten-der", "tr": "timur"}
+{"ex_tr": "Anakku sakit.", "id": "w-krank", "tr": "sakit"}
+{"ex_tr": "Buah itu sehat.", "id": "w-gesund", "tr": "sehat"}
+{"ex_tr": "Kepalaku sakit.", "id": "w-wehtun", "tr": "sakit (bagian tubuh)"}
+{"ex_tr": "Kepalaku sakit sekali.", "id": "w-kopf-der", "tr": "kepala"}
+{"ex_tr": "Perutmu sakit?", "id": "w-bauch-der", "tr": "perut"}
+{"ex_tr": "Tenggorokanku sakit, aku tidak bisa bicara.", "id": "w-hals-der", "tr": "tenggorokan, leher"}
+{"ex_tr": "Ayahku sering sakit punggung.", "id": "w-ruecken-der", "tr": "punggung"}
+{"ex_tr": "Mataku sakit.", "id": "w-auge-das", "tr": "mata"}
+{"ex_tr": "Aku tidak bisa jalan, kakiku sakit.", "id": "w-bein-das", "tr": "kaki"}
+{"ex_tr": "Habis main sepak bola lenganku sakit.", "id": "w-arm-der", "tr": "lengan"}
+{"ex_tr": "Tenggorokanku sakit.", "id": "w-schmerz-der", "tr": "rasa sakit, nyeri"}
+{"ex_tr": "Aku demam, 39 derajat.", "id": "w-fieber-das", "tr": "demam"}
+{"ex_tr": "Aku pilek.", "id": "w-erkaeltung-die", "tr": "masuk angin, pilek"}
+{"ex_tr": "Minum satu tablet di pagi hari.", "id": "w-tablette-die", "tr": "tablet, obat"}
+{"ex_tr": "Tempat praktiknya di sebelah apotek.", "id": "w-praxis-die", "tr": "tempat praktik (dokter)"}
+{"ex_tr": "Anda sebaiknya banyak minum.", "id": "w-sollen", "tr": "sebaiknya, disuruh, harus (kata orang lain)"}
+{"ex_tr": "Hari ini Anda di rumah saja!", "id": "w-bleiben", "tr": "tinggal, tetap"}
+{"ex_tr": "Kamu harus tetap di tempat tidur.", "id": "w-bett-das", "tr": "tempat tidur"}
+{"ex_tr": "Aku sakit sejak hari Senin.", "id": "w-seit", "tr": "sejak"}
+{"ex_tr": "Kemarin aku capek sekali.", "id": "w-gestern", "tr": "kemarin"}
+{"ex_tr": "Tanganku dingin.", "id": "w-hand-die", "tr": "tangan"}
+{"ex_tr": "Mulutku sakit.", "id": "w-mund-der", "tr": "mulut"}
+{"ex_tr": "Saya perlu bantuan.", "id": "w-hilfe-die", "tr": "bantuan, tolong"}
+{"ex_tr": "Hati-hati, ada tangga!", "id": "w-vorsicht-die", "tr": "hati-hati"}
+{"ex_tr": "Selamat siang, Bu Dokter!", "id": "w-doktor-der", "tr": "dokter"}
+{"ex_tr": "Ayahku sudah tidak merokok.", "id": "w-rauchen", "tr": "merokok"}
+{"ex_tr": "Dia merokok sepuluh batang sehari.", "id": "w-zigarette-die", "tr": "rokok"}
+{"ex_tr": "Di sini dilarang merokok.", "id": "w-verboten", "tr": "dilarang"}
+{"ex_tr": "Aku tidak bisa mencium bau apa-apa.", "id": "w-riechen", "tr": "mencium (bau)"}
+{"ex_tr": "Berat badanku 70 kilo.", "id": "w-gewicht-das", "tr": "berat badan"}
+{"ex_tr": "Sayang sekali kakekku sudah meninggal.", "id": "w-tot", "tr": "mati, meninggal"}
+{"ex_tr": "Kakekku: lahir 1930, meninggal 2019.", "id": "w-gestorben", "tr": "meninggal dunia"}
+{"ex_tr": "Ada korek api?", "id": "w-feuer-das", "tr": "api"}
+{"ex_tr": "Aku mau belajar bahasa Jerman.", "id": "w-wollen", "tr": "mau, ingin"}
+{"ex_tr": "Aku kerja di bank.", "id": "w-bei", "tr": "di (tempat kerja, rumah orang)"}
+{"ex_tr": "Email ini untuk bos.", "id": "w-fuer", "tr": "untuk"}
+{"ex_tr": "Rekan kerjaku dari Spanyol.", "id": "w-kollege-der", "tr": "rekan kerja (laki-laki)"}
+{"ex_tr": "Rekan kerjaku namanya Julia.", "id": "w-kollegin-die", "tr": "rekan kerja (perempuan)"}
+{"ex_tr": "Hari ini bosnya tidak ada.", "id": "w-chef-der", "tr": "bos, atasan (laki-laki)"}
+{"ex_tr": "Bosku masih muda sekali.", "id": "w-chefin-die", "tr": "bos, atasan (perempuan)"}
+{"ex_tr": "Kantornya terang dan modern.", "id": "w-buero-das", "tr": "kantor"}
+{"ex_tr": "Perusahaannya di Frankfurt.", "id": "w-firma-die", "tr": "perusahaan"}
+{"ex_tr": "Aku selalu kerja di depan komputer.", "id": "w-computer-der", "tr": "komputer"}
+{"ex_tr": "Pertama aku baca email dari bos.", "id": "w-email-die", "tr": "email"}
+{"ex_tr": "Saya tulis email untuk Bu Weber.", "id": "w-schreiben", "tr": "menulis"}
+{"ex_tr": "Teleponku di mana?", "id": "w-telefon-das", "tr": "telepon"}
+{"ex_tr": "Bos sedang menelepon ke Berlin.", "id": "w-telefonieren", "tr": "menelepon"}
+{"ex_tr": "Rapatnya mulai jam sembilan.", "id": "w-besprechung-die", "tr": "rapat"}
+{"ex_tr": "Jam dua belas kami istirahat.", "id": "w-pause-die", "tr": "istirahat"}
+{"ex_tr": "Jam lima aku pulang kerja.", "id": "w-feierabend-der", "tr": "jam pulang kerja"}
+{"ex_tr": "Kamu bisa bantu aku?", "id": "w-helfen", "tr": "membantu"}
+{"ex_tr": "Pekerjaanku menarik sekali.", "id": "w-interessant", "tr": "menarik"}
+{"ex_tr": "Hari ini melelahkan.", "id": "w-anstrengend", "tr": "melelahkan"}
+{"ex_tr": "Minggu lalu aku kerja banyak.", "id": "w-letzte", "tr": "lalu, terakhir"}
+{"ex_tr": "Hari Minggu hujan lagi.", "id": "w-wieder", "tr": "lagi"}
+{"ex_tr": "Aku bertemu Lisa di kafe.", "id": "w-treffen", "tr": "bertemu"}
+{"ex_tr": "Kami mengunjungi orang tuaku.", "id": "w-besuchen", "tr": "mengunjungi, menjenguk"}
+{"ex_tr": "Pestanya seru sekali!", "id": "w-party-die", "tr": "pesta"}
+{"ex_tr": "Kami berpesta sampai jam dua.", "id": "w-feiern", "tr": "merayakan, berpesta"}
+{"ex_tr": "Hari Sabtu aku membersihkan dapur.", "id": "w-putzen", "tr": "membersihkan"}
+{"ex_tr": "Kamu sudah mencuci mobilnya?", "id": "w-waschen", "tr": "mencuci"}
+{"ex_tr": "Aku merapikan kamarku.", "id": "w-aufraeumen", "tr": "merapikan, membereskan"}
+{"ex_tr": "Hari Minggu kami jalan-jalan.", "id": "w-spazierengehen", "tr": "jalan-jalan"}
+{"ex_tr": "Kamu nonton pertandingannya?", "id": "w-spiel-das", "tr": "pertandingan, permainan"}
+{"ex_tr": "Kami menang!", "id": "w-gewinnen", "tr": "menang"}
+{"ex_tr": "Sayang sekali kami kalah.", "id": "w-verlieren", "tr": "kalah; kehilangan"}
+{"ex_tr": "Ayo cerita, pestanya bagaimana?", "id": "w-erzaehlen", "tr": "bercerita"}
+{"ex_tr": "Akhir pekannya keren!", "id": "w-toll", "tr": "keren, hebat"}
+{"ex_tr": "Filmnya membosankan sekali.", "id": "w-langweilig", "tr": "membosankan"}
+{"ex_tr": "Kamu tidak datang? Sayang sekali!", "id": "w-schade", "tr": "sayang sekali"}
+{"ex_tr": "Hari Minggu kami bakar-bakar di kebun.", "id": "w-grillen", "tr": "bakar-bakar, memanggang"}
+{"ex_tr": "Kami pergi tamasya.", "id": "w-ausflug-der", "tr": "jalan-jalan, tamasya"}
+{"ex_tr": "Kami banyak tertawa.", "id": "w-lachen", "tr": "tertawa"}
+{"ex_tr": "Kami beruntung: tidak hujan.", "id": "w-glueck-das", "tr": "untung; kebahagiaan"}
+{"ex_tr": "Cuacanya indah sekali!", "id": "w-wunderbar", "tr": "indah sekali, luar biasa"}
+{"ex_tr": "Perjalanannya indah sekali.", "id": "w-reise-die", "tr": "perjalanan"}
+{"ex_tr": "Tahun lalu aku banyak bepergian.", "id": "w-reisen", "tr": "bepergian, melakukan perjalanan"}
+{"ex_tr": "Bulan Agustus aku cuti.", "id": "w-urlaub-der", "tr": "liburan, cuti"}
+{"ex_tr": "Kami terbang ke Spanyol.", "id": "w-fliegen", "tr": "terbang, naik pesawat"}
+{"ex_tr": "Pesawatnya mendarat jam sepuluh.", "id": "w-flugzeug-das", "tr": "pesawat"}
+{"ex_tr": "Bandaranya jauh dari kota.", "id": "w-flughafen-der", "tr": "bandara"}
+{"ex_tr": "Aku tidak menemukan koperku.", "id": "w-koffer-der", "tr": "koper"}
+{"ex_tr": "Kapan kamu sampai di Berlin?", "id": "w-ankommen", "tr": "tiba, sampai"}
+{"ex_tr": "Keretanya berangkat jam delapan.", "id": "w-abfahren", "tr": "berangkat"}
+{"ex_tr": "Tiket ke Wina pulang-pergi satu, ya.", "id": "w-zurueck", "tr": "kembali, pulang"}
+{"ex_tr": "Kami menginap di hotel.", "id": "w-uebernachten", "tr": "menginap"}
+{"ex_tr": "Kami berenang di laut.", "id": "w-meer-das", "tr": "laut"}
+{"ex_tr": "Kami mendaki gunung.", "id": "w-berg-der", "tr": "gunung"}
+{"ex_tr": "Danaunya dingin, tapi indah.", "id": "w-see-der", "tr": "danau"}
+{"ex_tr": "Di pantai aku banyak membaca.", "id": "w-strand-der", "tr": "pantai"}
+{"ex_tr": "Austria negara yang indah.", "id": "w-land-das", "tr": "negara; desa, pedesaan"}
+{"ex_tr": "Di Pegunungan Alpen kami banyak mendaki.", "id": "w-wandern", "tr": "mendaki, berjalan kaki jauh"}
+{"ex_tr": "Aku memotret gerejanya.", "id": "w-fotografieren", "tr": "memotret"}
+{"ex_tr": "Bagasiku di mana?", "id": "w-gepaeck-das", "tr": "bagasi, barang bawaan"}
+{"ex_tr": "Kalian berangkat kapan?", "id": "w-abfliegen", "tr": "berangkat (naik pesawat)"}
+{"ex_tr": "Pesawatnya berangkat jam sepuluh.", "id": "w-abflug-der", "tr": "keberangkatan (pesawat)"}
+{"ex_tr": "Aku beli paket perjalanannya di biro perjalanan.", "id": "w-reisebuero-das", "tr": "biro perjalanan"}
+{"ex_tr": "Pemandu wisatanya banyak bercerita.", "id": "w-reisefuehrer-der", "tr": "pemandu wisata; buku panduan wisata"}
+{"ex_tr": "Aku ingin melihat dunia.", "id": "w-welt-die", "tr": "dunia"}
+{"ex_tr": "Kita semua orang Eropa.", "id": "w-europaeer-der", "tr": "orang Eropa"}
+{"ex_tr": "Aku suka kota-kota Eropa.", "id": "w-europaeisch", "tr": "Eropa (sifat)"}
+{"ex_tr": "Saya bukan orang sini.", "id": "w-fremd", "tr": "asing"}
+{"ex_tr": "Di bea cukai kami perlu satu jam.", "id": "w-zoll-der", "tr": "bea cukai"}
+{"ex_tr": "Anak perempuanku sekolah.", "id": "w-schule-die", "tr": "sekolah"}
+{"ex_tr": "Pak Weber punya tiga puluh murid.", "id": "w-schueler-der", "tr": "murid"}
+{"ex_tr": "Pelajarannya mulai jam delapan.", "id": "w-unterricht-der", "tr": "pelajaran, jam belajar"}
+{"ex_tr": "Besok kami ada ulangan.", "id": "w-test-der", "tr": "tes, ulangan"}
+{"ex_tr": "Kami membaca teks dalam bahasa Jerman.", "id": "w-text-der", "tr": "teks, bacaan"}
+{"ex_tr": "Aku sudah mengerjakan semua soal.", "id": "w-aufgabe-die", "tr": "tugas, soal"}
+{"ex_tr": "Kamu punya contoh?", "id": "w-beispiel-das", "tr": "contoh"}
+{"ex_tr": "Siapa yang tahu jawabannya?", "id": "w-loesung-die", "tr": "jawaban, penyelesaian"}
+{"ex_tr": "Hasil tesnya bagus.", "id": "w-ergebnis-das", "tr": "hasil"}
+{"ex_tr": "Topik hari ini pekerjaan.", "id": "w-thema-das", "tr": "tema, topik"}
+{"ex_tr": "Bagian kedua tesnya panjang.", "id": "w-teil-der", "tr": "bagian"}
+{"ex_tr": "Sesudah kuliah aku kerja di Milan.", "id": "w-studium-das", "tr": "kuliah, studi"}
+{"ex_tr": "Aku magang di sebuah perusahaan.", "id": "w-praktikum-das", "tr": "magang"}
+{"ex_tr": "Sara kerja sambilan di kafe.", "id": "w-job-der", "tr": "kerja sambilan, pekerjaan"}
+{"ex_tr": "Dia cari lowongan sebagai sopir.", "id": "w-stelle-die", "tr": "lowongan, posisi (kerja)"}
+{"ex_tr": "Kakakku menganggur sejak bulan Mei.", "id": "w-arbeitslos", "tr": "menganggur"}
+{"ex_tr": "Ibuku punya usaha sendiri, dia punya toko.", "id": "w-selbststaendig", "tr": "wiraswasta, usaha sendiri"}
+{"ex_tr": "Penghasilanmu sebulan berapa?", "id": "w-verdienen", "tr": "mendapat penghasilan, menghasilkan"}
+{"ex_tr": "Anak laki-lakiku masuk TK.", "id": "w-kindergarten-der", "tr": "TK, taman kanak-kanak"}
+{"ex_tr": "Paul bapak rumah tangga dan masak setiap hari.", "id": "w-hausmann-der", "tr": "bapak rumah tangga"}
+{"ex_tr": "Saya sudah pesan kamar.", "id": "w-reservieren", "tr": "memesan (tempat)"}
+{"ex_tr": "Saya mau kamar single untuk dua malam.", "id": "w-einzelzimmer-das", "tr": "kamar untuk satu orang"}
+{"ex_tr": "Kamar double harganya 90 euro.", "id": "w-doppelzimmer-das", "tr": "kamar untuk dua orang"}
+{"ex_tr": "Sarapan dari jam tujuh sampai jam sepuluh.", "id": "w-fruehstueck-das", "tr": "sarapan"}
+{"ex_tr": "Kuncinya di resepsionis.", "id": "w-rezeption-die", "tr": "resepsionis, meja depan"}
+{"ex_tr": "Ini kunci Anda, kamar 12.", "id": "w-schluessel-der", "tr": "kunci"}
+{"ex_tr": "Lift-nya di sana, sebelah kiri.", "id": "w-aufzug-der", "tr": "lift"}
+{"ex_tr": "Air pancurannya dingin.", "id": "w-dusche-die", "tr": "pancuran, shower"}
+{"ex_tr": "Saya perlu handuk satu lagi.", "id": "w-handtuch-das", "tr": "handuk"}
+{"ex_tr": "Anda punya kartu identitas?", "id": "w-ausweis-der", "tr": "kartu identitas"}
+{"ex_tr": "Di sini ada tempat parkir?", "id": "w-parkplatz-der", "tr": "tempat parkir"}
+{"ex_tr": "Teleponnya tidak berfungsi.", "id": "w-funktionieren", "tr": "berfungsi, jalan"}
+{"ex_tr": "Lift-nya rusak.", "id": "w-kaputt", "tr": "rusak"}
+{"ex_tr": "Kamarnya bersih sekali.", "id": "w-sauber", "tr": "bersih"}
+{"ex_tr": "Handuknya kotor.", "id": "w-schmutzig", "tr": "kotor"}
+{"ex_tr": "Anda bisa membangunkan saya jam tujuh?", "id": "w-wecken", "tr": "membangunkan"}
+{"ex_tr": "Besok saya telepon Anda.", "id": "w-anrufen", "tr": "menelepon"}
+{"ex_tr": "Bayar kamarnya di mana?", "id": "w-bezahlen", "tr": "membayar"}
+{"ex_tr": "Sarapannya sudah termasuk?", "id": "w-inklusive", "tr": "termasuk"}
+{"ex_tr": "Kami ambil kamar dengan sarapan dan makan malam.", "id": "w-halbpension-die", "tr": "setengah pensiun (sarapan dan makan malam)"}
+{"ex_tr": "Toiletnya sedang dipakai.", "id": "w-besetzt", "tr": "terpakai, sedang dipakai"}
+{"ex_tr": "Perbaikannya makan waktu dua hari.", "id": "w-reparatur-die", "tr": "perbaikan"}
+{"ex_tr": "Bapak itu memperbaiki lift.", "id": "w-reparieren", "tr": "memperbaiki"}
+{"ex_tr": "Pintu masuknya di sini, sebelah kanan.", "id": "w-eingang-der", "tr": "pintu masuk"}
+{"ex_tr": "Pintu keluarnya di mana, ya?", "id": "w-ausgang-der", "tr": "pintu keluar"}
+{"ex_tr": "Tolong serahkan kuncinya ke resepsionis.", "id": "w-abgeben", "tr": "menyerahkan"}
+{"ex_tr": "Tekan di sini, lalu lift-nya datang.", "id": "w-druecken", "tr": "menekan"}
+{"ex_tr": "Hari Sabtu aku ulang tahun.", "id": "w-geburtstag-der", "tr": "ulang tahun"}
+{"ex_tr": "Pestanya mulai jam delapan.", "id": "w-fest-das", "tr": "pesta, perayaan"}
+{"ex_tr": "Terima kasih atas undangannya!", "id": "w-einladung-die", "tr": "undangan"}
+{"ex_tr": "Aku mengundangmu ke ulang tahunku.", "id": "w-einladen", "tr": "mengundang"}
+{"ex_tr": "Kamu kasih hadiah apa untuknya?", "id": "w-schenken", "tr": "menghadiahkan, memberi hadiah"}
+{"ex_tr": "Kado ini untukmu.", "id": "w-geschenk-das", "tr": "hadiah, kado"}
+{"ex_tr": "Aku memberi bunga kepada ibuku.", "id": "w-geben", "tr": "memberi"}
+{"ex_tr": "Bunga ini untukmu.", "id": "w-blume-die", "tr": "bunga"}
+{"ex_tr": "Kue tartnya enak sekali.", "id": "w-torte-die", "tr": "kue tart"}
+{"ex_tr": "Di atas kuenya ada tiga puluh lilin.", "id": "w-kerze-die", "tr": "lilin"}
+{"ex_tr": "Kami punya dua puluh tamu.", "id": "w-gast-der", "tr": "tamu"}
+{"ex_tr": "Aku bawa kue.", "id": "w-mitbringen", "tr": "membawa (serta)"}
+{"ex_tr": "Kamu kenal kakak perempuanku?", "id": "w-kennen", "tr": "kenal"}
+{"ex_tr": "Aku ingin berkenalan dengan teman-temanmu.", "id": "w-kennenlernen", "tr": "berkenalan, mengenal"}
+{"ex_tr": "Selamat ulang tahun!", "id": "w-herzlichenglueckwunsch", "tr": "selamat"}
+{"ex_tr": "Selamat ulang tahun, Anna!", "id": "w-allesgute", "tr": "semoga sukses, selamat"}
+{"ex_tr": "Ibuku bahagia sekali.", "id": "w-gluecklich", "tr": "bahagia"}
+{"ex_tr": "Hari ini aku senang sekali.", "id": "w-froh", "tr": "senang"}
+{"ex_tr": "Ini kejutan untukmu!", "id": "w-ueberraschung-die", "tr": "kejutan"}
+{"ex_tr": "Kami mengucapkan selamat ulang tahun untukmu!", "id": "w-gratulieren", "tr": "mengucapkan selamat"}
+{"ex_tr": "Terima kasih atas bunganya.", "id": "w-danken", "tr": "berterima kasih"}
+{"ex_tr": "Terima kasih banyak atas kadonya!", "id": "w-dank-der", "tr": "terima kasih"}
+{"ex_tr": "Bulan Mei kami merayakan pernikahan kami.", "id": "w-hochzeit-die", "tr": "pernikahan"}
+{"ex_tr": "Aku tidak sabar menunggu pestanya.", "id": "w-freuen", "tr": "menyenangkan (sich freuen: senang, menantikan)"}
+{"ex_tr": "Salam untuk orang tuamu!", "id": "w-gruss-der", "tr": "salam"}
+{"ex_tr": "Di pesta aku bertemu seorang kenalan.", "id": "w-bekannte-der", "tr": "kenalan"}
+{"ex_tr": "Lagu itu terkenal sekali.", "id": "w-bekannt", "tr": "terkenal, dikenal"}
+{"ex_tr": "Bukunya ada di atas meja.", "id": "w-liegen", "tr": "terletak, berbaring"}
+{"ex_tr": "Kursinya di samping tempat tidur.", "id": "w-stehen", "tr": "berdiri, ada (tegak)"}
+{"ex_tr": "Lukisannya tergantung di dinding.", "id": "w-haengen", "tr": "tergantung"}
+{"ex_tr": "Kucingnya tidur di atas sofa.", "id": "w-auf", "tr": "di atas (menempel)"}
+{"ex_tr": "Anjingnya di bawah meja.", "id": "w-unter", "tr": "di bawah"}
+{"ex_tr": "Lampunya tergantung di atas meja.", "id": "w-ueber", "tr": "di atas (tidak menempel)"}
+{"ex_tr": "Sepedanya di depan rumah.", "id": "w-vor", "tr": "di depan"}
+{"ex_tr": "Kebunnya di belakang rumah.", "id": "w-hinter", "tr": "di belakang"}
+{"ex_tr": "Sofanya di antara jendela dan pintu.", "id": "w-zwischen", "tr": "di antara"}
+{"ex_tr": "Kita masih perlu dua kursi lagi.", "id": "w-stuhl-der", "tr": "kursi"}
+{"ex_tr": "Sofanya baru dan nyaman sekali.", "id": "w-sofa-das", "tr": "sofa"}
+{"ex_tr": "Jaketnya tergantung di lemari.", "id": "w-schrank-der", "tr": "lemari"}
+{"ex_tr": "Buku-bukunya ada di rak.", "id": "w-regal-das", "tr": "rak"}
+{"ex_tr": "Lampunya di samping sofa.", "id": "w-lampe-die", "tr": "lampu"}
+{"ex_tr": "Mejanya di depan jendela.", "id": "w-fenster-das", "tr": "jendela"}
+{"ex_tr": "Kuncinya ada di depan pintu.", "id": "w-tuer-die", "tr": "pintu"}
+{"ex_tr": "Di dinding tergantung sebuah foto.", "id": "w-wand-die", "tr": "dinding"}
+{"ex_tr": "Sepatunya ada di lantai.", "id": "w-boden-der", "tr": "lantai"}
+{"ex_tr": "Karpet di ruang tamu warnanya merah.", "id": "w-teppich-der", "tr": "karpet"}
+{"ex_tr": "Lukisannya tergantung di atas sofa.", "id": "w-bild-das", "tr": "lukisan, gambar"}
+{"ex_tr": "Kucingnya di mana? Di bawah tempat tidur!", "id": "w-katze-die", "tr": "kucing"}
+{"ex_tr": "Aku taruh bukunya di atas meja.", "id": "w-legen", "tr": "menaruh (berbaring)"}
+{"ex_tr": "Kita taruh sofanya di depan jendela.", "id": "w-stellen", "tr": "menaruh (tegak)"}
+{"ex_tr": "Anak-anak duduk di sofa.", "id": "w-sitzen", "tr": "duduk"}
+{"ex_tr": "Di kiri ada tempat tidur, dan di sampingnya ada lemari.", "id": "w-daneben", "tr": "di sampingnya"}
+{"ex_tr": "Kamar mandinya di ujung sebelah kiri.", "id": "w-hinten", "tr": "di belakang, di ujung"}
+{"ex_tr": "Apartemennya punya tiga ruangan.", "id": "w-raum-der", "tr": "ruang, ruangan"}
+{"ex_tr": "Semuanya beres?", "id": "w-ordnung-die", "tr": "keteraturan (in Ordnung: beres)"}
+{"ex_tr": "Sepeda itu milik kakakku.", "id": "w-gehoeren", "tr": "milik, kepunyaan"}
+{"ex_tr": "Pak Weber menyewakan apartemen.", "id": "w-vermieten", "tr": "menyewakan"}
+{"ex_tr": "Pemilik rumahnya tinggal di lantai bawah.", "id": "w-vermieter-der", "tr": "pemilik rumah sewaan"}
+{"ex_tr": "Bulan Mei kami pindah.", "id": "w-ausziehen", "tr": "pindah (keluar dari rumah); melepas (baju)"}
+{"ex_tr": "Kunciku hilang!", "id": "w-wegsein", "tr": "hilang"}
+{"ex_tr": "Kereta ke München berangkat dari jalur 7.", "id": "w-gleis-das", "tr": "jalur (kereta)"}
+{"ex_tr": "Keberangkatannya jam 14.30.", "id": "w-abfahrt-die", "tr": "keberangkatan"}
+{"ex_tr": "Tiba di Berlin jam 18.", "id": "w-ankunft-die", "tr": "kedatangan"}
+{"ex_tr": "Keretanya terlambat sepuluh menit.", "id": "w-verspaetung-die", "tr": "keterlambatan"}
+{"ex_tr": "Hari ini keretanya tepat waktu?", "id": "w-puenktlich", "tr": "tepat waktu"}
+{"ex_tr": "Jadwalnya tergantung di dinding sana.", "id": "w-fahrplan-der", "tr": "jadwal (kereta, bus)"}
+{"ex_tr": "Silakan tanya di bagian informasi.", "id": "w-auskunft-die", "tr": "bagian informasi; keterangan"}
+{"ex_tr": "Kamu dengar pengumumannya?", "id": "w-durchsage-die", "tr": "pengumuman"}
+{"ex_tr": "Tiketnya aku beli di mesin.", "id": "w-automat-der", "tr": "mesin (tiket)"}
+{"ex_tr": "Tiket ke Köln satu, sekali jalan.", "id": "w-einfach", "tr": "mudah; sekali jalan"}
+{"ex_tr": "Ke Hamburg, pulang-pergi.", "id": "w-hinundzurueck", "tr": "pulang-pergi"}
+{"ex_tr": "Kelas dua lebih murah.", "id": "w-klasse-die", "tr": "kelas"}
+{"ex_tr": "Kami menunggu kereta.", "id": "w-warten", "tr": "menunggu"}
+{"ex_tr": "Cepat, nanti kita ketinggalan kereta!", "id": "w-verpassen", "tr": "ketinggalan"}
+{"ex_tr": "Keretanya berangkat jam berapa tepatnya?", "id": "w-genau", "tr": "tepat, persis"}
+{"ex_tr": "Perjalanannya singkat, cuma satu jam.", "id": "w-kurz", "tr": "singkat, pendek"}
+{"ex_tr": "Kami menunggu di peron.", "id": "w-bahnsteig-der", "tr": "peron"}
+{"ex_tr": "Di Frankfurt aku cuma punya sepuluh menit untuk ganti kereta.", "id": "w-anschluss-der", "tr": "sambungan (kereta lanjutan)"}
+{"ex_tr": "Aku beli tiketnya di internet.", "id": "w-ticket-das", "tr": "tiket"}
+{"ex_tr": "Aku tidak dengar pengumumannya.", "id": "w-ansage-die", "tr": "pengumuman"}
+{"ex_tr": "Mesin tiketnya ada di hall.", "id": "w-halle-die", "tr": "aula, hall"}
+{"ex_tr": "Tiket untuk dua orang dewasa.", "id": "w-erwachsene-der", "tr": "orang dewasa"}
+{"ex_tr": "Untuk remaja tiketnya lebih murah.", "id": "w-jugendliche-der", "tr": "remaja"}
+{"ex_tr": "Perhatian, kereta akan berangkat!", "id": "w-achtung-die", "tr": "perhatian, awas"}
+{"ex_tr": "Pintunya terbuka otomatis.", "id": "w-automatisch", "tr": "otomatis"}
+{"ex_tr": "Kami tinggal di lantai tiga.", "id": "w-dritte", "tr": "ketiga"}
+{"ex_tr": "Hari ini hari keempatku di Berlin.", "id": "w-vierte", "tr": "keempat"}
+{"ex_tr": "Aku kirim pesan untukmu.", "id": "w-nachricht-die", "tr": "pesan; berita"}
+{"ex_tr": "HP-ku rusak.", "id": "w-handy-das", "tr": "HP, ponsel"}
+{"ex_tr": "Nomormu berapa?", "id": "w-nummer-die", "tr": "nomor"}
+{"ex_tr": "Tolong kirim alamatmu!", "id": "w-adresse-die", "tr": "alamat"}
+{"ex_tr": "Aku menulis surat untuk ibuku.", "id": "w-brief-der", "tr": "surat"}
+{"ex_tr": "Saya ada pertanyaan.", "id": "w-frage-die", "tr": "pertanyaan"}
+{"ex_tr": "Terima kasih atas jawabanmu!", "id": "w-antwort-die", "tr": "jawaban"}
+{"ex_tr": "Tolong cepat balas, ya!", "id": "w-antworten", "tr": "menjawab, membalas"}
+{"ex_tr": "Kirim fotonya, dong!", "id": "w-schicken", "tr": "mengirim"}
+{"ex_tr": "Tolong telepon aku balik!", "id": "w-zurueckrufen", "tr": "menelepon balik"}
+{"ex_tr": "Aku tidak bisa menghubungimu.", "id": "w-erreichen", "tr": "menghubungi (lewat telepon)"}
+{"ex_tr": "Aku lupa nomormu.", "id": "w-vergessen", "tr": "lupa"}
+{"ex_tr": "Jangan lupa tiketnya!", "id": "w-denken", "tr": "berpikir, ingat"}
+{"ex_tr": "Aku sering memikirkanmu.", "id": "w-an", "tr": "(memikirkan) tentang; di dekat"}
+{"ex_tr": "Anna yang baik, apa kabar?", "id": "w-liebe", "tr": "yang terkasih, yang baik (dalam surat)"}
+{"ex_tr": "Salam hangat dari Roma!", "id": "w-vielegruesse", "tr": "salam hangat"}
+{"ex_tr": "Sampai jumpa lagi, Tom!", "id": "w-bald", "tr": "segera, sebentar lagi"}
+{"ex_tr": "Kamu sudah di rumah?", "id": "w-schon", "tr": "sudah"}
+{"ex_tr": "Kirimi aku pesan, dong!", "id": "w-mal", "tr": "(membuat permintaan lebih ramah); kali"}
+{"ex_tr": "Terima kasih atas telepon Anda. Sampai jumpa!", "id": "w-aufwiederhoeren", "tr": "sampai jumpa (di telepon)"}
+{"ex_tr": "Aku tunggu teleponmu.", "id": "w-anruf-der", "tr": "panggilan telepon"}
+{"ex_tr": "Tolong tinggalkan pesan di mesin penjawab!", "id": "w-anrufbeantworter-der", "tr": "mesin penjawab telepon"}
+{"ex_tr": "Pembicaraan dengan bos berjalan baik.", "id": "w-gespraech-das", "tr": "percakapan, pembicaraan"}
+{"ex_tr": "Klik fotonya!", "id": "w-anklicken", "tr": "mengeklik"}
+{"ex_tr": "Di mobil aku suka mendengarkan CD.", "id": "w-cd-die", "tr": "CD"}
+{"ex_tr": "Kamu mau nonton konser?", "id": "w-lust-die", "tr": "keinginan, minat"}
+{"ex_tr": "Ide bagus!", "id": "w-idee-die", "tr": "ide"}
+{"ex_tr": "Kamu punya usul?", "id": "w-vorschlag-der", "tr": "usul, saran"}
+{"ex_tr": "Konsernya mulai jam sembilan.", "id": "w-konzert-das", "tr": "konser"}
+{"ex_tr": "Nanti kita ke bar.", "id": "w-bar-die", "tr": "bar"}
+{"ex_tr": "Kita nonton teater, yuk?", "id": "w-theater-das", "tr": "teater"}
+{"ex_tr": "Aku punya dua tiket untuk konsernya.", "id": "w-karte-die", "tr": "tiket; kartu; peta"}
+{"ex_tr": "Hari Sabtu kita keluar.", "id": "w-ausgehen", "tr": "keluar (malam), jalan-jalan"}
+{"ex_tr": "Aku jemput kamu jam delapan.", "id": "w-abholen", "tr": "menjemput"}
+{"ex_tr": "Sebelumnya kita makan piza.", "id": "w-vorher", "tr": "sebelumnya"}
+{"ex_tr": "Habis itu? Kita ke bar lagi?", "id": "w-nachher", "tr": "sesudahnya, nanti"}
+{"ex_tr": "Hari Minggu kita masak bersama.", "id": "w-gemeinsam", "tr": "bersama"}
+{"ex_tr": "Tidak masalah.", "id": "w-problem-das", "tr": "masalah"}
+{"ex_tr": "Filmnya mulai kapan? Tidak tahu!", "id": "w-keineahnung", "tr": "tidak tahu sama sekali"}
+{"ex_tr": "Bioskop atau teater? Terserah.", "id": "w-egal", "tr": "terserah, sama saja"}
+{"ex_tr": "Kamu yakin?", "id": "w-sicher", "tr": "yakin; aman"}
+{"ex_tr": "Oke, sampai hari Sabtu!", "id": "w-okay", "tr": "oke"}
+{"ex_tr": "Konsernya keren!", "id": "w-super", "tr": "hebat, keren"}
+{"ex_tr": "Hari Sabtu kita ke diskotek.", "id": "w-disco-die", "tr": "diskotek"}
+{"ex_tr": "Kami pergi ke Wina berombongan.", "id": "w-gruppe-die", "tr": "kelompok; grup (musik)"}
+{"ex_tr": "Kamu ikut ke bioskop?", "id": "w-mitkommen", "tr": "ikut"}
+{"ex_tr": "Kami main sepak bola. Kamu ikut?", "id": "w-mitmachen", "tr": "ikut serta"}
+{"ex_tr": "Anak laki-lakiku main sepak bola di klub.", "id": "w-verein-der", "tr": "klub, perkumpulan"}
+{"ex_tr": "Di musim panas kami sering ke kolam renang.", "id": "w-schwimmbad-das", "tr": "kolam renang"}
+{"ex_tr": "Aku tidak suka nonton bioskop sendirian.", "id": "w-allein", "tr": "sendirian"}
+{"ex_tr": "Hari Sabtu kita berdua ada waktu.", "id": "w-beide", "tr": "keduanya, kita berdua"}
+{"ex_tr": "Kamu marah sama aku?", "id": "w-boese", "tr": "marah; jahat"}
+{"ex_tr": "Maaf, saya tidak mengerti.", "id": "w-verstehen", "tr": "mengerti, paham"}
+{"ex_tr": "Malam hari aku mengulang kosakata.", "id": "w-wiederholen", "tr": "mengulang"}
+{"ex_tr": "Gurunya bilang apa?", "id": "w-sagen", "tr": "berkata, bilang"}
+{"ex_tr": "Kata ini artinya apa?", "id": "w-bedeuten", "tr": "berarti"}
+{"ex_tr": "Guru menjelaskan tata bahasanya.", "id": "w-erklaeren", "tr": "menjelaskan"}
+{"ex_tr": "Kami berlatih bahasa Jerman bersama.", "id": "w-ueben", "tr": "berlatih"}
+{"ex_tr": "Itu ditulis bagaimana?", "id": "w-man", "tr": "orang (umum)"}
+{"ex_tr": "Kata ini aku tidak tahu.", "id": "w-wort-das", "tr": "kata"}
+{"ex_tr": "Tolong tulis lima kalimat.", "id": "w-satz-der", "tr": "kalimat"}
+{"ex_tr": "Aku masih banyak salah.", "id": "w-fehler-der", "tr": "kesalahan"}
+{"ex_tr": "Bahasa Jerman itu bahasa yang indah.", "id": "w-sprache-die", "tr": "bahasa"}
+{"ex_tr": "Tata bahasanya tidak mudah.", "id": "w-grammatik-die", "tr": "tata bahasa"}
+{"ex_tr": "Sekarang kita mengerjakan latihan.", "id": "w-uebung-die", "tr": "latihan"}
+{"ex_tr": "Kursusnya hari Selasa dan Kamis.", "id": "w-kurs-der", "tr": "kursus"}
+{"ex_tr": "Kamu sudah mengerjakan PR?", "id": "w-hausaufgabe-die", "tr": "PR, pekerjaan rumah"}
+{"ex_tr": "Tolong bicara pelan-pelan!", "id": "w-langsam", "tr": "pelan, lambat"}
+{"ex_tr": "Ini benar?", "id": "w-richtig", "tr": "benar"}
+{"ex_tr": "Bukan, itu salah.", "id": "w-falsch", "tr": "salah"}
+{"ex_tr": "Bahasa Jerman tidak terlalu sulit.", "id": "w-schwer", "tr": "sulit; berat"}
+{"ex_tr": "Latihannya mudah.", "id": "w-leicht", "tr": "mudah; ringan"}
+{"ex_tr": "Sekali lagi, ya!", "id": "w-nocheinmal", "tr": "sekali lagi"}
+{"ex_tr": "Beri tanda silang pada jawaban yang benar!", "id": "w-ankreuzen", "tr": "memberi tanda silang"}
+{"ex_tr": "Pernyataan ini benar atau salah?", "id": "w-aussage-die", "tr": "pernyataan"}
+{"ex_tr": "Siapa yang tidak hadir hari ini?", "id": "w-fehlen", "tr": "tidak hadir; kurang"}
+{"ex_tr": "Apakah itu bisa?", "id": "w-moeglich", "tr": "mungkin, bisa"}
+{"ex_tr": "Salah itu wajar.", "id": "w-normal", "tr": "biasa, wajar"}
+{"ex_tr": "Tolong bicaranya jangan keras-keras!", "id": "w-leise", "tr": "pelan, tidak keras (suara)"}
+{"ex_tr": "Saya minta maaf karena terlambat.", "id": "w-entschuldigen", "tr": "memaafkan (sich entschuldigen: minta maaf)"}
+{"ex_tr": "Dia tidak sabar menunggu kursusnya.", "id": "w-sich", "tr": "diri (refleksif)"}
+{"ex_tr": "Berlin punya banyak tempat wisata.", "id": "w-sehenswuerdigkeit-die", "tr": "tempat wisata"}
+{"ex_tr": "Menara di Alexanderplatz tinggi sekali.", "id": "w-turm-der", "tr": "menara"}
+{"ex_tr": "Istananya sangat tua dan indah.", "id": "w-schloss-das", "tr": "istana, kastil"}
+{"ex_tr": "Kami menyeberangi jembatan.", "id": "w-bruecke-die", "tr": "jembatan"}
+{"ex_tr": "Di taman kami main sepak bola.", "id": "w-park-der", "tr": "taman"}
+{"ex_tr": "Spree adalah sungai di Berlin.", "id": "w-fluss-der", "tr": "sungai"}
+{"ex_tr": "Kami melihat sepotong Tembok Berlin.", "id": "w-mauer-die", "tr": "tembok"}
+{"ex_tr": "Aku suka sekali pamerannya.", "id": "w-ausstellung-die", "tr": "pameran"}
+{"ex_tr": "Tur berpemandunya mulai jam sepuluh.", "id": "w-fuehrung-die", "tr": "tur berpemandu"}
+{"ex_tr": "Tiket masuknya dua belas euro.", "id": "w-eintritt-der", "tr": "tiket masuk"}
+{"ex_tr": "Kamu punya peta kota?", "id": "w-stadtplan-der", "tr": "peta kota"}
+{"ex_tr": "Di musim panas banyak turis di Berlin.", "id": "w-tourist-der", "tr": "turis, wisatawan"}
+{"ex_tr": "Hari ini kami mengunjungi istana.", "id": "w-besichtigen", "tr": "mengunjungi, melihat-lihat (tempat)"}
+{"ex_tr": "Museumnya buka jam berapa?", "id": "w-oeffnen", "tr": "membuka; buka"}
+{"ex_tr": "Museumnya buka dari jam 10 sampai jam 18.", "id": "w-geoeffnet", "tr": "buka"}
+{"ex_tr": "Hari Senin museumnya tutup.", "id": "w-geschlossen", "tr": "tutup"}
+{"ex_tr": "Gerbang Brandenburg sangat terkenal.", "id": "w-beruehmt", "tr": "terkenal"}
+{"ex_tr": "Kota ini punya banyak rumah bersejarah.", "id": "w-historisch", "tr": "bersejarah"}
+{"ex_tr": "Busnya penuh sesak.", "id": "w-voll", "tr": "penuh"}
+{"ex_tr": "Di taman ada banyak pohon tua.", "id": "w-baum-der", "tr": "pohon"}
+{"ex_tr": "Museumnya tutup jam 18.", "id": "w-schliessen", "tr": "menutup; tutup"}
+{"ex_tr": "Menaranya setinggi 368 meter.", "id": "w-hoch", "tr": "tinggi"}
+{"ex_tr": "Dari atas pemandangannya bagus sekali.", "id": "w-blick-der", "tr": "pandangan, pemandangan"}
+{"ex_tr": "Berlin punya banyak acara budaya.", "id": "w-kulturell", "tr": "budaya, kultural"}
+{"ex_tr": "Biasanya aku naik kereta bawah tanah.", "id": "w-meistens", "tr": "biasanya"}
+{"ex_tr": "Aku ingin sekali tinggal di Wina.", "id": "w-wuerdegern", "tr": "ingin sekali (kalau bisa)"}
+{"ex_tr": "Apa rencanamu untuk tahun depan?", "id": "w-plan-der", "tr": "rencana"}
+{"ex_tr": "Keinginanku jalan-jalan ke Spanyol.", "id": "w-wunsch-der", "tr": "keinginan, harapan"}
+{"ex_tr": "Rumah di tepi laut adalah impianku.", "id": "w-traum-der", "tr": "mimpi, impian"}
+{"ex_tr": "Targetku ujian bulan Juni.", "id": "w-ziel-das", "tr": "tujuan, target"}
+{"ex_tr": "Di masa depan aku ingin bekerja di luar negeri.", "id": "w-zukunft-die", "tr": "masa depan"}
+{"ex_tr": "Saudara laki-lakiku tinggal di luar negeri.", "id": "w-ausland-das", "tr": "luar negeri"}
+{"ex_tr": "Bulan Mei aku ada ujian.", "id": "w-pruefung-die", "tr": "ujian"}
+{"ex_tr": "Aku lulus ujian!", "id": "w-bestehen", "tr": "lulus (ujian)"}
+{"ex_tr": "Kami sedang merencanakan perjalanan ke Wina.", "id": "w-planen", "tr": "merencanakan"}
+{"ex_tr": "Semoga cuacanya cerah.", "id": "w-hoffen", "tr": "berharap"}
+{"ex_tr": "Kurasa dia sakit.", "id": "w-glauben", "tr": "percaya; mengira"}
+{"ex_tr": "Tahun depan kami pindah ke Berlin.", "id": "w-umziehen", "tr": "pindah (rumah)"}
+{"ex_tr": "Aku belajar bahasa Jerman karena aku bekerja di Berlin.", "id": "w-weil", "tr": "karena"}
+{"ex_tr": "Aku harap kamu datang.", "id": "w-dass", "tr": "bahwa"}
+{"ex_tr": "Ujian ini sangat penting bagiku.", "id": "w-wichtig", "tr": "penting"}
+{"ex_tr": "Kamu pasti lulus ujiannya!", "id": "w-bestimmt", "tr": "pasti"}
+{"ex_tr": "Akhirnya kita liburan!", "id": "w-endlich", "tr": "akhirnya"}
+{"ex_tr": "Aku ingin menjadi guru.", "id": "w-werden", "tr": "menjadi"}
+{"ex_tr": "Saudara perempuanku mengurus kucingnya.", "id": "w-kuemmern", "tr": "(sich kümmern um) mengurus"}
+{"ex_tr": "Dengan satu juta euro aku beli rumah di tepi laut.", "id": "w-million-die", "tr": "juta"}
+{"ex_tr": "Perusahaan itu mendapat satu miliar euro setahun.", "id": "w-milliarde-die", "tr": "miliar"}
+{"ex_tr": "Hidupku di Berlin menyenangkan.", "id": "w-leben-das", "tr": "hidup, kehidupan"}
+{"ex_tr": "Aku tinggal di Jerman sejak dua tahun lalu.", "id": "w-leben", "tr": "hidup, tinggal"}
+{"ex_tr": "Orang-orang di sini ramah sekali.", "id": "w-mensch-der", "tr": "manusia, orang"}
+{"ex_tr": "Keluargamu ada berapa orang?", "id": "w-person-die", "tr": "orang (hitungan)"}
+{"ex_tr": "Hobiku membaca dan berenang.", "id": "w-hobby-das", "tr": "hobi"}
+{"ex_tr": "Tanah airku Italia.", "id": "w-heimat-die", "tr": "kampung halaman, tanah air"}
+{"ex_tr": "Itu pengalaman yang luar biasa.", "id": "w-erfahrung-die", "tr": "pengalaman"}
+{"ex_tr": "Di tandem aku bicara bahasa Jerman dan bahasa Italia.", "id": "w-tandem-das", "tr": "tandem (tukar bahasa)"}
+{"ex_tr": "Aku rindu keluargaku.", "id": "w-vermissen", "tr": "rindu"}
+{"ex_tr": "Rekan kerjamu baik-baik sekali.", "id": "w-nett", "tr": "baik, menyenangkan"}
+{"ex_tr": "Ibu di resepsionis itu ramah sekali.", "id": "w-freundlich", "tr": "ramah"}
+{"ex_tr": "Saudara laki-lakiku lucu sekali.", "id": "w-lustig", "tr": "lucu, asyik"}
+{"ex_tr": "Aku selalu jujur.", "id": "w-ehrlich", "tr": "jujur"}
+{"ex_tr": "Aku puas dengan pekerjaanku.", "id": "w-zufrieden", "tr": "puas"}
+{"ex_tr": "Aku bangga padamu!", "id": "w-stolz", "tr": "bangga"}
+{"ex_tr": "Aku suka Jerman, karena itu aku belajar bahasa Jerman.", "id": "w-deshalb", "tr": "karena itu"}
+{"ex_tr": "Waktuku tidak cukup.", "id": "w-genug", "tr": "cukup"}
+{"ex_tr": "Boleh saya memperkenalkan diri? Nama saya Lena.", "id": "w-vorstellen", "tr": "memperkenalkan (sich vorstellen: memperkenalkan diri)"}
+{"ex_tr": "Aku juga ingin melihat negara-negara lain.", "id": "w-andere", "tr": "lain"}
+{"ex_tr": "Terakhir, kita minum kopi dulu.", "id": "w-schluss-der", "tr": "akhir (zum Schluss: terakhir)"}
+{"ex_tr": "Pasanganku berasal dari Austria.", "id": "w-partner-der", "tr": "pasangan; rekan (laki-laki)"}
+{"ex_tr": "Rekan tandemku namanya Emma.", "id": "w-partnerin-die", "tr": "pasangan; rekan (perempuan)"}

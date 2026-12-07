@@ -1,0 +1,16 @@
+{
+  "id": "esempio.lista-spesa",
+  "kind": "app",
+  "version": "1.0",
+  "group": {"it": "In casa", "en": "At home"},
+  "title": {"it": "Lista della spesa", "en": "Shopping list"},
+  "summary": {
+    "it": "Cosa comprare, da spuntare mentre fai la spesa.",
+    "en": "What to buy, ticked off as you shop."
+  },
+  "say": {"it": "aggiungi il latte alla spesa", "en": "add milk to the shopping list"},
+  "preview": [
+    {"who": "user", "text": {"it": "Metti in lista latte e due pagnotte", "en": "Put milk and two loaves on the list"}},
+    {"who": "jenny", "text": {"it": "Fatto: latte, pane (2). Ora sono 5 cose.", "en": "Done: milk, bread (2). That makes 5 things."}}
+  ]
+}

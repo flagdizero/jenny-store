@@ -1,0 +1,171 @@
+{
+  "format": 3,
+  "name": {"it": "Note", "en": "Notes"},
+  "description": "The user's notes, lists and to-dos, in coloured folders. Read AGENT.md before using it",
+  "icon": "ti-notes",
+  "data": {
+    "notes": {
+      "fields": {
+        "folder": {
+          "type": "string",
+          "description": "Exact name of an existing folder, or \"\" for none"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "note",
+            "list"
+          ],
+          "description": "note = free text; list = entries to tick"
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Pinned notes stay on top; false unless asked"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Short title, in the user's words"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 5000,
+          "description": "The body of a note; \"\" for a list"
+        },
+        "updated": {
+          "type": "string",
+          "description": "Now, ISO 8601 with timezone offset"
+        }
+      },
+      "required": [
+        "title",
+        "kind",
+        "text",
+        "folder",
+        "pinned",
+        "updated"
+      ],
+      "ops": {
+        "query": "Notes and lists, oldest first. Filter by exact folder name, kind or pinned; no filter returns them all",
+        "add": "Create a note (free text) or a list (its entries are items, added with add_item)",
+        "update": "Change some fields of a note or list: title, text, folder, pin, or turn a note into a list. Always send updated",
+        "delete": "Delete a note or list. For a list, delete its items first. Only when the user asked",
+        "set": "For the screen's Undo only: puts back a deleted note exactly as it was. Never use it in chat"
+      }
+    },
+    "items": {
+      "fields": {
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Id of the list (a note with kind list)"
+        },
+        "done": {
+          "type": "boolean",
+          "description": "false for a new entry"
+        },
+        "todo": {
+          "type": "boolean",
+          "description": "true if due is not \"\" or urgent is true, else false"
+        },
+        "urgent": {
+          "type": "boolean",
+          "description": "The star: true only if the user says it is urgent or important"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "The entry, in the user's words"
+        },
+        "due": {
+          "type": "string",
+          "description": "Day it must be done by, YYYY-MM-DD in the user's timezone, or \"\" for none"
+        }
+      },
+      "required": [
+        "note",
+        "text",
+        "done",
+        "urgent",
+        "due",
+        "todo"
+      ],
+      "ops": {
+        "query": "Entries of lists, oldest first. Filter by note (the list's id), done, todo or urgent; todo=true done=false is everything still to do that has a date or a star",
+        "add": "Add one entry to a list; one call per entry. todo must be true exactly when due is not empty or urgent is true",
+        "update": "Change an entry: tick or untick it (done), rename it, set or clear its date or star, move it to another list. When due or urgent change, send todo too",
+        "delete": "Remove one entry from its list",
+        "set": "For the screen's Undo only: puts back a deleted entry exactly as it was. Never use it in chat"
+      }
+    },
+    "folders": {
+      "fields": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Short, capitalised, in the user's language"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "sage",
+            "sea",
+            "lavender",
+            "sand",
+            "clay"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "color"
+      ],
+      "ops": {
+        "query": "The folders, with their colour",
+        "add": "Create a folder. Only when the user asks for one",
+        "update": "Rename a folder or change its colour. After a rename, move its notes to the new name too",
+        "delete": "Delete a folder. Its notes stay, in no folder: set their folder to \"\" first"
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "da_fare",
+      "name": {
+        "it": "Da fare",
+        "en": "To do"
+      },
+      "opens": "todo",
+      "collection": "items",
+      "where": {
+        "todo": true,
+        "done": false
+      },
+      "meta": {
+        "count": true,
+        "where": {
+          "todo": true,
+          "done": false
+        },
+        "label": {
+          "it": "da fare",
+          "en": "to do"
+        }
+      },
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": {
+            "text": {
+              "label": ""
+            }
+          },
+          "max": 4
+        }
+      ]
+    }
+  ]
+}

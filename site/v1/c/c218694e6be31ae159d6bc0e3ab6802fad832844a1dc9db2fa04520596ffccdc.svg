@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480"><defs><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity=".28"/></filter> <filter id="ss" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".22"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+<rect width="800" height="480" fill="url(#bg)"/>
+<g filter="url(#sh)"><g transform="rotate(-10 240 260)"><rect x="150" y="130" width="190" height="250" rx="26" fill="#a78bfa"/><rect x="176" y="168" width="110" height="14" rx="7" fill="#fff" opacity=".8"/><rect x="176" y="198" width="140" height="12" rx="6" fill="#fff" opacity=".5"/><rect x="176" y="222" width="120" height="12" rx="6" fill="#fff" opacity=".5"/></g></g>
+<g filter="url(#sh)"><g transform="rotate(10 560 260)"><rect x="460" y="130" width="190" height="250" rx="26" fill="#60c3a6"/><rect x="486" y="168" width="110" height="14" rx="7" fill="#fff" opacity=".8"/><rect x="486" y="198" width="140" height="12" rx="6" fill="#fff" opacity=".5"/><rect x="486" y="222" width="100" height="12" rx="6" fill="#fff" opacity=".5"/></g></g>
+<g filter="url(#sh)"><rect x="290" y="100" width="220" height="296" rx="28" fill="#fff"/></g>
+<path d="M290 128a28 28 0 0 1 28-28h164a28 28 0 0 1 28 28v28H290z" fill="#1f2a24"/>
+<g transform="translate(320 186)"><rect width="34" height="34" rx="9" fill="#22c55e"/><path d="M8 17l7 7 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="11" width="110" height="13" rx="6" fill="#d6d3d1"/>
+<g transform="translate(0 60)"><rect width="34" height="34" rx="9" fill="none" stroke="#1f2a24" stroke-width="5"/><rect x="50" y="11" width="100" height="13" rx="6" fill="#1f2a24"/></g>
+<g transform="translate(0 120)"><rect width="34" height="34" rx="9" fill="none" stroke="#1f2a24" stroke-width="5"/><rect x="50" y="11" width="80" height="13" rx="6" fill="#1f2a24"/><rect x="138" y="7" width="22" height="22" rx="11" fill="#ef4444"/></g></g>
+<path transform="translate(0 34)" d="M492 70l14 30 32 4-24 22 6 32-28-16-28 16 6-32-24-22 32-4z" fill="#ef4444" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+</svg>

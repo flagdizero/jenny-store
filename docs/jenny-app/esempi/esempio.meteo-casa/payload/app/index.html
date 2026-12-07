@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meteo di casa</title>
+  <link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+  <script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+  <script src="/html-mobile/assets/vendor/d3@7/d3.min.js"></script>
+  <script src="/html-mobile/assets/apps/jenny-charts.js"></script>
+  <style>
+    main { padding: 12px 16px 32px; display: grid; gap: 12px; }
+    .now { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    #chart { height: 180px; }
+    .place { display: flex; align-items: center; gap: 8px; color: var(--text2); }
+  </style>
+</head>
+<body>
+  <main id="app"><div class="empty" id="loading"></div></main>
+  <script>
+    const STRINGS = {
+      it: { loading: 'Carico…', none: 'Ancora nessuna lettura: arriva entro mezz\'ora.',
+            feels: 'percepita', rain: 'pioggia', wind: 'vento', week: 'Ultimi 7 giorni',
+            change: 'Cambia posto', ask: 'Imposta il meteo di casa su ', failed: 'Non riesco a leggere il meteo.' },
+      en: { loading: 'Loading…', none: 'No reading yet: one arrives within half an hour.',
+            feels: 'feels like', rain: 'rain', wind: 'wind', week: 'Last 7 days',
+            change: 'Change place', ask: 'Set the home weather to ', failed: 'I cannot read the weather.' },
+    };
+    const T = STRINGS[jenny.lang] || STRINGS.en;
+    document.getElementById('loading').textContent = T.loading;
+    const app = document.getElementById('app');
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function stat(value, label) {
+      const box = el('div', 'stat');
+      box.append(el('b', null, value), el('small', null, label));
+      return box;
+    }
+
+    async function render() {
+      let readings, place;
+      try {
+        ({ records: readings } = await jenny.call('state.query'));
+        const { records } = await jenny.call('place.query');
+        place = records.find((p) => p.id === 'home');
+      } catch (err) {
+        app.replaceChildren(el('div', 'empty', T.failed));
+        return;
+      }
+      if (!readings.length) {
+        app.replaceChildren(el('div', 'empty', T.none));
+        return;
+      }
+      const last = readings[readings.length - 1];
+      const head = el('div', 'card');
+      head.append(stat(`${last.temp} °C`, last.sky));
+      const now = el('div', 'now');
+      now.append(stat(`${last.feels} °C`, T.feels), stat(`${last.rain} mm`, T.rain),
+                 stat(`${last.wind} km/h`, T.wind));
+      const where = el('div', 'place');
+      where.append(el('i', 'ti ti-map-pin'), el('span', null, place ? place.name : 'Roma'));
+      const change = el('button', null, T.change); change.type = 'button';
+      // Il posto lo cambia Jenny (trova le coordinate): l'app la chiama col tasto dell'utente.
+      change.addEventListener('click', () => jenny.discuss(T.ask));
+      where.append(change);
+      const chartBox = el('div', 'card');
+      const chart = el('div'); chart.id = 'chart';
+      chartBox.append(el('h3', null, T.week), chart);
+      app.replaceChildren(head, now, chartBox, where);
+      const weekAgo = Date.now() - 7 * 864e5;
+      const points = readings
+        .map((r) => ({ x: new Date(r.ts), y: Number(r.temp) }))
+        .filter((p) => p.x.getTime() >= weekAgo && Number.isFinite(p.y));
+      if (points.length > 1) JennyCharts.line(chart, points);
+    }
+
+    window.addEventListener('jenny:data-changed', render);
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.venv
+dist
+state
+catalog
+tests
+server/secrets
+.env
+keys/*.private.pem
+.git

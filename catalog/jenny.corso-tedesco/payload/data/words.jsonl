@@ -1,0 +1,927 @@
+{"ans": "Hallo", "de": "hallo", "ex": "Hallo, ich bin Tom.", "gap": "___, ich bin Tom.", "id": "w-hallo", "u": 1}
+{"ans": "Guten", "de": "guten Tag", "ex": "Guten Tag, Frau Müller!", "gap": "___ Tag, Frau Müller!", "id": "w-gutentag", "u": 1}
+{"ans": "Morgen", "de": "guten Morgen", "ex": "Guten Morgen, Anna!", "gap": "Guten ___, Anna!", "id": "w-gutenmorgen", "u": 1}
+{"ans": "Guten", "de": "guten Abend", "ex": "Guten Abend, Herr Schmidt!", "gap": "___ Abend, Herr Schmidt!", "id": "w-gutenabend", "u": 1}
+{"ans": "Tschüss", "de": "tschüss", "ex": "Tschüss, Tom!", "gap": "___, Tom!", "id": "w-tschuess", "u": 1}
+{"ans": "Wiedersehen", "de": "auf Wiedersehen", "ex": "Auf Wiedersehen, Frau Weber!", "gap": "Auf ___, Frau Weber!", "id": "w-aufwiedersehen", "u": 1}
+{"ans": "Ich", "de": "ich", "ex": "Ich bin Marco.", "gap": "___ bin Marco.", "id": "w-ich", "u": 1}
+{"ans": "du", "de": "du", "ex": "Bist du Lisa?", "gap": "Bist ___ Lisa?", "id": "w-du", "u": 1}
+{"ans": "bist", "de": "sein", "ex": "Ich bin Anna, und du bist Tom.", "gap": "Ich bin Anna, und du ___ Tom.", "id": "w-sein", "u": 1}
+{"ans": "heiße", "de": "heißen", "ex": "Ich heiße Giulia.", "gap": "Ich ___ Giulia.", "id": "w-heissen", "u": 1}
+{"ans": "Name", "art": "der", "de": "der Name, die Namen", "ex": "Mein Name ist Paul.", "gap": "Mein ___ ist Paul.", "id": "w-name-der", "u": 1}
+{"ans": "Mein", "de": "mein", "ex": "Mein Name ist Lisa.", "gap": "___ Name ist Lisa.", "id": "w-mein", "u": 1}
+{"ans": "dein", "de": "dein", "ex": "Wie ist dein Name?", "gap": "Wie ist ___ Name?", "id": "w-dein", "u": 1}
+{"ans": "Wie", "de": "wie", "ex": "Wie heißt du?", "gap": "___ heißt du?", "id": "w-wie", "u": 1}
+{"ans": "Woher", "de": "woher", "ex": "Woher kommst du?", "gap": "___ kommst du?", "id": "w-woher", "u": 1}
+{"ans": "komme", "de": "kommen", "ex": "Ich komme aus Bologna.", "gap": "Ich ___ aus Bologna.", "id": "w-kommen", "u": 1}
+{"ans": "aus", "de": "aus", "ex": "Tom kommt aus Hamburg.", "gap": "Tom kommt ___ Hamburg.", "id": "w-aus", "u": 1}
+{"ans": "Italien", "de": "Italien", "ex": "Marco kommt aus Italien.", "gap": "Marco kommt aus ___.", "id": "w-italien-c", "u": 1}
+{"ans": "Deutschland", "de": "Deutschland", "ex": "Anna kommt aus Deutschland.", "gap": "Anna kommt aus ___.", "id": "w-deutschland-c", "u": 1}
+{"ans": "Ja", "de": "ja", "ex": "Ja, ich bin Anna.", "gap": "___, ich bin Anna.", "id": "w-ja", "u": 1}
+{"ans": "Nein", "de": "nein", "ex": "Nein, ich bin Lisa.", "gap": "___, ich bin Lisa.", "id": "w-nein", "u": 1}
+{"ans": "Und", "de": "und", "ex": "Ich bin Tom. Und du?", "gap": "Ich bin Tom. ___ du?", "id": "w-und", "u": 1}
+{"ans": "Herr", "art": "der", "de": "der Herr, die Herren", "ex": "Das ist Herr Müller.", "gap": "Das ist ___ Müller.", "id": "w-herr-der", "u": 1}
+{"ans": "Frau", "art": "die", "de": "die Frau, die Frauen", "ex": "Das ist Frau Rossi.", "gap": "Das ist ___ Rossi.", "id": "w-frau-die", "u": 1}
+{"ans": "Deutsche", "art": "der", "de": "der Deutsche, die Deutschen", "ex": "Anna und Tom sind Deutsche.", "gap": "Anna und Tom sind ___.", "id": "w-deutsche-der", "u": 1}
+{"ans": "Dame", "art": "die", "de": "die Dame, die Damen", "ex": "Wie heißt die Dame?", "gap": "Wie heißt die ___?", "id": "w-dame-die", "u": 1}
+{"ans": "willkommen", "de": "herzlich willkommen", "ex": "Herzlich willkommen, Marco!", "gap": "Herzlich ___, Marco!", "id": "w-herzlichwillkommen", "u": 1}
+{"ans": "Europa", "de": "Europa", "ex": "Woher kommst du? – Aus Europa, aus Italien.", "gap": "Woher kommst du? – Aus ___, aus Italien.", "id": "w-europa-c", "u": 1}
+{"ans": "geht", "de": "gehen", "ex": "Wie geht es dir, Anna?", "gap": "Wie ___ es dir, Anna?", "id": "w-gehen", "u": 2}
+{"ans": "Es", "de": "es", "ex": "Es geht, danke.", "gap": "___ geht, danke.", "id": "w-es", "u": 2}
+{"ans": "Er", "de": "er", "ex": "Das ist Tom. Er kommt aus Hamburg.", "gap": "Das ist Tom. ___ kommt aus Hamburg.", "id": "w-er", "u": 2}
+{"ans": "Sie", "de": "sie", "ex": "Das ist Lisa. Sie wohnt in Köln.", "gap": "Das ist Lisa. ___ wohnt in Köln.", "id": "w-sie", "u": 2}
+{"ans": "gut", "de": "gut", "ex": "Mir geht es gut.", "gap": "Mir geht es ___.", "id": "w-gut", "u": 2}
+{"ans": "schlecht", "de": "schlecht", "ex": "Es geht mir schlecht.", "gap": "Es geht mir ___.", "id": "w-schlecht", "u": 2}
+{"ans": "sehr", "de": "sehr", "ex": "Ich bin sehr müde.", "gap": "Ich bin ___ müde.", "id": "w-sehr", "u": 2}
+{"ans": "Danke", "de": "danke", "ex": "Danke, gut. Und dir?", "gap": "___, gut. Und dir?", "id": "w-danke", "u": 2}
+{"ans": "bitte", "de": "bitte", "ex": "Wie bitte? Wo wohnst du?", "gap": "Wie ___? Wo wohnst du?", "id": "w-bitte", "u": 2}
+{"ans": "auch", "de": "auch", "ex": "Ich komme auch aus Italien.", "gap": "Ich komme ___ aus Italien.", "id": "w-auch", "u": 2}
+{"ans": "nicht", "de": "nicht", "ex": "Tom wohnt nicht in Berlin.", "gap": "Tom wohnt ___ in Berlin.", "id": "w-nicht", "u": 2}
+{"ans": "aber", "de": "aber", "ex": "Luca ist müde, aber nicht sehr.", "gap": "Luca ist müde, ___ nicht sehr.", "id": "w-aber", "u": 2}
+{"ans": "müde", "de": "müde", "ex": "Bist du müde, Sara?", "gap": "Bist du ___, Sara?", "id": "w-muede", "u": 2}
+{"ans": "wohne", "de": "wohnen", "ex": "Ich wohne in München.", "gap": "Ich ___ in München.", "id": "w-wohnen", "u": 2}
+{"ans": "Wo", "de": "wo", "ex": "Wo wohnst du?", "gap": "___ wohnst du?", "id": "w-wo", "u": 2}
+{"ans": "in", "de": "in", "ex": "Paul wohnt in Hamburg.", "gap": "Paul wohnt ___ Hamburg.", "id": "w-in", "u": 2}
+{"ans": "Stadt", "art": "die", "de": "die Stadt, die Städte", "ex": "Köln ist eine Stadt in Deutschland.", "gap": "Köln ist eine ___ in Deutschland.", "id": "w-stadt-die", "u": 2}
+{"ans": "Null", "de": "null", "ex": "Null und null ist null.", "gap": "___ und null ist null.", "id": "w-null", "u": 2}
+{"ans": "eins", "de": "eins", "ex": "Zwei und eins ist drei.", "gap": "Zwei und ___ ist drei.", "id": "w-eins", "u": 2}
+{"ans": "zwei", "de": "zwei", "ex": "Eins und eins ist zwei.", "gap": "Eins und eins ist ___.", "id": "w-zwei", "u": 2}
+{"ans": "Drei", "de": "drei", "ex": "Drei und drei ist sechs.", "gap": "___ und drei ist sechs.", "id": "w-drei", "u": 2}
+{"ans": "vier", "de": "vier", "ex": "Zwei und zwei ist vier.", "gap": "Zwei und zwei ist ___.", "id": "w-vier", "u": 2}
+{"ans": "fünf", "de": "fünf", "ex": "Vier und eins ist fünf.", "gap": "Vier und eins ist ___.", "id": "w-fuenf", "u": 2}
+{"ans": "Sechs", "de": "sechs", "ex": "Sechs und eins ist sieben.", "gap": "___ und eins ist sieben.", "id": "w-sechs", "u": 2}
+{"ans": "Sieben", "de": "sieben", "ex": "Sieben und eins ist acht.", "gap": "___ und eins ist acht.", "id": "w-sieben", "u": 2}
+{"ans": "acht", "de": "acht", "ex": "Fünf und drei ist acht.", "gap": "Fünf und drei ist ___.", "id": "w-acht", "u": 2}
+{"ans": "Neun", "de": "neun", "ex": "Neun, acht, sieben … null!", "gap": "___, acht, sieben … null!", "id": "w-neun", "u": 2}
+{"ans": "zehn", "de": "zehn", "ex": "Fünf und fünf ist zehn.", "gap": "Fünf und fünf ist ___.", "id": "w-zehn", "u": 2}
+{"ans": "Also", "de": "also", "ex": "Also, wo wohnst du?", "gap": "___, wo wohnst du?", "id": "w-also", "u": 2}
+{"ans": "gleich", "de": "gleich", "ex": "Tom kommt gleich.", "gap": "Tom kommt ___.", "id": "w-gleich", "u": 2}
+{"ans": "Kaffee", "art": "der", "de": "der Kaffee, die Kaffees", "ex": "Ich nehme einen Kaffee.", "gap": "Ich nehme einen ___.", "id": "w-kaffee-der", "u": 3}
+{"ans": "Tee", "art": "der", "de": "der Tee, die Tees", "ex": "Möchtest du einen Tee?", "gap": "Möchtest du einen ___?", "id": "w-tee-der", "u": 3}
+{"ans": "Wasser", "art": "das", "de": "das Wasser, die Wasser", "ex": "Ein Wasser, bitte.", "gap": "Ein ___, bitte.", "id": "w-wasser-das", "u": 3}
+{"ans": "Bier", "art": "das", "de": "das Bier, die Biere", "ex": "Tom trinkt ein Bier.", "gap": "Tom trinkt ein ___.", "id": "w-bier-das", "u": 3}
+{"ans": "Wein", "art": "der", "de": "der Wein, die Weine", "ex": "Ein Wein und ein Bier, bitte.", "gap": "Ein ___ und ein Bier, bitte.", "id": "w-wein-der", "u": 3}
+{"ans": "Milch", "art": "die", "de": "die Milch", "ex": "Ich möchte noch Milch, bitte.", "gap": "Ich möchte noch ___, bitte.", "id": "w-milch-die", "u": 3}
+{"ans": "Kuchen", "art": "der", "de": "der Kuchen, die Kuchen", "ex": "Der Kuchen ist sehr gut!", "gap": "Der ___ ist sehr gut!", "id": "w-kuchen-der", "u": 3}
+{"ans": "Brot", "art": "das", "de": "das Brot, die Brote", "ex": "Das Brot kostet zwei Euro.", "gap": "Das ___ kostet zwei Euro.", "id": "w-brot-das", "u": 3}
+{"ans": "Café", "art": "das", "de": "das Café, die Cafés", "ex": "Wo ist das Café, bitte?", "gap": "Wo ist das ___, bitte?", "id": "w-cafe-das", "u": 3}
+{"ans": "möchte", "de": "möchten", "ex": "Ich möchte einen Tee, bitte.", "gap": "Ich ___ einen Tee, bitte.", "id": "w-moechten", "u": 3}
+{"ans": "nimmst", "de": "nehmen", "ex": "Was nimmst du, Lisa?", "gap": "Was ___ du, Lisa?", "id": "w-nehmen", "u": 3}
+{"ans": "trinkst", "de": "trinken", "ex": "Was trinkst du?", "gap": "Was ___ du?", "id": "w-trinken", "u": 3}
+{"ans": "isst", "de": "essen", "ex": "Marco isst Kuchen und trinkt Kaffee.", "gap": "Marco ___ Kuchen und trinkt Kaffee.", "id": "w-essen", "u": 3}
+{"ans": "Was", "de": "was", "ex": "Was möchtest du trinken?", "gap": "___ möchtest du trinken?", "id": "w-was", "u": 3}
+{"ans": "kostet", "de": "kosten", "ex": "Was kostet ein Kaffee?", "gap": "Was ___ ein Kaffee?", "id": "w-kosten", "u": 3}
+{"ans": "Euro", "art": "der", "de": "der Euro, die Euros", "ex": "Der Tee kostet drei Euro.", "gap": "Der Tee kostet drei ___.", "id": "w-euro-der", "u": 3}
+{"ans": "zahlen", "de": "zahlen", "ex": "Ich möchte zahlen, bitte.", "gap": "Ich möchte ___, bitte.", "id": "w-zahlen", "u": 3}
+{"ans": "zusammen", "de": "zusammen", "ex": "Anna und Tom zahlen zusammen.", "gap": "Anna und Tom zahlen ___.", "id": "w-zusammen", "u": 3}
+{"ans": "getrennt", "de": "getrennt", "ex": "Zusammen oder getrennt?", "gap": "Zusammen oder ___?", "id": "w-getrennt", "u": 3}
+{"ans": "oder", "de": "oder", "ex": "Möchtest du Kaffee oder Tee?", "gap": "Möchtest du Kaffee ___ Tee?", "id": "w-oder", "u": 3}
+{"ans": "Noch", "de": "noch", "ex": "Noch ein Bier, bitte!", "gap": "___ ein Bier, bitte!", "id": "w-noch", "u": 3}
+{"ans": "elf", "de": "elf", "ex": "Das kostet elf Euro.", "gap": "Das kostet ___ Euro.", "id": "w-elf", "u": 3}
+{"ans": "zwölf", "de": "zwölf", "ex": "Zusammen sind das zwölf Euro.", "gap": "Zusammen sind das ___ Euro.", "id": "w-zwoelf", "u": 3}
+{"ans": "Getränk", "art": "das", "de": "das Getränk, die Getränke", "ex": "Ein Getränk kostet drei Euro.", "gap": "Ein ___ kostet drei Euro.", "id": "w-getraenk-das", "u": 3}
+{"ans": "Saft", "art": "der", "de": "der Saft, die Säfte", "ex": "Ich möchte einen Saft, bitte.", "gap": "Ich möchte einen ___, bitte.", "id": "w-saft-der", "u": 3}
+{"ans": "Glas", "art": "das", "de": "das Glas, die Gläser", "ex": "Ein Glas Wasser, bitte.", "gap": "Ein ___ Wasser, bitte.", "id": "w-glas-das", "u": 3}
+{"ans": "Brötchen", "art": "das", "de": "das Brötchen, die Brötchen", "ex": "Ich esse zwei Brötchen.", "gap": "Ich esse zwei ___.", "id": "w-broetchen-das", "u": 3}
+{"ans": "ohne", "de": "ohne", "ex": "Einen Tee ohne Milch, bitte.", "gap": "Einen Tee ___ Milch, bitte.", "id": "w-ohne", "u": 3}
+{"ans": "Appetit", "de": "guten Appetit", "ex": "Guten Appetit, Lisa!", "gap": "Guten ___, Lisa!", "id": "w-gutenappetit", "u": 3}
+{"ans": "Wir", "de": "wir", "ex": "Wir lernen zusammen Deutsch.", "gap": "___ lernen zusammen Deutsch.", "id": "w-wir", "u": 4}
+{"ans": "ihr", "de": "ihr", "ex": "Woher kommt ihr?", "gap": "Woher kommt ___?", "id": "w-ihr", "u": 4}
+{"ans": "Sie", "de": "Sie", "ex": "Woher kommen Sie, Frau Weber?", "gap": "Woher kommen ___, Frau Weber?", "id": "w-sie-c", "u": 4}
+{"ans": "haben", "de": "haben", "ex": "Wir haben einen Lehrer aus Wien.", "gap": "Wir ___ einen Lehrer aus Wien.", "id": "w-haben", "u": 4}
+{"ans": "machst", "de": "machen", "ex": "Was machst du in Berlin?", "gap": "Was ___ du in Berlin?", "id": "w-machen", "u": 4}
+{"ans": "lernt", "de": "lernen", "ex": "Lisa lernt Italienisch in Rom.", "gap": "Lisa ___ Italienisch in Rom.", "id": "w-lernen", "u": 4}
+{"ans": "alt", "de": "alt", "ex": "Wie alt bist du?", "gap": "Wie ___ bist du?", "id": "w-alt", "u": 4}
+{"ans": "Jahre", "art": "das", "de": "das Jahr, die Jahre", "ex": "Tom ist 25 Jahre alt.", "gap": "Tom ist 25 ___ alt.", "id": "w-jahr-das", "u": 4}
+{"ans": "arbeite", "de": "arbeiten", "ex": "Ich arbeite in Frankfurt.", "gap": "Ich ___ in Frankfurt.", "id": "w-arbeiten", "u": 4}
+{"ans": "als", "de": "als", "ex": "Sie arbeitet als Ärztin.", "gap": "Sie arbeitet ___ Ärztin.", "id": "w-als", "u": 4}
+{"ans": "Beruf", "art": "der", "de": "der Beruf, die Berufe", "ex": "Was ist dein Beruf?", "gap": "Was ist dein ___?", "id": "w-beruf-der", "u": 4}
+{"ans": "Lehrer", "art": "der", "de": "der Lehrer, die Lehrer", "ex": "Herr Weber ist Lehrer.", "gap": "Herr Weber ist ___.", "id": "w-lehrer-der", "u": 4}
+{"ans": "Lehrerin", "art": "die", "de": "die Lehrerin, die Lehrerinnen", "ex": "Frau Fischer ist Lehrerin in Köln.", "gap": "Frau Fischer ist ___ in Köln.", "id": "w-lehrerin-die", "u": 4}
+{"ans": "Arzt", "art": "der", "de": "der Arzt, die Ärzte", "ex": "Max ist Arzt in Berlin.", "gap": "Max ist ___ in Berlin.", "id": "w-arzt-der", "u": 4}
+{"ans": "Ärztin", "art": "die", "de": "die Ärztin, die Ärztinnen", "ex": "Sind Sie Ärztin, Frau Wagner?", "gap": "Sind Sie ___, Frau Wagner?", "id": "w-aerztin-die", "u": 4}
+{"ans": "Student", "art": "der", "de": "der Student, die Studenten", "ex": "Ich bin Student in Bologna.", "gap": "Ich bin ___ in Bologna.", "id": "w-student-der", "u": 4}
+{"ans": "Studentin", "art": "die", "de": "die Studentin, die Studentinnen", "ex": "Lena ist Studentin in Wien.", "gap": "Lena ist ___ in Wien.", "id": "w-studentin-die", "u": 4}
+{"ans": "Sprichst", "de": "sprechen", "ex": "Sprichst du Englisch?", "gap": "___ du Englisch?", "id": "w-sprechen", "u": 4}
+{"ans": "Deutsch", "de": "Deutsch", "ex": "Lernst du Deutsch?", "gap": "Lernst du ___?", "id": "w-deutsch-c", "u": 4}
+{"ans": "Italienisch", "de": "Italienisch", "ex": "Anna spricht sehr gut Italienisch.", "gap": "Anna spricht sehr gut ___.", "id": "w-italienisch-c", "u": 4}
+{"ans": "Englisch", "de": "Englisch", "ex": "Er spricht Englisch und Deutsch.", "gap": "Er spricht ___ und Deutsch.", "id": "w-englisch-c", "u": 4}
+{"ans": "bisschen", "de": "ein bisschen", "ex": "Ich spreche ein bisschen Deutsch.", "gap": "Ich spreche ein ___ Deutsch.", "id": "w-einbisschen", "u": 4}
+{"ans": "viel", "de": "viel", "ex": "Ihr arbeitet sehr viel!", "gap": "Ihr arbeitet sehr ___!", "id": "w-viel", "u": 4}
+{"ans": "zwanzig", "de": "zwanzig", "ex": "Ich bin zwanzig Jahre alt.", "gap": "Ich bin ___ Jahre alt.", "id": "w-zwanzig", "u": 4}
+{"ans": "dreißig", "de": "dreißig", "ex": "Wir sind dreißig Studenten.", "gap": "Wir sind ___ Studenten.", "id": "w-dreissig", "u": 4}
+{"ans": "Warum", "de": "warum", "ex": "Warum lernst du Deutsch?", "gap": "___ lernst du Deutsch?", "id": "w-warum", "u": 4}
+{"ans": "studiert", "de": "studieren", "ex": "Sara studiert in Bologna.", "gap": "Sara ___ in Bologna.", "id": "w-studieren", "u": 4}
+{"ans": "euer", "de": "euer", "ex": "Ist das euer Lehrer?", "gap": "Ist das ___ Lehrer?", "id": "w-euer", "u": 4}
+{"ans": "erstes", "de": "erste", "ex": "Das ist mein erstes Formular auf Deutsch.", "gap": "Das ist mein ___ Formular auf Deutsch.", "id": "w-erste", "u": 5}
+{"ans": "zweiter", "de": "zweite", "ex": "Mein zweiter Vorname ist Sofia.", "gap": "Mein ___ Vorname ist Sofia.", "id": "w-zweite", "u": 5}
+{"ans": "Formular", "art": "das", "de": "das Formular, die Formulare", "ex": "Das ist das Formular, bitte.", "gap": "Das ist das ___, bitte.", "id": "w-formular-das", "u": 5}
+{"ans": "füllen", "de": "ausfüllen", "ex": "Bitte füllen Sie das Formular aus.", "gap": "Bitte ___ Sie das Formular aus.", "id": "w-ausfuellen", "u": 5}
+{"ans": "unterschreiben", "de": "unterschreiben", "ex": "Bitte unterschreiben Sie das Formular.", "gap": "Bitte ___ Sie das Formular.", "id": "w-unterschreiben", "u": 5}
+{"ans": "Unterschrift", "art": "die", "de": "die Unterschrift, die Unterschriften", "ex": "Ihre Unterschrift, bitte!", "gap": "Ihre ___, bitte!", "id": "w-unterschrift-die", "u": 5}
+{"ans": "Vorname", "art": "der", "de": "der Vorname, die Vornamen", "ex": "Mein Vorname ist Luca.", "gap": "Mein ___ ist Luca.", "id": "w-vorname-der", "u": 5}
+{"ans": "Familienname", "art": "der", "de": "der Familienname, die Familiennamen", "ex": "Wie ist Ihr Familienname?", "gap": "Wie ist Ihr ___?", "id": "w-familienname-der", "u": 5}
+{"ans": "Geburtsort", "art": "der", "de": "der Geburtsort, die Geburtsorte", "ex": "Mein Geburtsort ist Neapel.", "gap": "Mein ___ ist Neapel.", "id": "w-geburtsort-der", "u": 5}
+{"ans": "Geburtsjahr", "art": "das", "de": "das Geburtsjahr, die Geburtsjahre", "ex": "Ihr Geburtsjahr, bitte? – 1998.", "gap": "Ihr ___, bitte? – 1998.", "id": "w-geburtsjahr-das", "u": 5}
+{"ans": "geboren", "de": "geboren", "ex": "Ich bin in Turin geboren.", "gap": "Ich bin in Turin ___.", "id": "w-geboren", "u": 5}
+{"ans": "ledig", "de": "ledig", "ex": "Ich bin 25 und ledig.", "gap": "Ich bin 25 und ___.", "id": "w-ledig", "u": 5}
+{"ans": "Familienstand", "art": "der", "de": "der Familienstand", "ex": "Wie ist Ihr Familienstand? – Ledig.", "gap": "Wie ist Ihr ___? – Ledig.", "id": "w-familienstand-der", "u": 5}
+{"ans": "männlich", "de": "männlich", "ex": "Der Name Luca ist männlich.", "gap": "Der Name Luca ist ___.", "id": "w-maennlich", "u": 5}
+{"ans": "weiblich", "de": "weiblich", "ex": "Männlich oder weiblich? – Weiblich.", "gap": "Männlich oder ___? – Weiblich.", "id": "w-weiblich", "u": 5}
+{"ans": "Postleitzahl", "art": "die", "de": "die Postleitzahl, die Postleitzahlen", "ex": "Meine Postleitzahl ist 50667.", "gap": "Meine ___ ist 50667.", "id": "w-postleitzahl-die", "u": 5}
+{"ans": "Vorwahl", "art": "die", "de": "die Vorwahl, die Vorwahlen", "ex": "Wie ist die Vorwahl, bitte?", "gap": "Wie ist die ___, bitte?", "id": "w-vorwahl-die", "u": 5}
+{"ans": "Datum", "art": "das", "de": "das Datum, die Daten", "ex": "Das Datum und die Unterschrift, bitte.", "gap": "Das ___ und die Unterschrift, bitte.", "id": "w-datum-das", "u": 5}
+{"ans": "Buchstabieren", "de": "buchstabieren", "ex": "Buchstabieren Sie das, bitte.", "gap": "___ Sie das, bitte.", "id": "w-buchstabieren", "u": 5}
+{"ans": "Buchstaben", "art": "der", "de": "der Buchstabe, die Buchstaben", "ex": "Mein Name hat sechs Buchstaben.", "gap": "Mein Name hat sechs ___.", "id": "w-buchstabe-der", "u": 5}
+{"ans": "gültig", "de": "gültig", "ex": "Ohne Unterschrift ist das Formular nicht gültig.", "gap": "Ohne Unterschrift ist das Formular nicht ___.", "id": "w-gueltig", "u": 5}
+{"ans": "Anrede", "art": "die", "de": "die Anrede, die Anreden", "ex": "Anrede: Herr oder Frau?", "gap": "___: Herr oder Frau?", "id": "w-anrede-die", "u": 5}
+{"ans": "anmelden", "de": "anmelden", "ex": "Ich möchte mich anmelden.", "gap": "Ich möchte mich ___.", "id": "w-anmelden", "u": 5}
+{"ans": "Anmeldung", "art": "die", "de": "die Anmeldung, die Anmeldungen", "ex": "Die Anmeldung kostet zwanzig Euro.", "gap": "Die ___ kostet zwanzig Euro.", "id": "w-anmeldung-die", "u": 5}
+{"ans": "Verwandte", "art": "der", "de": "der Verwandte, die Verwandten", "ex": "Haben Sie Verwandte in Deutschland?", "gap": "Haben Sie ___ in Deutschland?", "id": "w-verwandte-der", "u": 5}
+{"ans": "Ehemann", "art": "der", "de": "der Ehemann, die Ehemänner", "ex": "Mein Ehemann kommt aus Hamburg.", "gap": "Mein ___ kommt aus Hamburg.", "id": "w-ehemann-der", "u": 5}
+{"ans": "Ausländer", "art": "der", "de": "der Ausländer, die Ausländer", "ex": "In Köln wohnen viele Ausländer.", "gap": "In Köln wohnen viele ___.", "id": "w-auslaender-der", "u": 5}
+{"ans": "ausländischer", "de": "ausländisch", "ex": "Bianchi ist ein ausländischer Name.", "gap": "Bianchi ist ein ___ Name.", "id": "w-auslaendisch", "u": 5}
+{"ans": "Beamte", "art": "der", "de": "der Beamte, die Beamten", "ex": "Der Beamte spricht auch Englisch.", "gap": "Der ___ spricht auch Englisch.", "id": "w-beamte-der", "u": 5}
+{"ans": "Bogen", "art": "der", "de": "der Bogen, die Bögen", "ex": "Nehmen Sie bitte den Bogen.", "gap": "Nehmen Sie bitte den ___.", "id": "w-bogen-der", "u": 5}
+{"ans": "Familie", "art": "die", "de": "die Familie, die Familien", "ex": "Das ist meine Familie.", "gap": "Das ist meine ___.", "id": "w-familie-die", "u": 6}
+{"ans": "Mutter", "art": "die", "de": "die Mutter, die Mütter", "ex": "Meine Mutter heißt Julia.", "gap": "Meine ___ heißt Julia.", "id": "w-mutter-die", "u": 6}
+{"ans": "Vater", "art": "der", "de": "der Vater, die Väter", "ex": "Mein Vater ist Arzt.", "gap": "Mein ___ ist Arzt.", "id": "w-vater-der", "u": 6}
+{"ans": "Eltern", "art": "die", "de": "die Eltern", "ex": "Meine Eltern wohnen in Rom.", "gap": "Meine ___ wohnen in Rom.", "id": "w-eltern-die", "u": 6}
+{"ans": "Bruder", "art": "der", "de": "der Bruder, die Brüder", "ex": "Hast du einen Bruder?", "gap": "Hast du einen ___?", "id": "w-bruder-der", "u": 6}
+{"ans": "Schwester", "art": "die", "de": "die Schwester, die Schwestern", "ex": "Meine Schwester lernt Deutsch.", "gap": "Meine ___ lernt Deutsch.", "id": "w-schwester-die", "u": 6}
+{"ans": "Kinder", "art": "das", "de": "das Kind, die Kinder", "ex": "Wir haben zwei Kinder.", "gap": "Wir haben zwei ___.", "id": "w-kind-das", "u": 6}
+{"ans": "Sohn", "art": "der", "de": "der Sohn, die Söhne", "ex": "Ihr Sohn ist Student.", "gap": "Ihr ___ ist Student.", "id": "w-sohn-der", "u": 6}
+{"ans": "Tochter", "art": "die", "de": "die Tochter, die Töchter", "ex": "Seine Tochter ist zehn Jahre alt.", "gap": "Seine ___ ist zehn Jahre alt.", "id": "w-tochter-die", "u": 6}
+{"ans": "Mann", "art": "der", "de": "der Mann, die Männer", "ex": "Das ist mein Mann, Paul.", "gap": "Das ist mein ___, Paul.", "id": "w-mann-der", "u": 6}
+{"ans": "verheiratet", "de": "verheiratet", "ex": "Bist du verheiratet?", "gap": "Bist du ___?", "id": "w-verheiratet", "u": 6}
+{"ans": "seine", "de": "seine", "ex": "Paul und seine Frau wohnen in Wien.", "gap": "Paul und ___ Frau wohnen in Wien.", "id": "w-seine", "u": 6}
+{"ans": "ihre", "de": "ihre", "ex": "Lena und ihre Mutter trinken Kaffee.", "gap": "Lena und ___ Mutter trinken Kaffee.", "id": "w-ihre", "u": 6}
+{"ans": "Unser", "de": "unser", "ex": "Unser Hund heißt Max.", "gap": "___ Hund heißt Max.", "id": "w-unser", "u": 6}
+{"ans": "Foto", "art": "das", "de": "das Foto, die Fotos", "ex": "Hier ist ein Foto aus Italien.", "gap": "Hier ist ein ___ aus Italien.", "id": "w-foto-das", "u": 6}
+{"ans": "Hier", "de": "hier", "ex": "Hier ist mein Bruder.", "gap": "___ ist mein Bruder.", "id": "w-hier", "u": 6}
+{"ans": "Da", "de": "da", "ex": "Da ist meine Schwester.", "gap": "___ ist meine Schwester.", "id": "w-da", "u": 6}
+{"ans": "Wer", "de": "wer", "ex": "Wer ist das?", "gap": "___ ist das?", "id": "w-wer", "u": 6}
+{"ans": "klein", "de": "klein", "ex": "Mein Bruder ist noch klein.", "gap": "Mein Bruder ist noch ___.", "id": "w-klein", "u": 6}
+{"ans": "groß", "de": "groß", "ex": "Dein Sohn ist sehr groß!", "gap": "Dein Sohn ist sehr ___!", "id": "w-gross", "u": 6}
+{"ans": "jung", "de": "jung", "ex": "Deine Mutter ist sehr jung.", "gap": "Deine Mutter ist sehr ___.", "id": "w-jung", "u": 6}
+{"ans": "Hund", "art": "der", "de": "der Hund, die Hunde", "ex": "Wir haben einen Hund.", "gap": "Wir haben einen ___.", "id": "w-hund-der", "u": 6}
+{"ans": "lieben", "de": "lieben", "ex": "Die Kinder lieben den Hund.", "gap": "Die Kinder ___ den Hund.", "id": "w-lieben", "u": 6}
+{"ans": "Großmutter", "art": "die", "de": "die Großmutter, die Großmütter", "ex": "Meine Großmutter wohnt in Neapel.", "gap": "Meine ___ wohnt in Neapel.", "id": "w-grossmutter-die", "u": 6}
+{"ans": "Großvater", "art": "der", "de": "der Großvater, die Großväter", "ex": "Mein Großvater ist sehr alt.", "gap": "Mein ___ ist sehr alt.", "id": "w-grossvater-der", "u": 6}
+{"ans": "Oma", "art": "die", "de": "die Oma, die Omas", "ex": "Oma, wie geht es dir?", "gap": "___, wie geht es dir?", "id": "w-oma-die", "u": 6}
+{"ans": "Opa", "art": "der", "de": "der Opa, die Opas", "ex": "Opa trinkt einen Kaffee.", "gap": "___ trinkt einen Kaffee.", "id": "w-opa-der", "u": 6}
+{"ans": "Mädchen", "art": "das", "de": "das Mädchen, die Mädchen", "ex": "Das Mädchen heißt Mia.", "gap": "Das ___ heißt Mia.", "id": "w-maedchen-das", "u": 6}
+{"ans": "Baby", "art": "das", "de": "das Baby, die Babys", "ex": "Das Baby ist sehr klein.", "gap": "Das ___ ist sehr klein.", "id": "w-baby-das", "u": 6}
+{"ans": "heiraten", "de": "heiraten", "ex": "Lisa und Tom heiraten.", "gap": "Lisa und Tom ___.", "id": "w-heiraten", "u": 6}
+{"ans": "dreizehn", "de": "dreizehn", "ex": "Ich bin dreizehn Jahre alt.", "gap": "Ich bin ___ Jahre alt.", "id": "w-dreizehn", "u": 7}
+{"ans": "vierzehn", "de": "vierzehn", "ex": "Das kostet vierzehn Euro.", "gap": "Das kostet ___ Euro.", "id": "w-vierzehn", "u": 7}
+{"ans": "fünfzehn", "de": "fünfzehn", "ex": "Meine Tochter ist fünfzehn.", "gap": "Meine Tochter ist ___.", "id": "w-fuenfzehn", "u": 7}
+{"ans": "sechzehn", "de": "sechzehn", "ex": "Wir sind sechzehn Studenten.", "gap": "Wir sind ___ Studenten.", "id": "w-sechzehn", "u": 7}
+{"ans": "siebzehn", "de": "siebzehn", "ex": "Lena ist siebzehn Jahre alt.", "gap": "Lena ist ___ Jahre alt.", "id": "w-siebzehn", "u": 7}
+{"ans": "achtzehn", "de": "achtzehn", "ex": "Das sind achtzehn Euro, bitte.", "gap": "Das sind ___ Euro, bitte.", "id": "w-achtzehn", "u": 7}
+{"ans": "neunzehn", "de": "neunzehn", "ex": "Mein Bruder ist neunzehn.", "gap": "Mein Bruder ist ___.", "id": "w-neunzehn", "u": 7}
+{"ans": "Vierzig", "de": "vierzig", "ex": "Vierzig Cent, bitte.", "gap": "___ Cent, bitte.", "id": "w-vierzig", "u": 7}
+{"ans": "fünfzig", "de": "fünfzig", "ex": "Ein Apfel kostet fünfzig Cent.", "gap": "Ein Apfel kostet ___ Cent.", "id": "w-fuenfzig", "u": 7}
+{"ans": "sechzig", "de": "sechzig", "ex": "Meine Mutter ist sechzig.", "gap": "Meine Mutter ist ___.", "id": "w-sechzig", "u": 7}
+{"ans": "siebzig", "de": "siebzig", "ex": "Das Stück kostet siebzig Cent.", "gap": "Das Stück kostet ___ Cent.", "id": "w-siebzig", "u": 7}
+{"ans": "achtzig", "de": "achtzig", "ex": "Herr Weber ist achtzig Jahre alt.", "gap": "Herr Weber ist ___ Jahre alt.", "id": "w-achtzig", "u": 7}
+{"ans": "Neunzig", "de": "neunzig", "ex": "Neunzig Cent? Das ist billig!", "gap": "___ Cent? Das ist billig!", "id": "w-neunzig", "u": 7}
+{"ans": "Hundert", "de": "hundert", "ex": "Hundert Euro? Das ist sehr teuer!", "gap": "___ Euro? Das ist sehr teuer!", "id": "w-hundert", "u": 7}
+{"ans": "Markt", "art": "der", "de": "der Markt, die Märkte", "ex": "Der Markt in Bologna ist sehr groß.", "gap": "Der ___ in Bologna ist sehr groß.", "id": "w-markt-der", "u": 7}
+{"ans": "Äpfel", "art": "der", "de": "der Apfel, die Äpfel", "ex": "Ein Kilo Äpfel, bitte.", "gap": "Ein Kilo ___, bitte.", "id": "w-apfel-der", "u": 7}
+{"ans": "Tomaten", "art": "die", "de": "die Tomate, die Tomaten", "ex": "Die Tomaten sind sehr gut.", "gap": "Die ___ sind sehr gut.", "id": "w-tomate-die", "u": 7}
+{"ans": "Bananen", "art": "die", "de": "die Banane, die Bananen", "ex": "Was kosten die Bananen?", "gap": "Was kosten die ___?", "id": "w-banane-die", "u": 7}
+{"ans": "Kilo", "art": "das", "de": "das Kilo, die Kilos", "ex": "Das Kilo kostet zwei Euro.", "gap": "Das ___ kostet zwei Euro.", "id": "w-kilo-das", "u": 7}
+{"ans": "Stück", "art": "das", "de": "das Stück, die Stücke", "ex": "Ein Stück Kuchen, bitte.", "gap": "Ein ___ Kuchen, bitte.", "id": "w-stueck-das", "u": 7}
+{"ans": "Cent", "art": "der", "de": "der Cent, die Cents", "ex": "Das sind zwei Euro und zehn Cent.", "gap": "Das sind zwei Euro und zehn ___.", "id": "w-cent-der", "u": 7}
+{"ans": "viel", "de": "wie viel", "ex": "Wie viel kostet das Kilo?", "gap": "Wie ___ kostet das Kilo?", "id": "w-wieviel", "u": 7}
+{"ans": "billig", "de": "billig", "ex": "Die Bananen sind sehr billig.", "gap": "Die Bananen sind sehr ___.", "id": "w-billig", "u": 7}
+{"ans": "teuer", "de": "teuer", "ex": "Das ist aber teuer!", "gap": "Das ist aber ___!", "id": "w-teuer", "u": 7}
+{"ans": "kaufe", "de": "kaufen", "ex": "Ich kaufe ein Kilo Tomaten.", "gap": "Ich ___ ein Kilo Tomaten.", "id": "w-kaufen", "u": 7}
+{"ans": "nur", "de": "nur", "ex": "Das kostet nur einen Euro.", "gap": "Das kostet ___ einen Euro.", "id": "w-nur", "u": 7}
+{"ans": "Geld", "art": "das", "de": "das Geld", "ex": "Das Geld ist hier.", "gap": "Das ___ ist hier.", "id": "w-geld-das", "u": 7}
+{"ans": "Birnen", "art": "die", "de": "die Birne, die Birnen", "ex": "Ich kaufe ein Kilo Birnen.", "gap": "Ich kaufe ein Kilo ___.", "id": "w-birne-die", "u": 7}
+{"ans": "günstig", "de": "günstig", "ex": "Die Birnen sind sehr günstig.", "gap": "Die Birnen sind sehr ___.", "id": "w-guenstig", "u": 7}
+{"ans": "wenig", "de": "wenig", "ex": "Ich habe nur wenig Geld.", "gap": "Ich habe nur ___ Geld.", "id": "w-wenig", "u": 7}
+{"ans": "Tausend", "de": "tausend", "ex": "Tausend Euro? Das ist sehr teuer!", "gap": "___ Euro? Das ist sehr teuer!", "id": "w-tausend", "u": 7}
+{"ans": "brauchen", "de": "brauchen", "ex": "Was brauchen wir noch?", "gap": "Was ___ wir noch?", "id": "w-brauchen", "u": 8}
+{"ans": "keine", "de": "kein", "ex": "Wir haben keine Butter.", "gap": "Wir haben ___ Butter.", "id": "w-kein", "u": 8}
+{"ans": "gibt", "de": "es gibt", "ex": "Hier gibt es keinen Reis.", "gap": "Hier ___ es keinen Reis.", "id": "w-esgibt", "u": 8}
+{"ans": "Supermarkt", "art": "der", "de": "der Supermarkt, die Supermärkte", "ex": "Der Supermarkt ist sehr groß.", "gap": "Der ___ ist sehr groß.", "id": "w-supermarkt-der", "u": 8}
+{"ans": "Zucker", "art": "der", "de": "der Zucker", "ex": "Hast du Zucker?", "gap": "Hast du ___?", "id": "w-zucker-der", "u": 8}
+{"ans": "Eier", "art": "das", "de": "das Ei, die Eier", "ex": "Ich brauche sechs Eier.", "gap": "Ich brauche sechs ___.", "id": "w-ei-das", "u": 8}
+{"ans": "Käse", "art": "der", "de": "der Käse, die Käse", "ex": "Der Käse aus Italien ist sehr gut.", "gap": "Der ___ aus Italien ist sehr gut.", "id": "w-kaese-der", "u": 8}
+{"ans": "Butter", "art": "die", "de": "die Butter", "ex": "Die Butter ist dort.", "gap": "Die ___ ist dort.", "id": "w-butter-die", "u": 8}
+{"ans": "Reis", "art": "der", "de": "der Reis", "ex": "Wo finde ich den Reis?", "gap": "Wo finde ich den ___?", "id": "w-reis-der", "u": 8}
+{"ans": "Nudeln", "art": "die", "de": "die Nudel, die Nudeln", "ex": "Ich kaufe zwei Kilo Nudeln.", "gap": "Ich kaufe zwei Kilo ___.", "id": "w-nudel-die", "u": 8}
+{"ans": "Fleisch", "art": "das", "de": "das Fleisch", "ex": "Lisa isst kein Fleisch.", "gap": "Lisa isst kein ___.", "id": "w-fleisch-das", "u": 8}
+{"ans": "Fisch", "art": "der", "de": "der Fisch, die Fische", "ex": "Gibt es hier auch Fisch?", "gap": "Gibt es hier auch ___?", "id": "w-fisch-der", "u": 8}
+{"ans": "Obst", "art": "das", "de": "das Obst", "ex": "Ich esse viel Obst.", "gap": "Ich esse viel ___.", "id": "w-obst-das", "u": 8}
+{"ans": "Gemüse", "art": "das", "de": "das Gemüse, die Gemüse", "ex": "Wo ist das Gemüse?", "gap": "Wo ist das ___?", "id": "w-gemuese-das", "u": 8}
+{"ans": "Liter", "art": "der", "de": "der Liter, die Liter", "ex": "Ein Liter Wasser kostet nur 50 Cent.", "gap": "Ein ___ Wasser kostet nur 50 Cent.", "id": "w-liter-der", "u": 8}
+{"ans": "Flaschen", "art": "die", "de": "die Flasche, die Flaschen", "ex": "Ich nehme zwei Flaschen Wasser.", "gap": "Ich nehme zwei ___ Wasser.", "id": "w-flasche-die", "u": 8}
+{"ans": "suche", "de": "suchen", "ex": "Ich suche den Zucker.", "gap": "Ich ___ den Zucker.", "id": "w-suchen", "u": 8}
+{"ans": "finde", "de": "finden", "ex": "Ich finde die Butter nicht.", "gap": "Ich ___ die Butter nicht.", "id": "w-finden", "u": 8}
+{"ans": "Dort", "de": "dort", "ex": "Dort ist die Kasse.", "gap": "___ ist die Kasse.", "id": "w-dort", "u": 8}
+{"ans": "alles", "de": "alles", "ex": "Das ist alles, danke.", "gap": "Das ist ___, danke.", "id": "w-alles", "u": 8}
+{"ans": "etwas", "de": "etwas", "ex": "Brauchst du noch etwas?", "gap": "Brauchst du noch ___?", "id": "w-etwas", "u": 8}
+{"ans": "Kasse", "art": "die", "de": "die Kasse, die Kassen", "ex": "Wo ist die Kasse, bitte?", "gap": "Wo ist die ___, bitte?", "id": "w-kasse-die", "u": 8}
+{"ans": "nichts", "de": "nichts", "ex": "Ich brauche nichts.", "gap": "Ich brauche ___.", "id": "w-nichts", "u": 8}
+{"ans": "Gramm", "art": "das", "de": "das Gramm, die Gramm", "ex": "Zweihundert Gramm Käse, bitte.", "gap": "Zweihundert ___ Käse, bitte.", "id": "w-gramm-das", "u": 8}
+{"ans": "Pfund", "art": "das", "de": "das Pfund, die Pfunde", "ex": "Ein Pfund Tomaten, bitte.", "gap": "Ein ___ Tomaten, bitte.", "id": "w-pfund-das", "u": 8}
+{"ans": "Kunde", "art": "der", "de": "der Kunde, die Kunden", "ex": "Der Kunde sucht den Reis.", "gap": "Der ___ sucht den Reis.", "id": "w-kunde-der", "u": 8}
+{"ans": "Verkäufer", "art": "der", "de": "der Verkäufer, die Verkäufer", "ex": "Der Verkäufer arbeitet an der Kasse.", "gap": "Der ___ arbeitet an der Kasse.", "id": "w-verkaeufer-der", "u": 8}
+{"ans": "Schinken", "art": "der", "de": "der Schinken, die Schinken", "ex": "Hundert Gramm Schinken, bitte.", "gap": "Hundert Gramm ___, bitte.", "id": "w-schinken-der", "u": 8}
+{"ans": "Öl", "art": "das", "de": "das Öl, die Öle", "ex": "Das Öl aus Italien ist sehr gut.", "gap": "Das ___ aus Italien ist sehr gut.", "id": "w-oel-das", "u": 8}
+{"ans": "Salz", "art": "das", "de": "das Salz, die Salze", "ex": "Wo ist das Salz, bitte?", "gap": "Wo ist das ___, bitte?", "id": "w-salz-das", "u": 8}
+{"ans": "verkauft", "de": "verkaufen", "ex": "Der Supermarkt verkauft auch Brot.", "gap": "Der Supermarkt ___ auch Brot.", "id": "w-verkaufen", "u": 8}
+{"ans": "Angebot", "art": "das", "de": "das Angebot, die Angebote", "ex": "Der Käse ist im Angebot.", "gap": "Der Käse ist im ___.", "id": "w-angebot-das", "u": 8}
+{"ans": "stehe", "de": "aufstehen", "ex": "Ich stehe um sechs Uhr auf.", "gap": "Ich ___ um sechs Uhr auf.", "id": "w-aufstehen", "u": 9}
+{"ans": "kaufe", "de": "einkaufen", "ex": "Am Abend kaufe ich ein.", "gap": "Am Abend ___ ich ein.", "id": "w-einkaufen", "u": 9}
+{"ans": "sieht", "de": "fernsehen", "ex": "Lisa sieht am Abend fern.", "gap": "Lisa ___ am Abend fern.", "id": "w-fernsehen", "u": 9}
+{"ans": "fängt", "de": "anfangen", "ex": "Die Arbeit fängt um acht Uhr an.", "gap": "Die Arbeit ___ um acht Uhr an.", "id": "w-anfangen", "u": 9}
+{"ans": "frühstücke", "de": "frühstücken", "ex": "Ich frühstücke um sieben Uhr.", "gap": "Ich ___ um sieben Uhr.", "id": "w-fruehstuecken", "u": 9}
+{"ans": "schläft", "de": "schlafen", "ex": "Mein Sohn schläft noch.", "gap": "Mein Sohn ___ noch.", "id": "w-schlafen", "u": 9}
+{"ans": "Uhr", "art": "die", "de": "die Uhr, die Uhren", "ex": "Es ist acht Uhr.", "gap": "Es ist acht ___.", "id": "w-uhr-die", "u": 9}
+{"ans": "um", "de": "um", "ex": "Wir essen um zwölf Uhr.", "gap": "Wir essen ___ zwölf Uhr.", "id": "w-um", "u": 9}
+{"ans": "halb", "de": "halb", "ex": "Es ist halb acht.", "gap": "Es ist ___ acht.", "id": "w-halb", "u": 9}
+{"ans": "Jetzt", "de": "jetzt", "ex": "Jetzt gehe ich nach Hause.", "gap": "___ gehe ich nach Hause.", "id": "w-jetzt", "u": 9}
+{"ans": "spät", "de": "spät", "ex": "Es ist sehr spät!", "gap": "Es ist sehr ___!", "id": "w-spaet", "u": 9}
+{"ans": "früh", "de": "früh", "ex": "Ich stehe früh auf.", "gap": "Ich stehe ___ auf.", "id": "w-frueh", "u": 9}
+{"ans": "Morgen", "art": "der", "de": "der Morgen, die Morgen", "ex": "Am Morgen trinke ich Kaffee.", "gap": "Am ___ trinke ich Kaffee.", "id": "w-morgen-der", "u": 9}
+{"ans": "Mittag", "art": "der", "de": "der Mittag, die Mittage", "ex": "Am Mittag esse ich nur Brot.", "gap": "Am ___ esse ich nur Brot.", "id": "w-mittag-der", "u": 9}
+{"ans": "Abend", "art": "der", "de": "der Abend, die Abende", "ex": "Am Abend bin ich sehr müde.", "gap": "Am ___ bin ich sehr müde.", "id": "w-abend-der", "u": 9}
+{"ans": "Nacht", "art": "die", "de": "die Nacht, die Nächte", "ex": "Gute Nacht, Lena! Schlaf gut!", "gap": "Gute ___, Lena! Schlaf gut!", "id": "w-nacht-die", "u": 9}
+{"ans": "Tag", "art": "der", "de": "der Tag, die Tage", "ex": "Mein Tag fängt früh an.", "gap": "Mein ___ fängt früh an.", "id": "w-tag-der", "u": 9}
+{"ans": "dann", "de": "dann", "ex": "Zuerst frühstücke ich, dann arbeite ich.", "gap": "Zuerst frühstücke ich, ___ arbeite ich.", "id": "w-dann", "u": 9}
+{"ans": "Zuerst", "de": "zuerst", "ex": "Zuerst trinke ich einen Kaffee.", "gap": "___ trinke ich einen Kaffee.", "id": "w-zuerst", "u": 9}
+{"ans": "Hause", "de": "nach Hause", "ex": "Um fünf Uhr gehe ich nach Hause.", "gap": "Um fünf Uhr gehe ich nach ___.", "id": "w-nachhause", "u": 9}
+{"ans": "Hause", "de": "zu Hause", "ex": "Am Abend bin ich zu Hause.", "gap": "Am Abend bin ich zu ___.", "id": "w-zuhause", "u": 9}
+{"ans": "Arbeit", "art": "die", "de": "die Arbeit, die Arbeiten", "ex": "Meine Arbeit fängt um neun an.", "gap": "Meine ___ fängt um neun an.", "id": "w-arbeit-die", "u": 9}
+{"ans": "Nachmittag", "art": "der", "de": "der Nachmittag, die Nachmittage", "ex": "Es ist jetzt Nachmittag.", "gap": "Es ist jetzt ___.", "id": "w-nachmittag-der", "u": 9}
+{"ans": "Vormittag", "art": "der", "de": "der Vormittag, die Vormittage", "ex": "Am Vormittag arbeite ich zu Hause.", "gap": "Am ___ arbeite ich zu Hause.", "id": "w-vormittag-der", "u": 9}
+{"ans": "Sekunde", "art": "die", "de": "die Sekunde, die Sekunden", "ex": "Eine Sekunde, bitte!", "gap": "Eine ___, bitte!", "id": "w-sekunde-die", "u": 9}
+{"ans": "Viertel", "art": "das", "de": "das Viertel, die Viertel", "ex": "Es ist Viertel nach acht.", "gap": "Es ist ___ nach acht.", "id": "w-viertel-das", "u": 9}
+{"ans": "Zeitung", "art": "die", "de": "die Zeitung, die Zeitungen", "ex": "Ich kaufe eine Zeitung.", "gap": "Ich kaufe eine ___.", "id": "w-zeitung-die", "u": 9}
+{"ans": "sofort", "de": "sofort", "ex": "Ich komme sofort!", "gap": "Ich komme ___!", "id": "w-sofort", "u": 9}
+{"ans": "fertig", "de": "fertig", "ex": "Bist du fertig?", "gap": "Bist du ___?", "id": "w-fertig", "u": 9}
+{"ans": "beginnt", "de": "beginnen", "ex": "Die Arbeit beginnt um neun Uhr.", "gap": "Die Arbeit ___ um neun Uhr.", "id": "w-beginnen", "u": 9}
+{"ans": "Anfang", "art": "der", "de": "der Anfang, die Anfänge", "ex": "Am Anfang bin ich sehr müde.", "gap": "Am ___ bin ich sehr müde.", "id": "w-anfang-der", "u": 9}
+{"ans": "Ende", "art": "das", "de": "das Ende, die Enden", "ex": "Am Ende trinken wir einen Kaffee.", "gap": "Am ___ trinken wir einen Kaffee.", "id": "w-ende-das", "u": 9}
+{"ans": "höre", "de": "aufhören", "ex": "Um fünf Uhr höre ich auf.", "gap": "Um fünf Uhr ___ ich auf.", "id": "w-aufhoeren", "u": 9}
+{"ans": "gern", "de": "gern", "ex": "Ich tanze sehr gern.", "gap": "Ich tanze sehr ___.", "id": "w-gern", "u": 10}
+{"ans": "spielt", "de": "spielen", "ex": "Jonas spielt sehr gut Fußball.", "gap": "Jonas ___ sehr gut Fußball.", "id": "w-spielen", "u": 10}
+{"ans": "lese", "de": "lesen", "ex": "Ich lese gern Bücher.", "gap": "Ich ___ gern Bücher.", "id": "w-lesen", "u": 10}
+{"ans": "Siehst", "de": "sehen", "ex": "Siehst du gern Filme?", "gap": "___ du gern Filme?", "id": "w-sehen", "u": 10}
+{"ans": "schwimme", "de": "schwimmen", "ex": "Am Samstag schwimme ich.", "gap": "Am Samstag ___ ich.", "id": "w-schwimmen", "u": 10}
+{"ans": "Tanzt", "de": "tanzen", "ex": "Tanzt du gern?", "gap": "___ du gern?", "id": "w-tanzen", "u": 10}
+{"ans": "kocht", "de": "kochen", "ex": "Mein Vater kocht sehr gut.", "gap": "Mein Vater ___ sehr gut.", "id": "w-kochen", "u": 10}
+{"ans": "Hörst", "de": "hören", "ex": "Hörst du das?", "gap": "___ du das?", "id": "w-hoeren", "u": 10}
+{"ans": "Musik", "art": "die", "de": "die Musik", "ex": "Am Abend höre ich Musik.", "gap": "Am Abend höre ich ___.", "id": "w-musik-die", "u": 10}
+{"ans": "Fußball", "art": "der", "de": "der Fußball", "ex": "Am Samstag sehe ich Fußball.", "gap": "Am Samstag sehe ich ___.", "id": "w-fussball-der", "u": 10}
+{"ans": "Buch", "art": "das", "de": "das Buch, die Bücher", "ex": "Das Buch ist sehr gut.", "gap": "Das ___ ist sehr gut.", "id": "w-buch-das", "u": 10}
+{"ans": "Film", "art": "der", "de": "der Film, die Filme", "ex": "Der Film fängt um acht an.", "gap": "Der ___ fängt um acht an.", "id": "w-film-der", "u": 10}
+{"ans": "Kino", "art": "das", "de": "das Kino, die Kinos", "ex": "Am Samstag gehen wir ins Kino.", "gap": "Am Samstag gehen wir ins ___.", "id": "w-kino-das", "u": 10}
+{"ans": "Wochenende", "art": "das", "de": "das Wochenende, die Wochenenden", "ex": "Am Wochenende habe ich Zeit.", "gap": "Am ___ habe ich Zeit.", "id": "w-wochenende-das", "u": 10}
+{"ans": "Samstag", "art": "der", "de": "der Samstag, die Samstage", "ex": "Am Samstag kaufe ich ein.", "gap": "Am ___ kaufe ich ein.", "id": "w-samstag-der", "u": 10}
+{"ans": "Sonntag", "art": "der", "de": "der Sonntag, die Sonntage", "ex": "Am Sonntag stehe ich spät auf.", "gap": "Am ___ stehe ich spät auf.", "id": "w-sonntag-der", "u": 10}
+{"ans": "Am", "de": "am", "ex": "Am Abend lese ich ein Buch.", "gap": "___ Abend lese ich ein Buch.", "id": "w-am", "u": 10}
+{"ans": "oft", "de": "oft", "ex": "Ich gehe oft ins Kino.", "gap": "Ich gehe ___ ins Kino.", "id": "w-oft", "u": 10}
+{"ans": "Manchmal", "de": "manchmal", "ex": "Manchmal koche ich Fisch.", "gap": "___ koche ich Fisch.", "id": "w-manchmal", "u": 10}
+{"ans": "immer", "de": "immer", "ex": "Ich schwimme immer am Sonntag.", "gap": "Ich schwimme ___ am Sonntag.", "id": "w-immer", "u": 10}
+{"ans": "nie", "de": "nie", "ex": "Ich tanze nie.", "gap": "Ich tanze ___.", "id": "w-nie", "u": 10}
+{"ans": "Zeit", "art": "die", "de": "die Zeit, die Zeiten", "ex": "Hast du am Samstag Zeit?", "gap": "Hast du am Samstag ___?", "id": "w-zeit-die", "u": 10}
+{"ans": "Freund", "art": "der", "de": "der Freund, die Freunde", "ex": "Mein Freund spielt gern Fußball.", "gap": "Mein ___ spielt gern Fußball.", "id": "w-freund-der", "u": 10}
+{"ans": "Freundin", "art": "die", "de": "die Freundin, die Freundinnen", "ex": "Meine Freundin liest oft.", "gap": "Meine ___ liest oft.", "id": "w-freundin-die", "u": 10}
+{"ans": "jeden", "de": "jeder", "ex": "Ich lese jeden Tag.", "gap": "Ich lese ___ Tag.", "id": "w-jeder", "u": 10}
+{"ans": "denn", "de": "denn", "ex": "Ich lese gern, denn ich habe Zeit.", "gap": "Ich lese gern, ___ ich habe Zeit.", "id": "w-denn", "u": 10}
+{"ans": "Freizeit", "art": "die", "de": "die Freizeit", "ex": "In der Freizeit lese ich gern.", "gap": "In der ___ lese ich gern.", "id": "w-freizeit-die", "u": 10}
+{"ans": "Sport", "art": "der", "de": "der Sport", "ex": "Ich mache gern Sport.", "gap": "Ich mache gern ___.", "id": "w-sport-der", "u": 10}
+{"ans": "läuft", "de": "laufen", "ex": "Mein Vater läuft jeden Morgen.", "gap": "Mein Vater ___ jeden Morgen.", "id": "w-laufen", "u": 10}
+{"ans": "Lieder", "art": "das", "de": "das Lied, die Lieder", "ex": "Hörst du gern Lieder aus Italien?", "gap": "Hörst du gern ___ aus Italien?", "id": "w-lied-das", "u": 10}
+{"ans": "gegen", "de": "gegen", "ex": "Ich komme gegen acht Uhr.", "gap": "Ich komme ___ acht Uhr.", "id": "w-gegen", "u": 10}
+{"ans": "Wohnung", "art": "die", "de": "die Wohnung, die Wohnungen", "ex": "Meine Wohnung ist klein, aber schön.", "gap": "Meine ___ ist klein, aber schön.", "id": "w-wohnung-die", "u": 11}
+{"ans": "Haus", "art": "das", "de": "das Haus, die Häuser", "ex": "Wir wohnen in einem Haus.", "gap": "Wir wohnen in einem ___.", "id": "w-haus-das", "u": 11}
+{"ans": "Zimmer", "art": "das", "de": "das Zimmer, die Zimmer", "ex": "Die Wohnung hat drei Zimmer.", "gap": "Die Wohnung hat drei ___.", "id": "w-zimmer-das", "u": 11}
+{"ans": "Küche", "art": "die", "de": "die Küche, die Küchen", "ex": "Wo ist die Küche?", "gap": "Wo ist die ___?", "id": "w-kueche-die", "u": 11}
+{"ans": "Bad", "art": "das", "de": "das Bad, die Bäder", "ex": "Das Bad ist oben.", "gap": "Das ___ ist oben.", "id": "w-bad-das", "u": 11}
+{"ans": "Schlafzimmer", "art": "das", "de": "das Schlafzimmer, die Schlafzimmer", "ex": "Das Schlafzimmer ist sehr ruhig.", "gap": "Das ___ ist sehr ruhig.", "id": "w-schlafzimmer-das", "u": 11}
+{"ans": "Wohnzimmer", "art": "das", "de": "das Wohnzimmer, die Wohnzimmer", "ex": "Im Wohnzimmer sehen wir fern.", "gap": "Im ___ sehen wir fern.", "id": "w-wohnzimmer-das", "u": 11}
+{"ans": "Balkon", "art": "der", "de": "der Balkon, die Balkone", "ex": "Es gibt auch einen Balkon.", "gap": "Es gibt auch einen ___.", "id": "w-balkon-der", "u": 11}
+{"ans": "Garten", "art": "der", "de": "der Garten, die Gärten", "ex": "Die Kinder spielen im Garten.", "gap": "Die Kinder spielen im ___.", "id": "w-garten-der", "u": 11}
+{"ans": "Miete", "art": "die", "de": "die Miete, die Mieten", "ex": "Die Miete ist zu teuer.", "gap": "Die ___ ist zu teuer.", "id": "w-miete-die", "u": 11}
+{"ans": "hell", "de": "hell", "ex": "Das Wohnzimmer ist schön hell.", "gap": "Das Wohnzimmer ist schön ___.", "id": "w-hell", "u": 11}
+{"ans": "dunkel", "de": "dunkel", "ex": "Das Bad ist sehr dunkel.", "gap": "Das Bad ist sehr ___.", "id": "w-dunkel", "u": 11}
+{"ans": "schön", "de": "schön", "ex": "Dein Balkon ist sehr schön!", "gap": "Dein Balkon ist sehr ___!", "id": "w-schoen", "u": 11}
+{"ans": "neu", "de": "neu", "ex": "Ist die Küche neu?", "gap": "Ist die Küche ___?", "id": "w-neu", "u": 11}
+{"ans": "ruhig", "de": "ruhig", "ex": "Hier ist es sehr ruhig.", "gap": "Hier ist es sehr ___.", "id": "w-ruhig", "u": 11}
+{"ans": "laut", "de": "laut", "ex": "Die Stadt ist zu laut.", "gap": "Die Stadt ist zu ___.", "id": "w-laut", "u": 11}
+{"ans": "modern", "de": "modern", "ex": "Das Haus ist neu und modern.", "gap": "Das Haus ist neu und ___.", "id": "w-modern", "u": 11}
+{"ans": "gemütlich", "de": "gemütlich", "ex": "Die Küche ist klein, aber gemütlich.", "gap": "Die Küche ist klein, aber ___.", "id": "w-gemuetlich", "u": 11}
+{"ans": "oben", "de": "oben", "ex": "Die Schlafzimmer sind oben.", "gap": "Die Schlafzimmer sind ___.", "id": "w-oben", "u": 11}
+{"ans": "unten", "de": "unten", "ex": "Die Küche ist unten.", "gap": "Die Küche ist ___.", "id": "w-unten", "u": 11}
+{"ans": "zu", "de": "zu", "ex": "Das Zimmer ist zu klein.", "gap": "Das Zimmer ist ___ klein.", "id": "w-zu", "u": 11}
+{"ans": "Apartment", "art": "das", "de": "das Apartment, die Apartments", "ex": "Mein Apartment ist klein, aber hell.", "gap": "Mein ___ ist klein, aber hell.", "id": "w-apartment-das", "u": 11}
+{"ans": "Stock", "art": "der", "de": "der Stock", "ex": "Die Wohnung ist im zweiten Stock.", "gap": "Die Wohnung ist im zweiten ___.", "id": "w-stock-der", "u": 11}
+{"ans": "Herd", "art": "der", "de": "der Herd, die Herde", "ex": "Der Herd ist neu.", "gap": "Der ___ ist neu.", "id": "w-herd-der", "u": 11}
+{"ans": "Kühlschrank", "art": "der", "de": "der Kühlschrank, die Kühlschränke", "ex": "Die Milch ist im Kühlschrank.", "gap": "Die Milch ist im ___.", "id": "w-kuehlschrank-der", "u": 11}
+{"ans": "Treppe", "art": "die", "de": "die Treppe, die Treppen", "ex": "Die Treppe ist sehr dunkel.", "gap": "Die ___ ist sehr dunkel.", "id": "w-treppe-die", "u": 11}
+{"ans": "Toilette", "art": "die", "de": "die Toilette, die Toiletten", "ex": "Wo ist die Toilette, bitte?", "gap": "Wo ist die ___, bitte?", "id": "w-toilette-die", "u": 11}
+{"ans": "Licht", "art": "das", "de": "das Licht, die Lichter", "ex": "Im Wohnzimmer ist viel Licht.", "gap": "Im Wohnzimmer ist viel ___.", "id": "w-licht-das", "u": 11}
+{"ans": "Mach", "de": "anmachen", "ex": "Mach bitte das Licht an!", "gap": "___ bitte das Licht an!", "id": "w-anmachen", "u": 11}
+{"ans": "mache", "de": "ausmachen", "ex": "Ich mache den Herd aus.", "gap": "Ich ___ den Herd aus.", "id": "w-ausmachen", "u": 11}
+{"ans": "Quadratmeter", "art": "der", "de": "der Quadratmeter, die Quadratmeter", "ex": "Die Wohnung hat sechzig Quadratmeter.", "gap": "Die Wohnung hat sechzig ___.", "id": "w-quadratmeter-der", "u": 11}
+{"ans": "Entschuldigung", "art": "die", "de": "die Entschuldigung, die Entschuldigungen", "ex": "Entschuldigung, wo ist die Post?", "gap": "___, wo ist die Post?", "id": "w-entschuldigung-die", "u": 12}
+{"ans": "Bahnhof", "art": "der", "de": "der Bahnhof, die Bahnhöfe", "ex": "Wie komme ich zum Bahnhof?", "gap": "Wie komme ich zum ___?", "id": "w-bahnhof-der", "u": 12}
+{"ans": "Museum", "art": "das", "de": "das Museum, die Museen", "ex": "Das Museum ist hier rechts.", "gap": "Das ___ ist hier rechts.", "id": "w-museum-das", "u": 12}
+{"ans": "Straße", "art": "die", "de": "die Straße, die Straßen", "ex": "Gehen Sie die Straße geradeaus.", "gap": "Gehen Sie die ___ geradeaus.", "id": "w-strasse-die", "u": 12}
+{"ans": "Platz", "art": "der", "de": "der Platz, die Plätze", "ex": "Der Platz ist sehr schön.", "gap": "Der ___ ist sehr schön.", "id": "w-platz-der", "u": 12}
+{"ans": "Bank", "art": "die", "de": "die Bank, die Banken", "ex": "Gibt es hier eine Bank?", "gap": "Gibt es hier eine ___?", "id": "w-bank-die", "u": 12}
+{"ans": "Apotheke", "art": "die", "de": "die Apotheke, die Apotheken", "ex": "Die Apotheke ist neben der Bank.", "gap": "Die ___ ist neben der Bank.", "id": "w-apotheke-die", "u": 12}
+{"ans": "Post", "art": "die", "de": "die Post", "ex": "Wie komme ich zur Post?", "gap": "Wie komme ich zur ___?", "id": "w-post-die", "u": 12}
+{"ans": "Hotel", "art": "das", "de": "das Hotel, die Hotels", "ex": "Das Hotel ist nicht weit.", "gap": "Das ___ ist nicht weit.", "id": "w-hotel-das", "u": 12}
+{"ans": "Kirche", "art": "die", "de": "die Kirche, die Kirchen", "ex": "Die Kirche ist sehr alt.", "gap": "Die ___ ist sehr alt.", "id": "w-kirche-die", "u": 12}
+{"ans": "Ecke", "art": "die", "de": "die Ecke, die Ecken", "ex": "Die Bank ist an der Ecke.", "gap": "Die Bank ist an der ___.", "id": "w-ecke-die", "u": 12}
+{"ans": "Ampel", "art": "die", "de": "die Ampel, die Ampeln", "ex": "An der Ampel gehen Sie links.", "gap": "An der ___ gehen Sie links.", "id": "w-ampel-die", "u": 12}
+{"ans": "links", "de": "links", "ex": "Die Post ist hier links.", "gap": "Die Post ist hier ___.", "id": "w-links", "u": 12}
+{"ans": "rechts", "de": "rechts", "ex": "Gehen Sie dann rechts.", "gap": "Gehen Sie dann ___.", "id": "w-rechts", "u": 12}
+{"ans": "geradeaus", "de": "geradeaus", "ex": "Gehen Sie immer geradeaus.", "gap": "Gehen Sie immer ___.", "id": "w-geradeaus", "u": 12}
+{"ans": "weit", "de": "weit", "ex": "Ist das Museum weit?", "gap": "Ist das Museum ___?", "id": "w-weit", "u": 12}
+{"ans": "nah", "de": "nah", "ex": "Der Bahnhof ist sehr nah.", "gap": "Der Bahnhof ist sehr ___.", "id": "w-nah", "u": 12}
+{"ans": "neben", "de": "neben", "ex": "Das Hotel ist neben der Kirche.", "gap": "Das Hotel ist ___ der Kirche.", "id": "w-neben", "u": 12}
+{"ans": "gegenüber", "de": "gegenüber", "ex": "Das Café ist gegenüber.", "gap": "Das Café ist ___.", "id": "w-gegenueber", "u": 12}
+{"ans": "frage", "de": "fragen", "ex": "Ich frage die Frau da.", "gap": "Ich ___ die Frau da.", "id": "w-fragen", "u": 12}
+{"ans": "weiß", "de": "wissen", "ex": "Ich weiß es nicht.", "gap": "Ich ___ es nicht.", "id": "w-wissen", "u": 12}
+{"ans": "leid", "de": "tut mir leid", "ex": "Tut mir leid, ich weiß es nicht.", "gap": "Tut mir ___, ich weiß es nicht.", "id": "w-tutmirleid", "u": 12}
+{"ans": "Polizei", "art": "die", "de": "die Polizei", "ex": "Die Polizei ist neben der Post.", "gap": "Die ___ ist neben der Post.", "id": "w-polizei-die", "u": 12}
+{"ans": "Schild", "art": "das", "de": "das Schild, die Schilder", "ex": "Da ist ein Schild: Museum, links.", "gap": "Da ist ein ___: Museum, links.", "id": "w-schild-das", "u": 12}
+{"ans": "Mitte", "art": "die", "de": "die Mitte", "ex": "In der Mitte ist ein Platz.", "gap": "In der ___ ist ein Platz.", "id": "w-mitte-die", "u": 12}
+{"ans": "Dorf", "art": "das", "de": "das Dorf, die Dörfer", "ex": "Mein Dorf ist klein und ruhig.", "gap": "Mein ___ ist klein und ruhig.", "id": "w-dorf-das", "u": 12}
+{"ans": "Ort", "art": "der", "de": "der Ort, die Orte", "ex": "Der Ort hat nur eine Kirche.", "gap": "Der ___ hat nur eine Kirche.", "id": "w-ort-der", "u": 12}
+{"ans": "Kiosk", "art": "der", "de": "der Kiosk, die Kioske", "ex": "Am Kiosk kaufe ich eine Zeitung.", "gap": "Am ___ kaufe ich eine Zeitung.", "id": "w-kiosk-der", "u": 12}
+{"ans": "Bäckerei", "art": "die", "de": "die Bäckerei, die Bäckereien", "ex": "Die Bäckerei hat sehr gute Brötchen.", "gap": "Die ___ hat sehr gute Brötchen.", "id": "w-baeckerei-die", "u": 12}
+{"ans": "durch", "de": "durch", "ex": "Wir gehen durch die Stadt.", "gap": "Wir gehen ___ die Stadt.", "id": "w-durch", "u": 12}
+{"ans": "Briefmarken", "art": "die", "de": "die Briefmarke, die Briefmarken", "ex": "Ich möchte fünf Briefmarken, bitte.", "gap": "Ich möchte fünf ___, bitte.", "id": "w-briefmarke-die", "u": 13}
+{"ans": "Absender", "art": "der", "de": "der Absender, die Absender", "ex": "Der Absender ist mein Bruder.", "gap": "Der ___ ist mein Bruder.", "id": "w-absender-der", "u": 13}
+{"ans": "Empfänger", "art": "der", "de": "der Empfänger, die Empfänger", "ex": "Der Empfänger wohnt in Wien.", "gap": "Der ___ wohnt in Wien.", "id": "w-empfaenger-der", "u": 13}
+{"ans": "Konto", "art": "das", "de": "das Konto, die Konten", "ex": "Ich habe ein Konto in Italien.", "gap": "Ich habe ein ___ in Italien.", "id": "w-konto-das", "u": 13}
+{"ans": "überweise", "de": "überweisen", "ex": "Ich überweise die Miete.", "gap": "Ich ___ die Miete.", "id": "w-ueberweisen", "u": 13}
+{"ans": "Schalter", "art": "der", "de": "der Schalter, die Schalter", "ex": "Gehen Sie bitte zum Schalter zwei.", "gap": "Gehen Sie bitte zum ___ zwei.", "id": "w-schalter-der", "u": 13}
+{"ans": "Information", "art": "die", "de": "die Information, die Informationen", "ex": "Ich brauche eine Information.", "gap": "Ich brauche eine ___.", "id": "w-information-die", "u": 13}
+{"ans": "Papier", "art": "das", "de": "das Papier, die Papiere", "ex": "Im Drucker ist kein Papier.", "gap": "Im Drucker ist kein ___.", "id": "w-papier-das", "u": 13}
+{"ans": "drucke", "de": "drucken", "ex": "Ich drucke das Formular.", "gap": "Ich ___ das Formular.", "id": "w-drucken", "u": 13}
+{"ans": "Drucker", "art": "der", "de": "der Drucker, die Drucker", "ex": "Gibt es hier einen Drucker?", "gap": "Gibt es hier einen ___?", "id": "w-drucker-der", "u": 13}
+{"ans": "Fax", "art": "das", "de": "das Fax, die Faxe", "ex": "Wer hat noch ein Fax?", "gap": "Wer hat noch ein ___?", "id": "w-fax-das", "u": 13}
+{"ans": "Internet", "art": "das", "de": "das Internet", "ex": "Ich zahle im Internet.", "gap": "Ich zahle im ___.", "id": "w-internet-das", "u": 13}
+{"ans": "benutze", "de": "benutzen", "ex": "Ich benutze das Internet sehr oft.", "gap": "Ich ___ das Internet sehr oft.", "id": "w-benutzen", "u": 13}
+{"ans": "Kugelschreiber", "art": "der", "de": "der Kugelschreiber, die Kugelschreiber", "ex": "Haben Sie einen Kugelschreiber, bitte?", "gap": "Haben Sie einen ___, bitte?", "id": "w-kugelschreiber-der", "u": 13}
+{"ans": "Bleistift", "art": "der", "de": "der Bleistift, die Bleistifte", "ex": "Bitte keinen Bleistift, nehmen Sie einen Kugelschreiber.", "gap": "Bitte keinen ___, nehmen Sie einen Kugelschreiber.", "id": "w-bleistift-der", "u": 13}
+{"ans": "bekommt", "de": "bekommen", "ex": "Paul bekommt eine Zeitung aus Italien.", "gap": "Paul ___ eine Zeitung aus Italien.", "id": "w-bekommen", "u": 13}
+{"ans": "Kriege", "de": "kriegen", "ex": "Kriege ich noch einen Kaffee?", "gap": "___ ich noch einen Kaffee?", "id": "w-kriegen", "u": 13}
+{"ans": "Prospekt", "art": "der", "de": "der Prospekt, die Prospekte", "ex": "Der Prospekt ist auf Deutsch und Englisch.", "gap": "Der ___ ist auf Deutsch und Englisch.", "id": "w-prospekt-der", "u": 13}
+{"ans": "Anzeigen", "art": "die", "de": "die Anzeige, die Anzeigen", "ex": "Ich lese die Anzeigen in der Zeitung.", "gap": "Ich lese die ___ in der Zeitung.", "id": "w-anzeige-die", "u": 13}
+{"ans": "Maschine", "art": "die", "de": "die Maschine, die Maschinen", "ex": "Die Maschine geht nicht.", "gap": "Die ___ geht nicht.", "id": "w-maschine-die", "u": 13}
+{"ans": "internationale", "de": "international", "ex": "Das ist eine internationale Bank.", "gap": "Das ist eine ___ Bank.", "id": "w-international", "u": 13}
+{"ans": "Prozent", "art": "das", "de": "das Prozent, die Prozente", "ex": "Das Angebot: zwanzig Prozent billiger!", "gap": "Das Angebot: zwanzig ___ billiger!", "id": "w-prozent-das", "u": 13}
+{"ans": "fährt", "de": "fahren", "ex": "Er fährt nach Hamburg.", "gap": "Er ___ nach Hamburg.", "id": "w-fahren", "u": 14}
+{"ans": "mit", "de": "mit", "ex": "Ich fahre mit der U-Bahn.", "gap": "Ich fahre ___ der U-Bahn.", "id": "w-mit", "u": 14}
+{"ans": "von", "de": "von", "ex": "Der Zug fährt von Berlin nach München.", "gap": "Der Zug fährt ___ Berlin nach München.", "id": "w-von", "u": 14}
+{"ans": "bis", "de": "bis", "ex": "Ich fahre bis zum Bahnhof.", "gap": "Ich fahre ___ zum Bahnhof.", "id": "w-bis", "u": 14}
+{"ans": "nach", "de": "nach", "ex": "Wir fahren nach Wien.", "gap": "Wir fahren ___ Wien.", "id": "w-nach", "u": 14}
+{"ans": "Bus", "art": "der", "de": "der Bus, die Busse", "ex": "Der Bus kommt um acht Uhr.", "gap": "Der ___ kommt um acht Uhr.", "id": "w-bus-der", "u": 14}
+{"ans": "Zug", "art": "der", "de": "der Zug, die Züge", "ex": "Der Zug ist sehr schnell.", "gap": "Der ___ ist sehr schnell.", "id": "w-zug-der", "u": 14}
+{"ans": "Bahn", "art": "die", "de": "die U-Bahn, die U-Bahnen", "ex": "Nimm die U-Bahn, sie ist schnell.", "gap": "Nimm die U-___, sie ist schnell.", "id": "w-ubahn-die", "u": 14}
+{"ans": "Straßenbahn", "art": "die", "de": "die Straßenbahn, die Straßenbahnen", "ex": "Die Straßenbahn fährt zum Platz.", "gap": "Die ___ fährt zum Platz.", "id": "w-strassenbahn-die", "u": 14}
+{"ans": "Auto", "art": "das", "de": "das Auto, die Autos", "ex": "Mein Vater fährt mit dem Auto zur Arbeit.", "gap": "Mein Vater fährt mit dem ___ zur Arbeit.", "id": "w-auto-das", "u": 14}
+{"ans": "Fahrrad", "art": "das", "de": "das Fahrrad, die Fahrräder", "ex": "Lisa fährt mit dem Fahrrad nach Hause.", "gap": "Lisa fährt mit dem ___ nach Hause.", "id": "w-fahrrad-das", "u": 14}
+{"ans": "Fuß", "de": "zu Fuß", "ex": "Ich gehe zu Fuß, das ist nicht weit.", "gap": "Ich gehe zu ___, das ist nicht weit.", "id": "w-zufuss", "u": 14}
+{"ans": "Fahrkarte", "art": "die", "de": "die Fahrkarte, die Fahrkarten", "ex": "Eine Fahrkarte nach Köln, bitte.", "gap": "Eine ___ nach Köln, bitte.", "id": "w-fahrkarte-die", "u": 14}
+{"ans": "Haltestelle", "art": "die", "de": "die Haltestelle, die Haltestellen", "ex": "Die Haltestelle ist an der Ecke.", "gap": "Die ___ ist an der Ecke.", "id": "w-haltestelle-die", "u": 14}
+{"ans": "steigen", "de": "einsteigen", "ex": "Wir steigen am Bahnhof ein.", "gap": "Wir ___ am Bahnhof ein.", "id": "w-einsteigen", "u": 14}
+{"ans": "steige", "de": "aussteigen", "ex": "Ich steige an der Post aus.", "gap": "Ich ___ an der Post aus.", "id": "w-aussteigen", "u": 14}
+{"ans": "steigen", "de": "umsteigen", "ex": "Am Bahnhof steigen Sie um.", "gap": "Am Bahnhof ___ Sie um.", "id": "w-umsteigen", "u": 14}
+{"ans": "Minuten", "art": "die", "de": "die Minute, die Minuten", "ex": "Der Bus kommt in fünf Minuten.", "gap": "Der Bus kommt in fünf ___.", "id": "w-minute-die", "u": 14}
+{"ans": "Stunde", "art": "die", "de": "die Stunde, die Stunden", "ex": "Ich fahre eine Stunde zur Arbeit.", "gap": "Ich fahre eine ___ zur Arbeit.", "id": "w-stunde-die", "u": 14}
+{"ans": "lange", "de": "lange", "ex": "Fährst du lange zur Arbeit?", "gap": "Fährst du ___ zur Arbeit?", "id": "w-lange", "u": 14}
+{"ans": "schnell", "de": "schnell", "ex": "Die U-Bahn ist schnell.", "gap": "Die U-Bahn ist ___.", "id": "w-schnell", "u": 14}
+{"ans": "direkt", "de": "direkt", "ex": "Der Zug fährt direkt nach München.", "gap": "Der Zug fährt ___ nach München.", "id": "w-direkt", "u": 14}
+{"ans": "dauert", "de": "dauern", "ex": "Wie lange dauert das?", "gap": "Wie lange ___ das?", "id": "w-dauern", "u": 14}
+{"ans": "Wohin", "de": "wohin", "ex": "Wohin fährst du?", "gap": "___ fährst du?", "id": "w-wohin", "u": 14}
+{"ans": "Bahn", "art": "die", "de": "die S-Bahn, die S-Bahnen", "ex": "Mit der S-Bahn bin ich in zehn Minuten da.", "gap": "Mit der S-___ bin ich in zehn Minuten da.", "id": "w-sbahn-die", "u": 14}
+{"ans": "Taxi", "art": "das", "de": "das Taxi, die Taxis", "ex": "Nehmen wir ein Taxi?", "gap": "Nehmen wir ein ___?", "id": "w-taxi-das", "u": 14}
+{"ans": "Lkw", "art": "der", "de": "der Lkw, die Lkws", "ex": "Mein Bruder fährt einen Lkw.", "gap": "Mein Bruder fährt einen ___.", "id": "w-lkw-der", "u": 14}
+{"ans": "Autobahn", "art": "die", "de": "die Autobahn, die Autobahnen", "ex": "Auf der Autobahn fahren viele Lkws.", "gap": "Auf der ___ fahren viele Lkws.", "id": "w-autobahn-die", "u": 14}
+{"ans": "Fahrer", "art": "der", "de": "der Fahrer, die Fahrer", "ex": "Der Fahrer spricht nur Englisch.", "gap": "Der ___ spricht nur Englisch.", "id": "w-fahrer-der", "u": 14}
+{"ans": "Hält", "de": "halten", "ex": "Hält der Bus hier?", "gap": "___ der Bus hier?", "id": "w-halten", "u": 14}
+{"ans": "fahren", "de": "Rad fahren", "ex": "Am Sonntag fahren wir Rad.", "gap": "Am Sonntag ___ wir Rad.", "id": "w-radfahren-c", "u": 14}
+{"ans": "Kilometer", "art": "der", "de": "der Kilometer, die Kilometer", "ex": "Zur Arbeit sind es zwölf Kilometer.", "gap": "Zur Arbeit sind es zwölf ___.", "id": "w-kilometer-der", "u": 14}
+{"ans": "Kannst", "de": "können", "ex": "Kannst du am Montag kommen?", "gap": "___ du am Montag kommen?", "id": "w-koennen", "u": 15}
+{"ans": "muss", "de": "müssen", "ex": "Ich muss heute arbeiten.", "gap": "Ich ___ heute arbeiten.", "id": "w-muessen", "u": 15}
+{"ans": "Termin", "art": "der", "de": "der Termin, die Termine", "ex": "Ich habe am Dienstag einen Termin.", "gap": "Ich habe am Dienstag einen ___.", "id": "w-termin-der", "u": 15}
+{"ans": "Montag", "art": "der", "de": "der Montag, die Montage", "ex": "Am Montag kann ich leider nicht.", "gap": "Am ___ kann ich leider nicht.", "id": "w-montag-der", "u": 15}
+{"ans": "Dienstag", "art": "der", "de": "der Dienstag, die Dienstage", "ex": "Am Dienstag muss ich lange arbeiten.", "gap": "Am ___ muss ich lange arbeiten.", "id": "w-dienstag-der", "u": 15}
+{"ans": "Mittwoch", "art": "der", "de": "der Mittwoch, die Mittwoche", "ex": "Hast du am Mittwoch Zeit?", "gap": "Hast du am ___ Zeit?", "id": "w-mittwoch-der", "u": 15}
+{"ans": "Donnerstag", "art": "der", "de": "der Donnerstag, die Donnerstage", "ex": "Am Donnerstag spiele ich Fußball.", "gap": "Am ___ spiele ich Fußball.", "id": "w-donnerstag-der", "u": 15}
+{"ans": "Freitag", "art": "der", "de": "der Freitag, die Freitage", "ex": "Am Freitag gehen wir ins Kino.", "gap": "Am ___ gehen wir ins Kino.", "id": "w-freitag-der", "u": 15}
+{"ans": "Woche", "art": "die", "de": "die Woche, die Wochen", "ex": "Nächste Woche fahre ich nach Wien.", "gap": "Nächste ___ fahre ich nach Wien.", "id": "w-woche-die", "u": 15}
+{"ans": "Heute", "de": "heute", "ex": "Heute habe ich keine Zeit.", "gap": "___ habe ich keine Zeit.", "id": "w-heute", "u": 15}
+{"ans": "morgen", "de": "morgen", "ex": "Kommst du morgen?", "gap": "Kommst du ___?", "id": "w-morgen", "u": 15}
+{"ans": "Wann", "de": "wann", "ex": "Wann hast du Zeit?", "gap": "___ hast du Zeit?", "id": "w-wann", "u": 15}
+{"ans": "Nächsten", "de": "nächste", "ex": "Nächsten Freitag habe ich frei.", "gap": "___ Freitag habe ich frei.", "id": "w-naechste", "u": 15}
+{"ans": "Leider", "de": "leider", "ex": "Leider kann ich nicht kommen.", "gap": "___ kann ich nicht kommen.", "id": "w-leider", "u": 15}
+{"ans": "Vielleicht", "de": "vielleicht", "ex": "Vielleicht am Donnerstag?", "gap": "___ am Donnerstag?", "id": "w-vielleicht", "u": 15}
+{"ans": "Klar", "de": "klar", "ex": "Klar, ich komme gern!", "gap": "___, ich komme gern!", "id": "w-klar", "u": 15}
+{"ans": "frei", "de": "frei", "ex": "Am Mittwoch bin ich frei.", "gap": "Am Mittwoch bin ich ___.", "id": "w-frei", "u": 15}
+{"ans": "Passt", "de": "passen", "ex": "Passt dir Montag um acht?", "gap": "___ dir Montag um acht?", "id": "w-passen", "u": 15}
+{"ans": "Friseur", "art": "der", "de": "der Friseur, die Friseure", "ex": "Ich muss morgen zum Friseur.", "gap": "Ich muss morgen zum ___.", "id": "w-friseur-der", "u": 15}
+{"ans": "Darf", "de": "dürfen", "ex": "Darf ich heute früher gehen?", "gap": "___ ich heute früher gehen?", "id": "w-duerfen", "u": 15}
+{"ans": "erlaubt", "de": "erlauben", "ex": "Meine Mutter erlaubt das nicht.", "gap": "Meine Mutter ___ das nicht.", "id": "w-erlauben", "u": 15}
+{"ans": "Moment", "art": "der", "de": "der Moment, die Momente", "ex": "Einen Moment, bitte!", "gap": "Einen ___, bitte!", "id": "w-moment-der", "u": 15}
+{"ans": "Wochentagen", "art": "der", "de": "der Wochentag, die Wochentage", "ex": "An Wochentagen stehe ich um sechs Uhr auf.", "gap": "An ___ stehe ich um sechs Uhr auf.", "id": "w-wochentag-der", "u": 15}
+{"ans": "gerade", "de": "gerade", "ex": "Ich habe gerade keine Zeit.", "gap": "Ich habe ___ keine Zeit.", "id": "w-gerade", "u": 15}
+{"ans": "eilig", "de": "eilig", "ex": "Ich habe es eilig!", "gap": "Ich habe es ___!", "id": "w-eilig", "u": 15}
+{"ans": "Zurzeit", "de": "zurzeit", "ex": "Zurzeit arbeite ich sehr viel.", "gap": "___ arbeite ich sehr viel.", "id": "w-zurzeit", "u": 15}
+{"ans": "endet", "de": "enden", "ex": "Der Film endet um zehn Uhr.", "gap": "Der Film ___ um zehn Uhr.", "id": "w-enden", "u": 15}
+{"ans": "Sonnabend", "art": "der", "de": "der Sonnabend, die Sonnabende", "ex": "Am Sonnabend habe ich frei.", "gap": "Am ___ habe ich frei.", "id": "w-sonnabend-der", "u": 15}
+{"ans": "mag", "de": "mögen", "ex": "Ich mag keinen Fisch.", "gap": "Ich ___ keinen Fisch.", "id": "w-moegen", "u": 16}
+{"ans": "schmeckt", "de": "schmecken", "ex": "Die Suppe schmeckt sehr gut.", "gap": "Die Suppe ___ sehr gut.", "id": "w-schmecken", "u": 16}
+{"ans": "hätte", "de": "hätte gern", "ex": "Ich hätte gern einen Salat.", "gap": "Ich ___ gern einen Salat.", "id": "w-haettegern", "u": 16}
+{"ans": "Restaurant", "art": "das", "de": "das Restaurant, die Restaurants", "ex": "Das Restaurant ist am Platz.", "gap": "Das ___ ist am Platz.", "id": "w-restaurant-das", "u": 16}
+{"ans": "Speisekarte", "art": "die", "de": "die Speisekarte, die Speisekarten", "ex": "Die Speisekarte, bitte!", "gap": "Die ___, bitte!", "id": "w-speisekarte-die", "u": 16}
+{"ans": "Tisch", "art": "der", "de": "der Tisch, die Tische", "ex": "Ist der Tisch hier frei?", "gap": "Ist der ___ hier frei?", "id": "w-tisch-der", "u": 16}
+{"ans": "Kellner", "art": "der", "de": "der Kellner, die Kellner", "ex": "Der Kellner fragt: Was möchten Sie?", "gap": "Der ___ fragt: Was möchten Sie?", "id": "w-kellner-der", "u": 16}
+{"ans": "Kellnerin", "art": "die", "de": "die Kellnerin, die Kellnerinnen", "ex": "Die Kellnerin kommt aus Italien.", "gap": "Die ___ kommt aus Italien.", "id": "w-kellnerin-die", "u": 16}
+{"ans": "Suppe", "art": "die", "de": "die Suppe, die Suppen", "ex": "Die Suppe ist zu scharf.", "gap": "Die ___ ist zu scharf.", "id": "w-suppe-die", "u": 16}
+{"ans": "Salat", "art": "der", "de": "der Salat, die Salate", "ex": "Ich nehme einen Salat mit Käse.", "gap": "Ich nehme einen ___ mit Käse.", "id": "w-salat-der", "u": 16}
+{"ans": "Pizza", "art": "die", "de": "die Pizza, die Pizzas", "ex": "Die Pizza hier ist lecker.", "gap": "Die ___ hier ist lecker.", "id": "w-pizza-die", "u": 16}
+{"ans": "Hähnchen", "art": "das", "de": "das Hähnchen, die Hähnchen", "ex": "Das Hähnchen kostet zwölf Euro.", "gap": "Das ___ kostet zwölf Euro.", "id": "w-haehnchen-das", "u": 16}
+{"ans": "Kartoffeln", "art": "die", "de": "die Kartoffel, die Kartoffeln", "ex": "Ich hätte gern Fisch mit Kartoffeln.", "gap": "Ich hätte gern Fisch mit ___.", "id": "w-kartoffel-die", "u": 16}
+{"ans": "Nachtisch", "art": "der", "de": "der Nachtisch, die Nachtische", "ex": "Möchten Sie noch einen Nachtisch?", "gap": "Möchten Sie noch einen ___?", "id": "w-nachtisch-der", "u": 16}
+{"ans": "Rechnung", "art": "die", "de": "die Rechnung, die Rechnungen", "ex": "Die Rechnung, bitte!", "gap": "Die ___, bitte!", "id": "w-rechnung-die", "u": 16}
+{"ans": "Trinkgeld", "art": "das", "de": "das Trinkgeld, die Trinkgelder", "ex": "Wie viel Trinkgeld zahlst du?", "gap": "Wie viel ___ zahlst du?", "id": "w-trinkgeld-das", "u": 16}
+{"ans": "Hunger", "art": "der", "de": "der Hunger", "ex": "Ich habe Hunger!", "gap": "Ich habe ___!", "id": "w-hunger-der", "u": 16}
+{"ans": "Durst", "art": "der", "de": "der Durst", "ex": "Hast du Durst?", "gap": "Hast du ___?", "id": "w-durst-der", "u": 16}
+{"ans": "lecker", "de": "lecker", "ex": "Der Kuchen ist sehr lecker.", "gap": "Der Kuchen ist sehr ___.", "id": "w-lecker", "u": 16}
+{"ans": "scharf", "de": "scharf", "ex": "Ist die Suppe scharf?", "gap": "Ist die Suppe ___?", "id": "w-scharf", "u": 16}
+{"ans": "satt", "de": "satt", "ex": "Danke, ich bin satt.", "gap": "Danke, ich bin ___.", "id": "w-satt", "u": 16}
+{"ans": "so", "de": "so", "ex": "Die Pizza ist so lecker!", "gap": "Die Pizza ist ___ lecker!", "id": "w-so", "u": 16}
+{"ans": "stimmt", "de": "stimmt so", "ex": "Zwanzig Euro, stimmt so.", "gap": "Zwanzig Euro, ___ so.", "id": "w-stimmtso", "u": 16}
+{"ans": "bestellen", "de": "bestellen", "ex": "Wir möchten bestellen, bitte.", "gap": "Wir möchten ___, bitte.", "id": "w-bestellen", "u": 16}
+{"ans": "empfehlen", "de": "empfehlen", "ex": "Was empfehlen Sie?", "gap": "Was ___ Sie?", "id": "w-empfehlen", "u": 16}
+{"ans": "anbieten", "de": "anbieten", "ex": "Darf ich Ihnen einen Kaffee anbieten?", "gap": "Darf ich Ihnen einen Kaffee ___?", "id": "w-anbieten", "u": 16}
+{"ans": "Lokal", "art": "das", "de": "das Lokal, die Lokale", "ex": "Das Lokal ist klein, aber gemütlich.", "gap": "Das ___ ist klein, aber gemütlich.", "id": "w-lokal-das", "u": 16}
+{"ans": "bitter", "de": "bitter", "ex": "Der Kaffee ist sehr bitter.", "gap": "Der Kaffee ist sehr ___.", "id": "w-bitter", "u": 16}
+{"ans": "bitten", "de": "bitten", "ex": "Darf ich um die Rechnung bitten?", "gap": "Darf ich um die Rechnung ___?", "id": "w-bitten", "u": 16}
+{"ans": "mitnehmen", "de": "mitnehmen", "ex": "Kann ich den Kuchen mitnehmen?", "gap": "Kann ich den Kuchen ___?", "id": "w-mitnehmen", "u": 16}
+{"ans": "Kleidung", "art": "die", "de": "die Kleidung", "ex": "Die Kleidung hier ist teuer.", "gap": "Die ___ hier ist teuer.", "id": "w-kleidung-die", "u": 17}
+{"ans": "Geschäft", "art": "das", "de": "das Geschäft, die Geschäfte", "ex": "Das Geschäft ist neben der Bank.", "gap": "Das ___ ist neben der Bank.", "id": "w-geschaeft-das", "u": 17}
+{"ans": "Jacke", "art": "die", "de": "die Jacke, die Jacken", "ex": "Die Jacke gefällt mir.", "gap": "Die ___ gefällt mir.", "id": "w-jacke-die", "u": 17}
+{"ans": "Hose", "art": "die", "de": "die Hose, die Hosen", "ex": "Ich suche eine Hose.", "gap": "Ich suche eine ___.", "id": "w-hose-die", "u": 17}
+{"ans": "Hemd", "art": "das", "de": "das Hemd, die Hemden", "ex": "Das Hemd ist zu klein.", "gap": "Das ___ ist zu klein.", "id": "w-hemd-das", "u": 17}
+{"ans": "Kleid", "art": "das", "de": "das Kleid, die Kleider", "ex": "Das Kleid ist sehr schön.", "gap": "Das ___ ist sehr schön.", "id": "w-kleid-das", "u": 17}
+{"ans": "Schuhe", "art": "der", "de": "der Schuh, die Schuhe", "ex": "Die Schuhe gefallen mir nicht.", "gap": "Die ___ gefallen mir nicht.", "id": "w-schuh-der", "u": 17}
+{"ans": "Pullover", "art": "der", "de": "der Pullover, die Pullover", "ex": "Ich möchte einen Pullover.", "gap": "Ich möchte einen ___.", "id": "w-pullover-der", "u": 17}
+{"ans": "Gefällt", "de": "gefallen", "ex": "Gefällt dir die Jacke?", "gap": "___ dir die Jacke?", "id": "w-gefallen", "u": 17}
+{"ans": "anprobieren", "de": "anprobieren", "ex": "Kann ich die Hose anprobieren?", "gap": "Kann ich die Hose ___?", "id": "w-anprobieren", "u": 17}
+{"ans": "Größe", "art": "die", "de": "die Größe, die Größen", "ex": "Welche Größe haben Sie?", "gap": "Welche ___ haben Sie?", "id": "w-groesse-die", "u": 17}
+{"ans": "Preis", "art": "der", "de": "der Preis, die Preise", "ex": "Der Preis ist gut.", "gap": "Der ___ ist gut.", "id": "w-preis-der", "u": 17}
+{"ans": "Welche", "de": "welche", "ex": "Welche Jacke nimmst du?", "gap": "___ Jacke nimmst du?", "id": "w-welche", "u": 17}
+{"ans": "rote", "de": "rot", "ex": "Ich nehme das rote Kleid.", "gap": "Ich nehme das ___ Kleid.", "id": "w-rot", "u": 17}
+{"ans": "blau", "de": "blau", "ex": "Die Hose ist blau.", "gap": "Die Hose ist ___.", "id": "w-blau", "u": 17}
+{"ans": "grüne", "de": "grün", "ex": "Gefällt dir der grüne Pullover?", "gap": "Gefällt dir der ___ Pullover?", "id": "w-gruen", "u": 17}
+{"ans": "gelbes", "de": "gelb", "ex": "Ein gelbes Hemd? Nein, danke!", "gap": "Ein ___ Hemd? Nein, danke!", "id": "w-gelb", "u": 17}
+{"ans": "schwarze", "de": "schwarz", "ex": "Ich suche schwarze Schuhe.", "gap": "Ich suche ___ Schuhe.", "id": "w-schwarz", "u": 17}
+{"ans": "weiße", "de": "weiß", "ex": "Das weiße Hemd passt gut.", "gap": "Das ___ Hemd passt gut.", "id": "w-weiss", "u": 17}
+{"ans": "graue", "de": "grau", "ex": "Der graue Pullover kostet 40 Euro.", "gap": "Der ___ Pullover kostet 40 Euro.", "id": "w-grau", "u": 17}
+{"ans": "braunen", "de": "braun", "ex": "Die braunen Schuhe gefallen mir.", "gap": "Die ___ Schuhe gefallen mir.", "id": "w-braun", "u": 17}
+{"ans": "Farbe", "art": "die", "de": "die Farbe, die Farben", "ex": "Welche Farbe hat die Jacke?", "gap": "Welche ___ hat die Jacke?", "id": "w-farbe-die", "u": 17}
+{"ans": "Lieblingsfarbe", "art": "die", "de": "die Lieblingsfarbe, die Lieblingsfarben", "ex": "Meine Lieblingsfarbe ist Blau.", "gap": "Meine ___ ist Blau.", "id": "w-lieblingsfarbe-die", "u": 17}
+{"ans": "Tasche", "art": "die", "de": "die Tasche, die Taschen", "ex": "Ich brauche eine neue Tasche.", "gap": "Ich brauche eine neue ___.", "id": "w-tasche-die", "u": 17}
+{"ans": "ziehst", "de": "anziehen", "ex": "Was ziehst du am Samstag an?", "gap": "Was ___ du am Samstag an?", "id": "w-anziehen", "u": 17}
+{"ans": "sieht", "de": "aussehen", "ex": "Die Jacke sieht gut aus.", "gap": "Die Jacke ___ gut aus.", "id": "w-aussehen", "u": 17}
+{"ans": "Haare", "art": "das", "de": "das Haar, die Haare", "ex": "Sie hat lange, schwarze Haare.", "gap": "Sie hat lange, schwarze ___.", "id": "w-haar-das", "u": 17}
+{"ans": "lang", "de": "lang", "ex": "Die Hose ist zu lang.", "gap": "Die Hose ist zu ___.", "id": "w-lang", "u": 17}
+{"ans": "breit", "de": "breit", "ex": "Die Schuhe sind zu breit.", "gap": "Die Schuhe sind zu ___.", "id": "w-breit", "u": 17}
+{"ans": "Meter", "art": "der", "de": "der Meter, die Meter", "ex": "Mein Bruder ist zwei Meter groß!", "gap": "Mein Bruder ist zwei ___ groß!", "id": "w-meter-der", "u": 17}
+{"ans": "Zentimeter", "art": "der", "de": "der Zentimeter, die Zentimeter", "ex": "Die Hose ist fünf Zentimeter zu lang.", "gap": "Die Hose ist fünf ___ zu lang.", "id": "w-zentimeter-der", "u": 17}
+{"ans": "diese", "de": "diese", "ex": "Wie viel kostet diese Tasche?", "gap": "Wie viel kostet ___ Tasche?", "id": "w-diese", "u": 17}
+{"ans": "Wetter", "art": "das", "de": "das Wetter", "ex": "Wie ist das Wetter heute?", "gap": "Wie ist das ___ heute?", "id": "w-wetter-das", "u": 18}
+{"ans": "regnet", "de": "regnen", "ex": "Heute regnet es.", "gap": "Heute ___ es.", "id": "w-regnen", "u": 18}
+{"ans": "schneit", "de": "schneien", "ex": "Im Winter schneit es oft.", "gap": "Im Winter ___ es oft.", "id": "w-schneien", "u": 18}
+{"ans": "Sonne", "art": "die", "de": "die Sonne, die Sonnen", "ex": "Heute gibt es viel Sonne.", "gap": "Heute gibt es viel ___.", "id": "w-sonne-die", "u": 18}
+{"ans": "scheint", "de": "scheinen", "ex": "Morgen scheint die Sonne.", "gap": "Morgen ___ die Sonne.", "id": "w-scheinen", "u": 18}
+{"ans": "warm", "de": "warm", "ex": "Im Sommer ist es warm.", "gap": "Im Sommer ist es ___.", "id": "w-warm", "u": 18}
+{"ans": "kalt", "de": "kalt", "ex": "Heute ist es sehr kalt.", "gap": "Heute ist es sehr ___.", "id": "w-kalt", "u": 18}
+{"ans": "Grad", "art": "das", "de": "das Grad, die Grad", "ex": "Es sind zwanzig Grad.", "gap": "Es sind zwanzig ___.", "id": "w-grad-das", "u": 18}
+{"ans": "Frühling", "art": "der", "de": "der Frühling, die Frühlinge", "ex": "Im Frühling ist das Wetter schön.", "gap": "Im ___ ist das Wetter schön.", "id": "w-fruehling-der", "u": 18}
+{"ans": "Sommer", "art": "der", "de": "der Sommer, die Sommer", "ex": "Im Sommer schwimmen wir gern.", "gap": "Im ___ schwimmen wir gern.", "id": "w-sommer-der", "u": 18}
+{"ans": "Herbst", "art": "der", "de": "der Herbst, die Herbste", "ex": "Im Herbst regnet es viel.", "gap": "Im ___ regnet es viel.", "id": "w-herbst-der", "u": 18}
+{"ans": "Winter", "art": "der", "de": "der Winter, die Winter", "ex": "Der Winter in Berlin ist kalt.", "gap": "Der ___ in Berlin ist kalt.", "id": "w-winter-der", "u": 18}
+{"ans": "Monate", "art": "der", "de": "der Monat, die Monate", "ex": "Ein Jahr hat zwölf Monate.", "gap": "Ein Jahr hat zwölf ___.", "id": "w-monat-der", "u": 18}
+{"ans": "Januar", "art": "der", "de": "der Januar", "ex": "Im Januar ist es sehr kalt.", "gap": "Im ___ ist es sehr kalt.", "id": "w-januar-der", "u": 18}
+{"ans": "Februar", "art": "der", "de": "der Februar", "ex": "Im Februar schneit es in München.", "gap": "Im ___ schneit es in München.", "id": "w-februar-der", "u": 18}
+{"ans": "März", "art": "der", "de": "der März", "ex": "Im März kommt der Frühling.", "gap": "Im ___ kommt der Frühling.", "id": "w-maerz-der", "u": 18}
+{"ans": "April", "art": "der", "de": "der April", "ex": "Im April regnet es oft.", "gap": "Im ___ regnet es oft.", "id": "w-april-der", "u": 18}
+{"ans": "Mai", "art": "der", "de": "der Mai", "ex": "Der Mai ist warm und schön.", "gap": "Der ___ ist warm und schön.", "id": "w-mai-der", "u": 18}
+{"ans": "Juni", "art": "der", "de": "der Juni", "ex": "Im Juni habe ich frei.", "gap": "Im ___ habe ich frei.", "id": "w-juni-der", "u": 18}
+{"ans": "Juli", "art": "der", "de": "der Juli", "ex": "Im Juli fahren wir nach Italien.", "gap": "Im ___ fahren wir nach Italien.", "id": "w-juli-der", "u": 18}
+{"ans": "August", "art": "der", "de": "der August", "ex": "Im August sind es oft dreißig Grad.", "gap": "Im ___ sind es oft dreißig Grad.", "id": "w-august-der", "u": 18}
+{"ans": "September", "art": "der", "de": "der September", "ex": "Im September ist es nicht so warm.", "gap": "Im ___ ist es nicht so warm.", "id": "w-september-der", "u": 18}
+{"ans": "Oktober", "art": "der", "de": "der Oktober", "ex": "Mein Bruder kommt im Oktober.", "gap": "Mein Bruder kommt im ___.", "id": "w-oktober-der", "u": 18}
+{"ans": "November", "art": "der", "de": "der November", "ex": "Der November ist oft dunkel.", "gap": "Der ___ ist oft dunkel.", "id": "w-november-der", "u": 18}
+{"ans": "Dezember", "art": "der", "de": "der Dezember", "ex": "Im Dezember schneit es manchmal.", "gap": "Im ___ schneit es manchmal.", "id": "w-dezember-der", "u": 18}
+{"ans": "Regen", "art": "der", "de": "der Regen", "ex": "Morgen gibt es viel Regen.", "gap": "Morgen gibt es viel ___.", "id": "w-regen-der", "u": 18}
+{"ans": "Wind", "art": "der", "de": "der Wind, die Winde", "ex": "Heute ist der Wind sehr kalt.", "gap": "Heute ist der ___ sehr kalt.", "id": "w-wind-der", "u": 18}
+{"ans": "Frühjahr", "art": "das", "de": "das Frühjahr, die Frühjahre", "ex": "Im Frühjahr ist alles grün.", "gap": "Im ___ ist alles grün.", "id": "w-fruehjahr-das", "u": 18}
+{"ans": "Draußen", "de": "draußen", "ex": "Draußen ist es kalt.", "gap": "___ ist es kalt.", "id": "w-draussen", "u": 18}
+{"ans": "Norden", "art": "der", "de": "der Norden", "ex": "Im Norden regnet es oft.", "gap": "Im ___ regnet es oft.", "id": "w-norden-der", "u": 18}
+{"ans": "Süden", "art": "der", "de": "der Süden", "ex": "Im Süden ist es warm.", "gap": "Im ___ ist es warm.", "id": "w-sueden-der", "u": 18}
+{"ans": "Westen", "art": "der", "de": "der Westen", "ex": "Im Westen gibt es viel Wind.", "gap": "Im ___ gibt es viel Wind.", "id": "w-westen-der", "u": 18}
+{"ans": "Osten", "art": "der", "de": "der Osten", "ex": "Im Osten schneit es heute.", "gap": "Im ___ schneit es heute.", "id": "w-osten-der", "u": 18}
+{"ans": "krank", "de": "krank", "ex": "Mein Sohn ist krank.", "gap": "Mein Sohn ist ___.", "id": "w-krank", "u": 19}
+{"ans": "gesund", "de": "gesund", "ex": "Obst ist gesund.", "gap": "Obst ist ___.", "id": "w-gesund", "u": 19}
+{"ans": "tut", "de": "wehtun", "ex": "Mein Kopf tut weh.", "gap": "Mein Kopf ___ weh.", "id": "w-wehtun", "u": 19}
+{"ans": "Kopf", "art": "der", "de": "der Kopf, die Köpfe", "ex": "Der Kopf tut mir sehr weh.", "gap": "Der ___ tut mir sehr weh.", "id": "w-kopf-der", "u": 19}
+{"ans": "Bauch", "art": "der", "de": "der Bauch, die Bäuche", "ex": "Hast du Schmerzen im Bauch?", "gap": "Hast du Schmerzen im ___?", "id": "w-bauch-der", "u": 19}
+{"ans": "Hals", "art": "der", "de": "der Hals, die Hälse", "ex": "Mein Hals tut weh, ich kann nicht sprechen.", "gap": "Mein ___ tut weh, ich kann nicht sprechen.", "id": "w-hals-der", "u": 19}
+{"ans": "Rücken", "art": "der", "de": "der Rücken, die Rücken", "ex": "Mein Vater hat oft Schmerzen im Rücken.", "gap": "Mein Vater hat oft Schmerzen im ___.", "id": "w-ruecken-der", "u": 19}
+{"ans": "Augen", "art": "das", "de": "das Auge, die Augen", "ex": "Die Augen tun mir weh.", "gap": "Die ___ tun mir weh.", "id": "w-auge-das", "u": 19}
+{"ans": "Bein", "art": "das", "de": "das Bein, die Beine", "ex": "Ich kann nicht gehen, mein Bein tut weh.", "gap": "Ich kann nicht gehen, mein ___ tut weh.", "id": "w-bein-das", "u": 19}
+{"ans": "Arm", "art": "der", "de": "der Arm, die Arme", "ex": "Nach dem Fußball tut mir der Arm weh.", "gap": "Nach dem Fußball tut mir der ___ weh.", "id": "w-arm-der", "u": 19}
+{"ans": "Schmerzen", "art": "der", "de": "der Schmerz, die Schmerzen", "ex": "Ich habe Schmerzen im Hals.", "gap": "Ich habe ___ im Hals.", "id": "w-schmerz-der", "u": 19}
+{"ans": "Fieber", "art": "das", "de": "das Fieber", "ex": "Ich habe Fieber, 39 Grad.", "gap": "Ich habe ___, 39 Grad.", "id": "w-fieber-das", "u": 19}
+{"ans": "Erkältung", "art": "die", "de": "die Erkältung, die Erkältungen", "ex": "Ich habe eine Erkältung.", "gap": "Ich habe eine ___.", "id": "w-erkaeltung-die", "u": 19}
+{"ans": "Tablette", "art": "die", "de": "die Tablette, die Tabletten", "ex": "Nehmen Sie eine Tablette am Morgen.", "gap": "Nehmen Sie eine ___ am Morgen.", "id": "w-tablette-die", "u": 19}
+{"ans": "Praxis", "art": "die", "de": "die Praxis, die Praxen", "ex": "Die Praxis ist neben der Apotheke.", "gap": "Die ___ ist neben der Apotheke.", "id": "w-praxis-die", "u": 19}
+{"ans": "sollen", "de": "sollen", "ex": "Sie sollen viel trinken.", "gap": "Sie ___ viel trinken.", "id": "w-sollen", "u": 19}
+{"ans": "Bleiben", "de": "bleiben", "ex": "Bleiben Sie heute zu Hause!", "gap": "___ Sie heute zu Hause!", "id": "w-bleiben", "u": 19}
+{"ans": "Bett", "art": "das", "de": "das Bett, die Betten", "ex": "Du sollst im Bett bleiben.", "gap": "Du sollst im ___ bleiben.", "id": "w-bett-das", "u": 19}
+{"ans": "seit", "de": "seit", "ex": "Ich bin seit Montag krank.", "gap": "Ich bin ___ Montag krank.", "id": "w-seit", "u": 19}
+{"ans": "Gestern", "de": "gestern", "ex": "Gestern war ich sehr müde.", "gap": "___ war ich sehr müde.", "id": "w-gestern", "u": 19}
+{"ans": "Hände", "art": "die", "de": "die Hand, die Hände", "ex": "Meine Hände sind kalt.", "gap": "Meine ___ sind kalt.", "id": "w-hand-die", "u": 19}
+{"ans": "Mund", "art": "der", "de": "der Mund, die Münder", "ex": "Ich habe Schmerzen im Mund.", "gap": "Ich habe Schmerzen im ___.", "id": "w-mund-der", "u": 19}
+{"ans": "Hilfe", "art": "die", "de": "die Hilfe, die Hilfen", "ex": "Ich brauche Hilfe.", "gap": "Ich brauche ___.", "id": "w-hilfe-die", "u": 19}
+{"ans": "Vorsicht", "art": "die", "de": "die Vorsicht", "ex": "Vorsicht, die Treppe!", "gap": "___, die Treppe!", "id": "w-vorsicht-die", "u": 19}
+{"ans": "Doktor", "art": "der", "de": "der Doktor, die Doktoren", "ex": "Guten Tag, Frau Doktor!", "gap": "Guten Tag, Frau ___!", "id": "w-doktor-der", "u": 19}
+{"ans": "raucht", "de": "rauchen", "ex": "Mein Vater raucht nicht mehr.", "gap": "Mein Vater ___ nicht mehr.", "id": "w-rauchen", "u": 19}
+{"ans": "Zigaretten", "art": "die", "de": "die Zigarette, die Zigaretten", "ex": "Er raucht zehn Zigaretten am Tag.", "gap": "Er raucht zehn ___ am Tag.", "id": "w-zigarette-die", "u": 19}
+{"ans": "verboten", "de": "verboten", "ex": "Hier ist Rauchen verboten.", "gap": "Hier ist Rauchen ___.", "id": "w-verboten", "u": 19}
+{"ans": "riechen", "de": "riechen", "ex": "Ich kann nichts riechen.", "gap": "Ich kann nichts ___.", "id": "w-riechen", "u": 19}
+{"ans": "Gewicht", "art": "das", "de": "das Gewicht, die Gewichte", "ex": "Mein Gewicht: 70 Kilo.", "gap": "Mein ___: 70 Kilo.", "id": "w-gewicht-das", "u": 19}
+{"ans": "tot", "de": "tot", "ex": "Mein Großvater ist leider tot.", "gap": "Mein Großvater ist leider ___.", "id": "w-tot", "u": 19}
+{"ans": "gestorben", "de": "gestorben", "ex": "Mein Opa: geboren 1930, gestorben 2019.", "gap": "Mein Opa: geboren 1930, ___ 2019.", "id": "w-gestorben", "u": 19}
+{"ans": "Feuer", "art": "das", "de": "das Feuer, die Feuer", "ex": "Haben Sie Feuer?", "gap": "Haben Sie ___?", "id": "w-feuer-das", "u": 19}
+{"ans": "will", "de": "wollen", "ex": "Ich will Deutsch lernen.", "gap": "Ich ___ Deutsch lernen.", "id": "w-wollen", "u": 20}
+{"ans": "bei", "de": "bei", "ex": "Ich arbeite bei einer Bank.", "gap": "Ich arbeite ___ einer Bank.", "id": "w-bei", "u": 20}
+{"ans": "für", "de": "für", "ex": "Die E-Mail ist für den Chef.", "gap": "Die E-Mail ist ___ den Chef.", "id": "w-fuer", "u": 20}
+{"ans": "Kollege", "art": "der", "de": "der Kollege, die Kollegen", "ex": "Mein Kollege kommt aus Spanien.", "gap": "Mein ___ kommt aus Spanien.", "id": "w-kollege-der", "u": 20}
+{"ans": "Kollegin", "art": "die", "de": "die Kollegin, die Kolleginnen", "ex": "Meine Kollegin heißt Julia.", "gap": "Meine ___ heißt Julia.", "id": "w-kollegin-die", "u": 20}
+{"ans": "Chef", "art": "der", "de": "der Chef, die Chefs", "ex": "Der Chef ist heute nicht da.", "gap": "Der ___ ist heute nicht da.", "id": "w-chef-der", "u": 20}
+{"ans": "Chefin", "art": "die", "de": "die Chefin, die Chefinnen", "ex": "Meine Chefin ist sehr jung.", "gap": "Meine ___ ist sehr jung.", "id": "w-chefin-die", "u": 20}
+{"ans": "Büro", "art": "das", "de": "das Büro, die Büros", "ex": "Das Büro ist hell und modern.", "gap": "Das ___ ist hell und modern.", "id": "w-buero-das", "u": 20}
+{"ans": "Firma", "art": "die", "de": "die Firma, die Firmen", "ex": "Die Firma ist in Frankfurt.", "gap": "Die ___ ist in Frankfurt.", "id": "w-firma-die", "u": 20}
+{"ans": "Computer", "art": "der", "de": "der Computer, die Computer", "ex": "Ich arbeite immer am Computer.", "gap": "Ich arbeite immer am ___.", "id": "w-computer-der", "u": 20}
+{"ans": "Mail", "art": "die", "de": "die E-Mail, die E-Mails", "ex": "Zuerst lese ich die E-Mail vom Chef.", "gap": "Zuerst lese ich die E-___ vom Chef.", "id": "w-email-die", "u": 20}
+{"ans": "schreibe", "de": "schreiben", "ex": "Ich schreibe eine E-Mail an Frau Weber.", "gap": "Ich ___ eine E-Mail an Frau Weber.", "id": "w-schreiben", "u": 20}
+{"ans": "Telefon", "art": "das", "de": "das Telefon, die Telefone", "ex": "Wo ist mein Telefon?", "gap": "Wo ist mein ___?", "id": "w-telefon-das", "u": 20}
+{"ans": "telefoniert", "de": "telefonieren", "ex": "Der Chef telefoniert mit Berlin.", "gap": "Der Chef ___ mit Berlin.", "id": "w-telefonieren", "u": 20}
+{"ans": "Besprechung", "art": "die", "de": "die Besprechung, die Besprechungen", "ex": "Die Besprechung fängt um neun Uhr an.", "gap": "Die ___ fängt um neun Uhr an.", "id": "w-besprechung-die", "u": 20}
+{"ans": "Pause", "art": "die", "de": "die Pause, die Pausen", "ex": "Um zwölf Uhr machen wir Pause.", "gap": "Um zwölf Uhr machen wir ___.", "id": "w-pause-die", "u": 20}
+{"ans": "Feierabend", "art": "der", "de": "der Feierabend, die Feierabende", "ex": "Um fünf Uhr habe ich Feierabend.", "gap": "Um fünf Uhr habe ich ___.", "id": "w-feierabend-der", "u": 20}
+{"ans": "helfen", "de": "helfen", "ex": "Kannst du mir helfen?", "gap": "Kannst du mir ___?", "id": "w-helfen", "u": 20}
+{"ans": "interessant", "de": "interessant", "ex": "Meine Arbeit ist sehr interessant.", "gap": "Meine Arbeit ist sehr ___.", "id": "w-interessant", "u": 20}
+{"ans": "anstrengend", "de": "anstrengend", "ex": "Der Tag war anstrengend.", "gap": "Der Tag war ___.", "id": "w-anstrengend", "u": 20}
+{"ans": "Letzte", "de": "letzte", "ex": "Letzte Woche habe ich viel gearbeitet.", "gap": "___ Woche habe ich viel gearbeitet.", "id": "w-letzte", "u": 21}
+{"ans": "wieder", "de": "wieder", "ex": "Am Sonntag hat es wieder geregnet.", "gap": "Am Sonntag hat es ___ geregnet.", "id": "w-wieder", "u": 21}
+{"ans": "getroffen", "de": "treffen", "ex": "Ich habe Lisa im Café getroffen.", "gap": "Ich habe Lisa im Café ___.", "id": "w-treffen", "u": 21}
+{"ans": "besucht", "de": "besuchen", "ex": "Wir haben meine Eltern besucht.", "gap": "Wir haben meine Eltern ___.", "id": "w-besuchen", "u": 21}
+{"ans": "Party", "art": "die", "de": "die Party, die Partys", "ex": "Die Party war toll!", "gap": "Die ___ war toll!", "id": "w-party-die", "u": 21}
+{"ans": "gefeiert", "de": "feiern", "ex": "Wir haben bis zwei Uhr gefeiert.", "gap": "Wir haben bis zwei Uhr ___.", "id": "w-feiern", "u": 21}
+{"ans": "geputzt", "de": "putzen", "ex": "Am Samstag habe ich die Küche geputzt.", "gap": "Am Samstag habe ich die Küche ___.", "id": "w-putzen", "u": 21}
+{"ans": "gewaschen", "de": "waschen", "ex": "Hast du das Auto gewaschen?", "gap": "Hast du das Auto ___?", "id": "w-waschen", "u": 21}
+{"ans": "aufgeräumt", "de": "aufräumen", "ex": "Ich habe mein Zimmer aufgeräumt.", "gap": "Ich habe mein Zimmer ___.", "id": "w-aufraeumen", "u": 21}
+{"ans": "spazieren", "de": "spazieren gehen", "ex": "Am Sonntag sind wir spazieren gegangen.", "gap": "Am Sonntag sind wir ___ gegangen.", "id": "w-spazierengehen", "u": 21}
+{"ans": "Spiel", "art": "das", "de": "das Spiel, die Spiele", "ex": "Hast du das Spiel gesehen?", "gap": "Hast du das ___ gesehen?", "id": "w-spiel-das", "u": 21}
+{"ans": "gewonnen", "de": "gewinnen", "ex": "Wir haben das Spiel gewonnen!", "gap": "Wir haben das Spiel ___!", "id": "w-gewinnen", "u": 21}
+{"ans": "verloren", "de": "verlieren", "ex": "Leider haben wir verloren.", "gap": "Leider haben wir ___.", "id": "w-verlieren", "u": 21}
+{"ans": "Erzähl", "de": "erzählen", "ex": "Erzähl, wie war die Party?", "gap": "___, wie war die Party?", "id": "w-erzaehlen", "u": 21}
+{"ans": "toll", "de": "toll", "ex": "Das Wochenende war toll!", "gap": "Das Wochenende war ___!", "id": "w-toll", "u": 21}
+{"ans": "langweilig", "de": "langweilig", "ex": "Der Film war sehr langweilig.", "gap": "Der Film war sehr ___.", "id": "w-langweilig", "u": 21}
+{"ans": "Schade", "de": "schade", "ex": "Du warst nicht da? Schade!", "gap": "Du warst nicht da? ___!", "id": "w-schade", "u": 21}
+{"ans": "gegrillt", "de": "grillen", "ex": "Am Sonntag haben wir im Garten gegrillt.", "gap": "Am Sonntag haben wir im Garten ___.", "id": "w-grillen", "u": 21}
+{"ans": "Ausflug", "art": "der", "de": "der Ausflug, die Ausflüge", "ex": "Wir haben einen Ausflug gemacht.", "gap": "Wir haben einen ___ gemacht.", "id": "w-ausflug-der", "u": 21}
+{"ans": "gelacht", "de": "lachen", "ex": "Wir haben viel gelacht.", "gap": "Wir haben viel ___.", "id": "w-lachen", "u": 21}
+{"ans": "Glück", "art": "das", "de": "das Glück", "ex": "Wir hatten Glück: Es hat nicht geregnet.", "gap": "Wir hatten ___: Es hat nicht geregnet.", "id": "w-glueck-das", "u": 21}
+{"ans": "wunderbar", "de": "wunderbar", "ex": "Das Wetter war wunderbar!", "gap": "Das Wetter war ___!", "id": "w-wunderbar", "u": 21}
+{"ans": "Reise", "art": "die", "de": "die Reise, die Reisen", "ex": "Die Reise war sehr schön.", "gap": "Die ___ war sehr schön.", "id": "w-reise-die", "u": 22}
+{"ans": "gereist", "de": "reisen", "ex": "Letztes Jahr bin ich viel gereist.", "gap": "Letztes Jahr bin ich viel ___.", "id": "w-reisen", "u": 22}
+{"ans": "Urlaub", "art": "der", "de": "der Urlaub, die Urlaube", "ex": "Im August habe ich Urlaub.", "gap": "Im August habe ich ___.", "id": "w-urlaub-der", "u": 22}
+{"ans": "geflogen", "de": "fliegen", "ex": "Wir sind nach Spanien geflogen.", "gap": "Wir sind nach Spanien ___.", "id": "w-fliegen", "u": 22}
+{"ans": "Flugzeug", "art": "das", "de": "das Flugzeug, die Flugzeuge", "ex": "Das Flugzeug ist um zehn Uhr angekommen.", "gap": "Das ___ ist um zehn Uhr angekommen.", "id": "w-flugzeug-das", "u": 22}
+{"ans": "Flughafen", "art": "der", "de": "der Flughafen, die Flughäfen", "ex": "Der Flughafen ist weit von der Stadt.", "gap": "Der ___ ist weit von der Stadt.", "id": "w-flughafen-der", "u": 22}
+{"ans": "Koffer", "art": "der", "de": "der Koffer, die Koffer", "ex": "Ich habe meinen Koffer nicht gefunden.", "gap": "Ich habe meinen ___ nicht gefunden.", "id": "w-koffer-der", "u": 22}
+{"ans": "angekommen", "de": "ankommen", "ex": "Wann bist du in Berlin angekommen?", "gap": "Wann bist du in Berlin ___?", "id": "w-ankommen", "u": 22}
+{"ans": "abgefahren", "de": "abfahren", "ex": "Der Zug ist um acht Uhr abgefahren.", "gap": "Der Zug ist um acht Uhr ___.", "id": "w-abfahren", "u": 22}
+{"ans": "zurück", "de": "zurück", "ex": "Eine Fahrkarte nach Wien und zurück, bitte.", "gap": "Eine Fahrkarte nach Wien und ___, bitte.", "id": "w-zurueck", "u": 22}
+{"ans": "übernachtet", "de": "übernachten", "ex": "Wir haben im Hotel übernachtet.", "gap": "Wir haben im Hotel ___.", "id": "w-uebernachten", "u": 22}
+{"ans": "Meer", "art": "das", "de": "das Meer, die Meere", "ex": "Wir sind im Meer geschwommen.", "gap": "Wir sind im ___ geschwommen.", "id": "w-meer-das", "u": 22}
+{"ans": "Berg", "art": "der", "de": "der Berg, die Berge", "ex": "Wir sind auf einen Berg gewandert.", "gap": "Wir sind auf einen ___ gewandert.", "id": "w-berg-der", "u": 22}
+{"ans": "See", "art": "der", "de": "der See, die Seen", "ex": "Der See war kalt, aber schön.", "gap": "Der ___ war kalt, aber schön.", "id": "w-see-der", "u": 22}
+{"ans": "Strand", "art": "der", "de": "der Strand, die Strände", "ex": "Am Strand habe ich viel gelesen.", "gap": "Am ___ habe ich viel gelesen.", "id": "w-strand-der", "u": 22}
+{"ans": "Land", "art": "das", "de": "das Land, die Länder", "ex": "Österreich ist ein schönes Land.", "gap": "Österreich ist ein schönes ___.", "id": "w-land-das", "u": 22}
+{"ans": "gewandert", "de": "wandern", "ex": "In den Alpen sind wir viel gewandert.", "gap": "In den Alpen sind wir viel ___.", "id": "w-wandern", "u": 22}
+{"ans": "fotografiert", "de": "fotografieren", "ex": "Ich habe die Kirche fotografiert.", "gap": "Ich habe die Kirche ___.", "id": "w-fotografieren", "u": 22}
+{"ans": "Gepäck", "art": "das", "de": "das Gepäck", "ex": "Wo ist mein Gepäck?", "gap": "Wo ist mein ___?", "id": "w-gepaeck-das", "u": 22}
+{"ans": "fliegt", "de": "abfliegen", "ex": "Wann fliegt ihr ab?", "gap": "Wann ___ ihr ab?", "id": "w-abfliegen", "u": 22}
+{"ans": "Abflug", "art": "der", "de": "der Abflug, die Abflüge", "ex": "Der Abflug ist um zehn Uhr.", "gap": "Der ___ ist um zehn Uhr.", "id": "w-abflug-der", "u": 22}
+{"ans": "Reisebüro", "art": "das", "de": "das Reisebüro, die Reisebüros", "ex": "Ich habe die Reise im Reisebüro gekauft.", "gap": "Ich habe die Reise im ___ gekauft.", "id": "w-reisebuero-das", "u": 22}
+{"ans": "Reiseführer", "art": "der", "de": "der Reiseführer, die Reiseführer", "ex": "Der Reiseführer hat viel erzählt.", "gap": "Der ___ hat viel erzählt.", "id": "w-reisefuehrer-der", "u": 22}
+{"ans": "Welt", "art": "die", "de": "die Welt, die Welten", "ex": "Ich möchte die Welt sehen.", "gap": "Ich möchte die ___ sehen.", "id": "w-welt-die", "u": 22}
+{"ans": "Europäer", "art": "der", "de": "der Europäer, die Europäer", "ex": "Wir sind alle Europäer.", "gap": "Wir sind alle ___.", "id": "w-europaeer-der", "u": 22}
+{"ans": "europäischen", "de": "europäisch", "ex": "Ich mag die europäischen Städte.", "gap": "Ich mag die ___ Städte.", "id": "w-europaeisch", "u": 22}
+{"ans": "fremd", "de": "fremd", "ex": "Ich bin hier fremd.", "gap": "Ich bin hier ___.", "id": "w-fremd", "u": 22}
+{"ans": "Zoll", "art": "der", "de": "der Zoll", "ex": "Am Zoll haben wir eine Stunde gebraucht.", "gap": "Am ___ haben wir eine Stunde gebraucht.", "id": "w-zoll-der", "u": 22}
+{"ans": "Schule", "art": "die", "de": "die Schule, die Schulen", "ex": "Meine Tochter geht in die Schule.", "gap": "Meine Tochter geht in die ___.", "id": "w-schule-die", "u": 23}
+{"ans": "Schüler", "art": "der", "de": "der Schüler, die Schüler", "ex": "Herr Weber hat dreißig Schüler.", "gap": "Herr Weber hat dreißig ___.", "id": "w-schueler-der", "u": 23}
+{"ans": "Unterricht", "art": "der", "de": "der Unterricht", "ex": "Der Unterricht fängt um acht Uhr an.", "gap": "Der ___ fängt um acht Uhr an.", "id": "w-unterricht-der", "u": 23}
+{"ans": "Test", "art": "der", "de": "der Test, die Tests", "ex": "Morgen haben wir einen Test.", "gap": "Morgen haben wir einen ___.", "id": "w-test-der", "u": 23}
+{"ans": "Text", "art": "der", "de": "der Text, die Texte", "ex": "Wir lesen einen Text auf Deutsch.", "gap": "Wir lesen einen ___ auf Deutsch.", "id": "w-text-der", "u": 23}
+{"ans": "Aufgaben", "art": "die", "de": "die Aufgabe, die Aufgaben", "ex": "Ich habe alle Aufgaben gemacht.", "gap": "Ich habe alle ___ gemacht.", "id": "w-aufgabe-die", "u": 23}
+{"ans": "Beispiel", "art": "das", "de": "das Beispiel, die Beispiele", "ex": "Hast du ein Beispiel?", "gap": "Hast du ein ___?", "id": "w-beispiel-das", "u": 23}
+{"ans": "Lösung", "art": "die", "de": "die Lösung, die Lösungen", "ex": "Wer hat die Lösung?", "gap": "Wer hat die ___?", "id": "w-loesung-die", "u": 23}
+{"ans": "Ergebnis", "art": "das", "de": "das Ergebnis, die Ergebnisse", "ex": "Das Ergebnis vom Test ist gut.", "gap": "Das ___ vom Test ist gut.", "id": "w-ergebnis-das", "u": 23}
+{"ans": "Thema", "art": "das", "de": "das Thema, die Themen", "ex": "Das Thema heute ist die Arbeit.", "gap": "Das ___ heute ist die Arbeit.", "id": "w-thema-das", "u": 23}
+{"ans": "Teil", "art": "der", "de": "der Teil, die Teile", "ex": "Der zweite Teil vom Test war lang.", "gap": "Der zweite ___ vom Test war lang.", "id": "w-teil-der", "u": 23}
+{"ans": "Studium", "art": "das", "de": "das Studium, die Studien", "ex": "Nach dem Studium habe ich in Mailand gearbeitet.", "gap": "Nach dem ___ habe ich in Mailand gearbeitet.", "id": "w-studium-das", "u": 23}
+{"ans": "Praktikum", "art": "das", "de": "das Praktikum, die Praktika", "ex": "Ich mache ein Praktikum bei einer Firma.", "gap": "Ich mache ein ___ bei einer Firma.", "id": "w-praktikum-das", "u": 23}
+{"ans": "Job", "art": "der", "de": "der Job, die Jobs", "ex": "Sara hat einen Job im Café.", "gap": "Sara hat einen ___ im Café.", "id": "w-job-der", "u": 23}
+{"ans": "Stelle", "art": "die", "de": "die Stelle, die Stellen", "ex": "Er sucht eine Stelle als Fahrer.", "gap": "Er sucht eine ___ als Fahrer.", "id": "w-stelle-die", "u": 23}
+{"ans": "arbeitslos", "de": "arbeitslos", "ex": "Mein Bruder ist seit Mai arbeitslos.", "gap": "Mein Bruder ist seit Mai ___.", "id": "w-arbeitslos", "u": 23}
+{"ans": "selbstständig", "de": "selbstständig", "ex": "Meine Mutter ist selbstständig, sie hat ein Geschäft.", "gap": "Meine Mutter ist ___, sie hat ein Geschäft.", "id": "w-selbststaendig", "u": 23}
+{"ans": "verdienst", "de": "verdienen", "ex": "Wie viel verdienst du im Monat?", "gap": "Wie viel ___ du im Monat?", "id": "w-verdienen", "u": 23}
+{"ans": "Kindergarten", "art": "der", "de": "der Kindergarten, die Kindergärten", "ex": "Mein Sohn geht in den Kindergarten.", "gap": "Mein Sohn geht in den ___.", "id": "w-kindergarten-der", "u": 23}
+{"ans": "Hausmann", "art": "der", "de": "der Hausmann, die Hausmänner", "ex": "Paul ist Hausmann und kocht jeden Tag.", "gap": "Paul ist ___ und kocht jeden Tag.", "id": "w-hausmann-der", "u": 23}
+{"ans": "reserviert", "de": "reservieren", "ex": "Ich habe ein Zimmer reserviert.", "gap": "Ich habe ein Zimmer ___.", "id": "w-reservieren", "u": 24}
+{"ans": "Einzelzimmer", "art": "das", "de": "das Einzelzimmer, die Einzelzimmer", "ex": "Ich möchte ein Einzelzimmer für zwei Nächte.", "gap": "Ich möchte ein ___ für zwei Nächte.", "id": "w-einzelzimmer-das", "u": 24}
+{"ans": "Doppelzimmer", "art": "das", "de": "das Doppelzimmer, die Doppelzimmer", "ex": "Das Doppelzimmer kostet 90 Euro.", "gap": "Das ___ kostet 90 Euro.", "id": "w-doppelzimmer-das", "u": 24}
+{"ans": "Frühstück", "art": "das", "de": "das Frühstück, die Frühstücke", "ex": "Das Frühstück ist von sieben bis zehn Uhr.", "gap": "Das ___ ist von sieben bis zehn Uhr.", "id": "w-fruehstueck-das", "u": 24}
+{"ans": "Rezeption", "art": "die", "de": "die Rezeption, die Rezeptionen", "ex": "Der Schlüssel ist an der Rezeption.", "gap": "Der Schlüssel ist an der ___.", "id": "w-rezeption-die", "u": 24}
+{"ans": "Schlüssel", "art": "der", "de": "der Schlüssel, die Schlüssel", "ex": "Hier ist Ihr Schlüssel, Zimmer 12.", "gap": "Hier ist Ihr ___, Zimmer 12.", "id": "w-schluessel-der", "u": 24}
+{"ans": "Aufzug", "art": "der", "de": "der Aufzug, die Aufzüge", "ex": "Der Aufzug ist dort links.", "gap": "Der ___ ist dort links.", "id": "w-aufzug-der", "u": 24}
+{"ans": "Dusche", "art": "die", "de": "die Dusche, die Duschen", "ex": "Die Dusche ist kalt.", "gap": "Die ___ ist kalt.", "id": "w-dusche-die", "u": 24}
+{"ans": "Handtuch", "art": "das", "de": "das Handtuch, die Handtücher", "ex": "Ich brauche noch ein Handtuch.", "gap": "Ich brauche noch ein ___.", "id": "w-handtuch-das", "u": 24}
+{"ans": "Ausweis", "art": "der", "de": "der Ausweis, die Ausweise", "ex": "Haben Sie einen Ausweis?", "gap": "Haben Sie einen ___?", "id": "w-ausweis-der", "u": 24}
+{"ans": "Parkplatz", "art": "der", "de": "der Parkplatz, die Parkplätze", "ex": "Gibt es hier einen Parkplatz?", "gap": "Gibt es hier einen ___?", "id": "w-parkplatz-der", "u": 24}
+{"ans": "funktioniert", "de": "funktionieren", "ex": "Das Telefon funktioniert nicht.", "gap": "Das Telefon ___ nicht.", "id": "w-funktionieren", "u": 24}
+{"ans": "kaputt", "de": "kaputt", "ex": "Der Aufzug ist kaputt.", "gap": "Der Aufzug ist ___.", "id": "w-kaputt", "u": 24}
+{"ans": "sauber", "de": "sauber", "ex": "Das Zimmer ist sehr sauber.", "gap": "Das Zimmer ist sehr ___.", "id": "w-sauber", "u": 24}
+{"ans": "schmutzig", "de": "schmutzig", "ex": "Das Handtuch ist schmutzig.", "gap": "Das Handtuch ist ___.", "id": "w-schmutzig", "u": 24}
+{"ans": "wecken", "de": "wecken", "ex": "Können Sie mich um sieben wecken?", "gap": "Können Sie mich um sieben ___?", "id": "w-wecken", "u": 24}
+{"ans": "rufe", "de": "anrufen", "ex": "Ich rufe Sie morgen an.", "gap": "Ich ___ Sie morgen an.", "id": "w-anrufen", "u": 24}
+{"ans": "bezahlen", "de": "bezahlen", "ex": "Wo kann ich das Zimmer bezahlen?", "gap": "Wo kann ich das Zimmer ___?", "id": "w-bezahlen", "u": 24}
+{"ans": "inklusive", "de": "inklusive", "ex": "Ist das Frühstück inklusive?", "gap": "Ist das Frühstück ___?", "id": "w-inklusive", "u": 24}
+{"ans": "Halbpension", "art": "die", "de": "die Halbpension", "ex": "Wir nehmen das Zimmer mit Halbpension.", "gap": "Wir nehmen das Zimmer mit ___.", "id": "w-halbpension-die", "u": 24}
+{"ans": "besetzt", "de": "besetzt", "ex": "Die Toilette ist besetzt.", "gap": "Die Toilette ist ___.", "id": "w-besetzt", "u": 24}
+{"ans": "Reparatur", "art": "die", "de": "die Reparatur, die Reparaturen", "ex": "Die Reparatur dauert zwei Tage.", "gap": "Die ___ dauert zwei Tage.", "id": "w-reparatur-die", "u": 24}
+{"ans": "repariert", "de": "reparieren", "ex": "Der Mann repariert den Aufzug.", "gap": "Der Mann ___ den Aufzug.", "id": "w-reparieren", "u": 24}
+{"ans": "Eingang", "art": "der", "de": "der Eingang, die Eingänge", "ex": "Der Eingang ist hier rechts.", "gap": "Der ___ ist hier rechts.", "id": "w-eingang-der", "u": 24}
+{"ans": "Ausgang", "art": "der", "de": "der Ausgang, die Ausgänge", "ex": "Wo ist der Ausgang, bitte?", "gap": "Wo ist der ___, bitte?", "id": "w-ausgang-der", "u": 24}
+{"ans": "geben", "de": "abgeben", "ex": "Bitte geben Sie den Schlüssel an der Rezeption ab.", "gap": "Bitte ___ Sie den Schlüssel an der Rezeption ab.", "id": "w-abgeben", "u": 24}
+{"ans": "Drücken", "de": "drücken", "ex": "Drücken Sie hier, dann kommt der Aufzug.", "gap": "___ Sie hier, dann kommt der Aufzug.", "id": "w-druecken", "u": 24}
+{"ans": "Geburtstag", "art": "der", "de": "der Geburtstag, die Geburtstage", "ex": "Am Samstag habe ich Geburtstag.", "gap": "Am Samstag habe ich ___.", "id": "w-geburtstag-der", "u": 25}
+{"ans": "Fest", "art": "das", "de": "das Fest, die Feste", "ex": "Das Fest fängt um acht Uhr an.", "gap": "Das ___ fängt um acht Uhr an.", "id": "w-fest-das", "u": 25}
+{"ans": "Einladung", "art": "die", "de": "die Einladung, die Einladungen", "ex": "Danke für die Einladung!", "gap": "Danke für die ___!", "id": "w-einladung-die", "u": 25}
+{"ans": "lade", "de": "einladen", "ex": "Ich lade dich zu meinem Geburtstag ein.", "gap": "Ich ___ dich zu meinem Geburtstag ein.", "id": "w-einladen", "u": 25}
+{"ans": "schenkst", "de": "schenken", "ex": "Was schenkst du ihm?", "gap": "Was ___ du ihm?", "id": "w-schenken", "u": 25}
+{"ans": "Geschenk", "art": "das", "de": "das Geschenk, die Geschenke", "ex": "Das Geschenk ist für dich.", "gap": "Das ___ ist für dich.", "id": "w-geschenk-das", "u": 25}
+{"ans": "gebe", "de": "geben", "ex": "Ich gebe meiner Mutter Blumen.", "gap": "Ich ___ meiner Mutter Blumen.", "id": "w-geben", "u": 25}
+{"ans": "Blumen", "art": "die", "de": "die Blume, die Blumen", "ex": "Die Blumen sind für dich.", "gap": "Die ___ sind für dich.", "id": "w-blume-die", "u": 25}
+{"ans": "Torte", "art": "die", "de": "die Torte, die Torten", "ex": "Die Torte ist sehr lecker.", "gap": "Die ___ ist sehr lecker.", "id": "w-torte-die", "u": 25}
+{"ans": "Kerzen", "art": "die", "de": "die Kerze, die Kerzen", "ex": "Auf der Torte sind dreißig Kerzen.", "gap": "Auf der Torte sind dreißig ___.", "id": "w-kerze-die", "u": 25}
+{"ans": "Gäste", "art": "der", "de": "der Gast, die Gäste", "ex": "Wir haben zwanzig Gäste.", "gap": "Wir haben zwanzig ___.", "id": "w-gast-der", "u": 25}
+{"ans": "bringe", "de": "mitbringen", "ex": "Ich bringe einen Kuchen mit.", "gap": "Ich ___ einen Kuchen mit.", "id": "w-mitbringen", "u": 25}
+{"ans": "Kennst", "de": "kennen", "ex": "Kennst du meine Schwester?", "gap": "___ du meine Schwester?", "id": "w-kennen", "u": 25}
+{"ans": "kennenlernen", "de": "kennenlernen", "ex": "Ich möchte deine Freunde kennenlernen.", "gap": "Ich möchte deine Freunde ___.", "id": "w-kennenlernen", "u": 25}
+{"ans": "Glückwunsch", "de": "herzlichen Glückwunsch", "ex": "Herzlichen Glückwunsch zum Geburtstag!", "gap": "Herzlichen ___ zum Geburtstag!", "id": "w-herzlichenglueckwunsch", "u": 25}
+{"ans": "Alles", "de": "alles Gute", "ex": "Alles Gute zum Geburtstag, Anna!", "gap": "___ Gute zum Geburtstag, Anna!", "id": "w-allesgute", "u": 25}
+{"ans": "glücklich", "de": "glücklich", "ex": "Meine Mutter ist sehr glücklich.", "gap": "Meine Mutter ist sehr ___.", "id": "w-gluecklich", "u": 25}
+{"ans": "froh", "de": "froh", "ex": "Heute bin ich sehr froh.", "gap": "Heute bin ich sehr ___.", "id": "w-froh", "u": 25}
+{"ans": "Überraschung", "art": "die", "de": "die Überraschung, die Überraschungen", "ex": "Das ist eine Überraschung für dich!", "gap": "Das ist eine ___ für dich!", "id": "w-ueberraschung-die", "u": 25}
+{"ans": "gratulieren", "de": "gratulieren", "ex": "Wir gratulieren dir zum Geburtstag!", "gap": "Wir ___ dir zum Geburtstag!", "id": "w-gratulieren", "u": 25}
+{"ans": "danke", "de": "danken", "ex": "Ich danke dir für die Blumen.", "gap": "Ich ___ dir für die Blumen.", "id": "w-danken", "u": 25}
+{"ans": "Dank", "art": "der", "de": "der Dank", "ex": "Vielen Dank für das Geschenk!", "gap": "Vielen ___ für das Geschenk!", "id": "w-dank-der", "u": 25}
+{"ans": "Hochzeit", "art": "die", "de": "die Hochzeit, die Hochzeiten", "ex": "Im Mai feiern wir unsere Hochzeit.", "gap": "Im Mai feiern wir unsere ___.", "id": "w-hochzeit-die", "u": 25}
+{"ans": "freue", "de": "freuen", "ex": "Ich freue mich auf das Fest.", "gap": "Ich ___ mich auf das Fest.", "id": "w-freuen", "u": 25}
+{"ans": "Grüße", "art": "der", "de": "der Gruß, die Grüße", "ex": "Viele Grüße an deine Eltern!", "gap": "Viele ___ an deine Eltern!", "id": "w-gruss-der", "u": 25}
+{"ans": "Bekannten", "art": "der", "de": "der Bekannte, die Bekannten", "ex": "Auf dem Fest habe ich einen Bekannten getroffen.", "gap": "Auf dem Fest habe ich einen ___ getroffen.", "id": "w-bekannte-der", "u": 25}
+{"ans": "bekannt", "de": "bekannt", "ex": "Das Lied ist sehr bekannt.", "gap": "Das Lied ist sehr ___.", "id": "w-bekannt", "u": 25}
+{"ans": "liegt", "de": "liegen", "ex": "Das Buch liegt auf dem Tisch.", "gap": "Das Buch ___ auf dem Tisch.", "id": "w-liegen", "u": 26}
+{"ans": "steht", "de": "stehen", "ex": "Der Stuhl steht neben dem Bett.", "gap": "Der Stuhl ___ neben dem Bett.", "id": "w-stehen", "u": 26}
+{"ans": "hängt", "de": "hängen", "ex": "Das Bild hängt an der Wand.", "gap": "Das Bild ___ an der Wand.", "id": "w-haengen", "u": 26}
+{"ans": "auf", "de": "auf", "ex": "Die Katze schläft auf dem Sofa.", "gap": "Die Katze schläft ___ dem Sofa.", "id": "w-auf", "u": 26}
+{"ans": "unter", "de": "unter", "ex": "Der Hund liegt unter dem Tisch.", "gap": "Der Hund liegt ___ dem Tisch.", "id": "w-unter", "u": 26}
+{"ans": "über", "de": "über", "ex": "Die Lampe hängt über dem Tisch.", "gap": "Die Lampe hängt ___ dem Tisch.", "id": "w-ueber", "u": 26}
+{"ans": "vor", "de": "vor", "ex": "Das Fahrrad steht vor dem Haus.", "gap": "Das Fahrrad steht ___ dem Haus.", "id": "w-vor", "u": 26}
+{"ans": "hinter", "de": "hinter", "ex": "Der Garten ist hinter dem Haus.", "gap": "Der Garten ist ___ dem Haus.", "id": "w-hinter", "u": 26}
+{"ans": "zwischen", "de": "zwischen", "ex": "Das Sofa steht zwischen dem Fenster und der Tür.", "gap": "Das Sofa steht ___ dem Fenster und der Tür.", "id": "w-zwischen", "u": 26}
+{"ans": "Stühle", "art": "der", "de": "der Stuhl, die Stühle", "ex": "Wir brauchen noch zwei Stühle.", "gap": "Wir brauchen noch zwei ___.", "id": "w-stuhl-der", "u": 26}
+{"ans": "Sofa", "art": "das", "de": "das Sofa, die Sofas", "ex": "Das Sofa ist neu und sehr gemütlich.", "gap": "Das ___ ist neu und sehr gemütlich.", "id": "w-sofa-das", "u": 26}
+{"ans": "Schrank", "art": "der", "de": "der Schrank, die Schränke", "ex": "Die Jacke hängt im Schrank.", "gap": "Die Jacke hängt im ___.", "id": "w-schrank-der", "u": 26}
+{"ans": "Regal", "art": "das", "de": "das Regal, die Regale", "ex": "Die Bücher stehen im Regal.", "gap": "Die Bücher stehen im ___.", "id": "w-regal-das", "u": 26}
+{"ans": "Lampe", "art": "die", "de": "die Lampe, die Lampen", "ex": "Die Lampe steht neben dem Sofa.", "gap": "Die ___ steht neben dem Sofa.", "id": "w-lampe-die", "u": 26}
+{"ans": "Fenster", "art": "das", "de": "das Fenster, die Fenster", "ex": "Der Tisch steht vor dem Fenster.", "gap": "Der Tisch steht vor dem ___.", "id": "w-fenster-das", "u": 26}
+{"ans": "Tür", "art": "die", "de": "die Tür, die Türen", "ex": "Der Schlüssel liegt vor der Tür.", "gap": "Der Schlüssel liegt vor der ___.", "id": "w-tuer-die", "u": 26}
+{"ans": "Wand", "art": "die", "de": "die Wand, die Wände", "ex": "An der Wand hängt ein Foto.", "gap": "An der ___ hängt ein Foto.", "id": "w-wand-die", "u": 26}
+{"ans": "Boden", "art": "der", "de": "der Boden, die Böden", "ex": "Die Schuhe liegen auf dem Boden.", "gap": "Die Schuhe liegen auf dem ___.", "id": "w-boden-der", "u": 26}
+{"ans": "Teppich", "art": "der", "de": "der Teppich, die Teppiche", "ex": "Der Teppich im Wohnzimmer ist rot.", "gap": "Der ___ im Wohnzimmer ist rot.", "id": "w-teppich-der", "u": 26}
+{"ans": "Bild", "art": "das", "de": "das Bild, die Bilder", "ex": "Das Bild hängt über dem Sofa.", "gap": "Das ___ hängt über dem Sofa.", "id": "w-bild-das", "u": 26}
+{"ans": "Katze", "art": "die", "de": "die Katze, die Katzen", "ex": "Wo ist die Katze? Unter dem Bett!", "gap": "Wo ist die ___? Unter dem Bett!", "id": "w-katze-die", "u": 26}
+{"ans": "lege", "de": "legen", "ex": "Ich lege das Buch auf den Tisch.", "gap": "Ich ___ das Buch auf den Tisch.", "id": "w-legen", "u": 26}
+{"ans": "stellen", "de": "stellen", "ex": "Wir stellen das Sofa vor das Fenster.", "gap": "Wir ___ das Sofa vor das Fenster.", "id": "w-stellen", "u": 26}
+{"ans": "sitzen", "de": "sitzen", "ex": "Die Kinder sitzen auf dem Sofa.", "gap": "Die Kinder ___ auf dem Sofa.", "id": "w-sitzen", "u": 26}
+{"ans": "daneben", "de": "daneben", "ex": "Links steht das Bett, und daneben steht ein Schrank.", "gap": "Links steht das Bett, und ___ steht ein Schrank.", "id": "w-daneben", "u": 26}
+{"ans": "hinten", "de": "hinten", "ex": "Das Bad ist hinten links.", "gap": "Das Bad ist ___ links.", "id": "w-hinten", "u": 26}
+{"ans": "Räume", "art": "der", "de": "der Raum, die Räume", "ex": "Die Wohnung hat drei Räume.", "gap": "Die Wohnung hat drei ___.", "id": "w-raum-der", "u": 26}
+{"ans": "Ordnung", "art": "die", "de": "die Ordnung", "ex": "Ist alles in Ordnung?", "gap": "Ist alles in ___?", "id": "w-ordnung-die", "u": 26}
+{"ans": "gehört", "de": "gehören", "ex": "Das Fahrrad gehört meinem Bruder.", "gap": "Das Fahrrad ___ meinem Bruder.", "id": "w-gehoeren", "u": 26}
+{"ans": "vermietet", "de": "vermieten", "ex": "Herr Weber vermietet eine Wohnung.", "gap": "Herr Weber ___ eine Wohnung.", "id": "w-vermieten", "u": 26}
+{"ans": "Vermieter", "art": "der", "de": "der Vermieter, die Vermieter", "ex": "Der Vermieter wohnt unten im Haus.", "gap": "Der ___ wohnt unten im Haus.", "id": "w-vermieter-der", "u": 26}
+{"ans": "ziehen", "de": "ausziehen", "ex": "Wir ziehen im Mai aus.", "gap": "Wir ___ im Mai aus.", "id": "w-ausziehen", "u": 26}
+{"ans": "ist", "de": "weg sein", "ex": "Mein Schlüssel ist weg!", "gap": "Mein Schlüssel ___ weg!", "id": "w-wegsein", "u": 26}
+{"ans": "Gleis", "art": "das", "de": "das Gleis, die Gleise", "ex": "Der Zug nach München fährt von Gleis 7.", "gap": "Der Zug nach München fährt von ___ 7.", "id": "w-gleis-das", "u": 27}
+{"ans": "Abfahrt", "art": "die", "de": "die Abfahrt, die Abfahrten", "ex": "Die Abfahrt ist um 14.30 Uhr.", "gap": "Die ___ ist um 14.30 Uhr.", "id": "w-abfahrt-die", "u": 27}
+{"ans": "Ankunft", "art": "die", "de": "die Ankunft, die Ankünfte", "ex": "Die Ankunft in Berlin ist um 18 Uhr.", "gap": "Die ___ in Berlin ist um 18 Uhr.", "id": "w-ankunft-die", "u": 27}
+{"ans": "Verspätung", "art": "die", "de": "die Verspätung, die Verspätungen", "ex": "Der Zug hat zehn Minuten Verspätung.", "gap": "Der Zug hat zehn Minuten ___.", "id": "w-verspaetung-die", "u": 27}
+{"ans": "pünktlich", "de": "pünktlich", "ex": "Ist der Zug heute pünktlich?", "gap": "Ist der Zug heute ___?", "id": "w-puenktlich", "u": 27}
+{"ans": "Fahrplan", "art": "der", "de": "der Fahrplan, die Fahrpläne", "ex": "Der Fahrplan hängt dort an der Wand.", "gap": "Der ___ hängt dort an der Wand.", "id": "w-fahrplan-der", "u": 27}
+{"ans": "Auskunft", "art": "die", "de": "die Auskunft, die Auskünfte", "ex": "Fragen Sie bitte an der Auskunft.", "gap": "Fragen Sie bitte an der ___.", "id": "w-auskunft-die", "u": 27}
+{"ans": "Durchsage", "art": "die", "de": "die Durchsage, die Durchsagen", "ex": "Hörst du die Durchsage?", "gap": "Hörst du die ___?", "id": "w-durchsage-die", "u": 27}
+{"ans": "Automaten", "art": "der", "de": "der Automat, die Automaten", "ex": "Die Fahrkarte kaufe ich am Automaten.", "gap": "Die Fahrkarte kaufe ich am ___.", "id": "w-automat-der", "u": 27}
+{"ans": "einfach", "de": "einfach", "ex": "Eine Fahrkarte nach Köln, einfach, bitte.", "gap": "Eine Fahrkarte nach Köln, ___, bitte.", "id": "w-einfach", "u": 27}
+{"ans": "zurück", "de": "hin und zurück", "ex": "Nach Hamburg, hin und zurück, bitte.", "gap": "Nach Hamburg, hin und ___, bitte.", "id": "w-hinundzurueck", "u": 27}
+{"ans": "Klasse", "art": "die", "de": "die Klasse, die Klassen", "ex": "Die zweite Klasse ist billiger.", "gap": "Die zweite ___ ist billiger.", "id": "w-klasse-die", "u": 27}
+{"ans": "warten", "de": "warten", "ex": "Wir warten auf den Zug.", "gap": "Wir ___ auf den Zug.", "id": "w-warten", "u": 27}
+{"ans": "verpassen", "de": "verpassen", "ex": "Schnell, wir verpassen den Zug!", "gap": "Schnell, wir ___ den Zug!", "id": "w-verpassen", "u": 27}
+{"ans": "genau", "de": "genau", "ex": "Wann genau fährt der Zug ab?", "gap": "Wann ___ fährt der Zug ab?", "id": "w-genau", "u": 27}
+{"ans": "kurz", "de": "kurz", "ex": "Die Reise ist kurz, nur eine Stunde.", "gap": "Die Reise ist ___, nur eine Stunde.", "id": "w-kurz", "u": 27}
+{"ans": "Bahnsteig", "art": "der", "de": "der Bahnsteig, die Bahnsteige", "ex": "Wir warten auf dem Bahnsteig.", "gap": "Wir warten auf dem ___.", "id": "w-bahnsteig-der", "u": 27}
+{"ans": "Anschluss", "art": "der", "de": "der Anschluss, die Anschlüsse", "ex": "In Frankfurt habe ich nur zehn Minuten für den Anschluss.", "gap": "In Frankfurt habe ich nur zehn Minuten für den ___.", "id": "w-anschluss-der", "u": 27}
+{"ans": "Ticket", "art": "das", "de": "das Ticket, die Tickets", "ex": "Ich habe das Ticket im Internet gekauft.", "gap": "Ich habe das ___ im Internet gekauft.", "id": "w-ticket-das", "u": 27}
+{"ans": "Ansage", "art": "die", "de": "die Ansage, die Ansagen", "ex": "Ich höre die Ansage nicht.", "gap": "Ich höre die ___ nicht.", "id": "w-ansage-die", "u": 27}
+{"ans": "Halle", "art": "die", "de": "die Halle, die Hallen", "ex": "Der Automat ist in der Halle.", "gap": "Der Automat ist in der ___.", "id": "w-halle-die", "u": 27}
+{"ans": "Erwachsene", "art": "der", "de": "der Erwachsene, die Erwachsenen", "ex": "Ein Ticket für zwei Erwachsene, bitte.", "gap": "Ein Ticket für zwei ___, bitte.", "id": "w-erwachsene-der", "u": 27}
+{"ans": "Jugendliche", "art": "der", "de": "der Jugendliche, die Jugendlichen", "ex": "Für Jugendliche ist die Fahrkarte billiger.", "gap": "Für ___ ist die Fahrkarte billiger.", "id": "w-jugendliche-der", "u": 27}
+{"ans": "Achtung", "art": "die", "de": "die Achtung", "ex": "Achtung, der Zug fährt ab!", "gap": "___, der Zug fährt ab!", "id": "w-achtung-die", "u": 27}
+{"ans": "automatisch", "de": "automatisch", "ex": "Die Tür geht automatisch auf.", "gap": "Die Tür geht ___ auf.", "id": "w-automatisch", "u": 27}
+{"ans": "dritten", "de": "dritte", "ex": "Wir wohnen im dritten Stock.", "gap": "Wir wohnen im ___ Stock.", "id": "w-dritte", "u": 27}
+{"ans": "vierter", "de": "vierte", "ex": "Heute ist mein vierter Tag in Berlin.", "gap": "Heute ist mein ___ Tag in Berlin.", "id": "w-vierte", "u": 27}
+{"ans": "Nachricht", "art": "die", "de": "die Nachricht, die Nachrichten", "ex": "Ich schreibe dir eine Nachricht.", "gap": "Ich schreibe dir eine ___.", "id": "w-nachricht-die", "u": 28}
+{"ans": "Handy", "art": "das", "de": "das Handy, die Handys", "ex": "Mein Handy ist kaputt.", "gap": "Mein ___ ist kaputt.", "id": "w-handy-das", "u": 28}
+{"ans": "Nummer", "art": "die", "de": "die Nummer, die Nummern", "ex": "Wie ist deine Nummer?", "gap": "Wie ist deine ___?", "id": "w-nummer-die", "u": 28}
+{"ans": "Adresse", "art": "die", "de": "die Adresse, die Adressen", "ex": "Schick mir bitte deine Adresse!", "gap": "Schick mir bitte deine ___!", "id": "w-adresse-die", "u": 28}
+{"ans": "Brief", "art": "der", "de": "der Brief, die Briefe", "ex": "Ich schreibe meiner Mutter einen Brief.", "gap": "Ich schreibe meiner Mutter einen ___.", "id": "w-brief-der", "u": 28}
+{"ans": "Frage", "art": "die", "de": "die Frage, die Fragen", "ex": "Ich habe eine Frage.", "gap": "Ich habe eine ___.", "id": "w-frage-die", "u": 28}
+{"ans": "Antwort", "art": "die", "de": "die Antwort, die Antworten", "ex": "Danke für deine Antwort!", "gap": "Danke für deine ___!", "id": "w-antwort-die", "u": 28}
+{"ans": "Antworte", "de": "antworten", "ex": "Antworte mir bitte bald!", "gap": "___ mir bitte bald!", "id": "w-antworten", "u": 28}
+{"ans": "Schick", "de": "schicken", "ex": "Schick mir ein Foto!", "gap": "___ mir ein Foto!", "id": "w-schicken", "u": 28}
+{"ans": "zurück", "de": "zurückrufen", "ex": "Ruf mich bitte zurück!", "gap": "Ruf mich bitte ___!", "id": "w-zurueckrufen", "u": 28}
+{"ans": "erreichen", "de": "erreichen", "ex": "Ich kann dich nicht erreichen.", "gap": "Ich kann dich nicht ___.", "id": "w-erreichen", "u": 28}
+{"ans": "vergessen", "de": "vergessen", "ex": "Ich habe deine Nummer vergessen.", "gap": "Ich habe deine Nummer ___.", "id": "w-vergessen", "u": 28}
+{"ans": "Denk", "de": "denken", "ex": "Denk an die Fahrkarte!", "gap": "___ an die Fahrkarte!", "id": "w-denken", "u": 28}
+{"ans": "an", "de": "an", "ex": "Ich denke oft an dich.", "gap": "Ich denke oft ___ dich.", "id": "w-an", "u": 28}
+{"ans": "Liebe", "de": "liebe", "ex": "Liebe Anna, wie geht es dir?", "gap": "___ Anna, wie geht es dir?", "id": "w-liebe", "u": 28}
+{"ans": "Viele", "de": "viele Grüße", "ex": "Viele Grüße aus Rom!", "gap": "___ Grüße aus Rom!", "id": "w-vielegruesse", "u": 28}
+{"ans": "bald", "de": "bald", "ex": "Bis bald, Tom!", "gap": "Bis ___, Tom!", "id": "w-bald", "u": 28}
+{"ans": "schon", "de": "schon", "ex": "Bist du schon zu Hause?", "gap": "Bist du ___ zu Hause?", "id": "w-schon", "u": 28}
+{"ans": "mal", "de": "mal", "ex": "Schreib mir mal eine Nachricht!", "gap": "Schreib mir ___ eine Nachricht!", "id": "w-mal", "u": 28}
+{"ans": "Wiederhören", "de": "auf Wiederhören", "ex": "Danke für Ihren Anruf. Auf Wiederhören!", "gap": "Danke für Ihren Anruf. Auf ___!", "id": "w-aufwiederhoeren", "u": 28}
+{"ans": "Anruf", "art": "der", "de": "der Anruf, die Anrufe", "ex": "Ich warte auf deinen Anruf.", "gap": "Ich warte auf deinen ___.", "id": "w-anruf-der", "u": 28}
+{"ans": "Anrufbeantworter", "art": "der", "de": "der Anrufbeantworter, die Anrufbeantworter", "ex": "Sprich bitte auf den Anrufbeantworter!", "gap": "Sprich bitte auf den ___!", "id": "w-anrufbeantworter-der", "u": 28}
+{"ans": "Gespräch", "art": "das", "de": "das Gespräch, die Gespräche", "ex": "Das Gespräch mit dem Chef war gut.", "gap": "Das ___ mit dem Chef war gut.", "id": "w-gespraech-das", "u": 28}
+{"ans": "Klick", "de": "anklicken", "ex": "Klick das Foto an!", "gap": "___ das Foto an!", "id": "w-anklicken", "u": 28}
+{"ans": "CD", "art": "die", "de": "die CD, die CDs", "ex": "Im Auto höre ich gern eine CD.", "gap": "Im Auto höre ich gern eine ___.", "id": "w-cd-die", "u": 28}
+{"ans": "Lust", "art": "die", "de": "die Lust", "ex": "Hast du Lust auf ein Konzert?", "gap": "Hast du ___ auf ein Konzert?", "id": "w-lust-die", "u": 29}
+{"ans": "Idee", "art": "die", "de": "die Idee, die Ideen", "ex": "Das ist eine gute Idee!", "gap": "Das ist eine gute ___!", "id": "w-idee-die", "u": 29}
+{"ans": "Vorschlag", "art": "der", "de": "der Vorschlag, die Vorschläge", "ex": "Hast du einen Vorschlag?", "gap": "Hast du einen ___?", "id": "w-vorschlag-der", "u": 29}
+{"ans": "Konzert", "art": "das", "de": "das Konzert, die Konzerte", "ex": "Das Konzert fängt um neun Uhr an.", "gap": "Das ___ fängt um neun Uhr an.", "id": "w-konzert-das", "u": 29}
+{"ans": "Bar", "art": "die", "de": "die Bar, die Bars", "ex": "Nachher gehen wir in eine Bar.", "gap": "Nachher gehen wir in eine ___.", "id": "w-bar-die", "u": 29}
+{"ans": "Theater", "art": "das", "de": "das Theater, die Theater", "ex": "Wollen wir ins Theater gehen?", "gap": "Wollen wir ins ___ gehen?", "id": "w-theater-das", "u": 29}
+{"ans": "Karten", "art": "die", "de": "die Karte, die Karten", "ex": "Ich habe zwei Karten für das Konzert.", "gap": "Ich habe zwei ___ für das Konzert.", "id": "w-karte-die", "u": 29}
+{"ans": "gehen", "de": "ausgehen", "ex": "Am Samstag gehen wir aus.", "gap": "Am Samstag ___ wir aus.", "id": "w-ausgehen", "u": 29}
+{"ans": "hole", "de": "abholen", "ex": "Ich hole dich um acht Uhr ab.", "gap": "Ich ___ dich um acht Uhr ab.", "id": "w-abholen", "u": 29}
+{"ans": "Vorher", "de": "vorher", "ex": "Vorher essen wir eine Pizza.", "gap": "___ essen wir eine Pizza.", "id": "w-vorher", "u": 29}
+{"ans": "nachher", "de": "nachher", "ex": "Und nachher? Gehen wir noch in eine Bar?", "gap": "Und ___? Gehen wir noch in eine Bar?", "id": "w-nachher", "u": 29}
+{"ans": "gemeinsam", "de": "gemeinsam", "ex": "Wir kochen am Sonntag gemeinsam.", "gap": "Wir kochen am Sonntag ___.", "id": "w-gemeinsam", "u": 29}
+{"ans": "Problem", "art": "das", "de": "das Problem, die Probleme", "ex": "Das ist kein Problem.", "gap": "Das ist kein ___.", "id": "w-problem-das", "u": 29}
+{"ans": "Ahnung", "de": "keine Ahnung", "ex": "Wann fängt der Film an? Keine Ahnung!", "gap": "Wann fängt der Film an? Keine ___!", "id": "w-keineahnung", "u": 29}
+{"ans": "egal", "de": "egal", "ex": "Kino oder Theater? Das ist mir egal.", "gap": "Kino oder Theater? Das ist mir ___.", "id": "w-egal", "u": 29}
+{"ans": "sicher", "de": "sicher", "ex": "Bist du sicher?", "gap": "Bist du ___?", "id": "w-sicher", "u": 29}
+{"ans": "Okay", "de": "okay", "ex": "Okay, dann bis Samstag!", "gap": "___, dann bis Samstag!", "id": "w-okay", "u": 29}
+{"ans": "super", "de": "super", "ex": "Das Konzert war super!", "gap": "Das Konzert war ___!", "id": "w-super", "u": 29}
+{"ans": "Disco", "art": "die", "de": "die Disco, die Discos", "ex": "Am Samstag gehen wir in die Disco.", "gap": "Am Samstag gehen wir in die ___.", "id": "w-disco-die", "u": 29}
+{"ans": "Gruppe", "art": "die", "de": "die Gruppe, die Gruppen", "ex": "Wir fahren in einer Gruppe nach Wien.", "gap": "Wir fahren in einer ___ nach Wien.", "id": "w-gruppe-die", "u": 29}
+{"ans": "Kommst", "de": "mitkommen", "ex": "Kommst du mit ins Kino?", "gap": "___ du mit ins Kino?", "id": "w-mitkommen", "u": 29}
+{"ans": "Machst", "de": "mitmachen", "ex": "Wir spielen Fußball. Machst du mit?", "gap": "Wir spielen Fußball. ___ du mit?", "id": "w-mitmachen", "u": 29}
+{"ans": "Verein", "art": "der", "de": "der Verein, die Vereine", "ex": "Mein Sohn spielt Fußball im Verein.", "gap": "Mein Sohn spielt Fußball im ___.", "id": "w-verein-der", "u": 29}
+{"ans": "Schwimmbad", "art": "das", "de": "das Schwimmbad, die Schwimmbäder", "ex": "Im Sommer gehen wir oft ins Schwimmbad.", "gap": "Im Sommer gehen wir oft ins ___.", "id": "w-schwimmbad-das", "u": 29}
+{"ans": "allein", "de": "allein", "ex": "Ich gehe nicht gern allein ins Kino.", "gap": "Ich gehe nicht gern ___ ins Kino.", "id": "w-allein", "u": 29}
+{"ans": "beide", "de": "beide", "ex": "Wir haben beide am Samstag Zeit.", "gap": "Wir haben ___ am Samstag Zeit.", "id": "w-beide", "u": 29}
+{"ans": "böse", "de": "böse", "ex": "Bist du böse auf mich?", "gap": "Bist du ___ auf mich?", "id": "w-boese", "u": 29}
+{"ans": "verstehe", "de": "verstehen", "ex": "Entschuldigung, ich verstehe das nicht.", "gap": "Entschuldigung, ich ___ das nicht.", "id": "w-verstehen", "u": 30}
+{"ans": "wiederhole", "de": "wiederholen", "ex": "Ich wiederhole am Abend die Wörter.", "gap": "Ich ___ am Abend die Wörter.", "id": "w-wiederholen", "u": 30}
+{"ans": "sagt", "de": "sagen", "ex": "Was sagt die Lehrerin?", "gap": "Was ___ die Lehrerin?", "id": "w-sagen", "u": 30}
+{"ans": "bedeutet", "de": "bedeuten", "ex": "Was bedeutet das Wort?", "gap": "Was ___ das Wort?", "id": "w-bedeuten", "u": 30}
+{"ans": "erklärt", "de": "erklären", "ex": "Die Lehrerin erklärt die Grammatik.", "gap": "Die Lehrerin ___ die Grammatik.", "id": "w-erklaeren", "u": 30}
+{"ans": "üben", "de": "üben", "ex": "Wir üben zusammen Deutsch.", "gap": "Wir ___ zusammen Deutsch.", "id": "w-ueben", "u": 30}
+{"ans": "man", "de": "man", "ex": "Wie schreibt man das?", "gap": "Wie schreibt ___ das?", "id": "w-man", "u": 30}
+{"ans": "Wort", "art": "das", "de": "das Wort, die Wörter", "ex": "Das Wort kenne ich nicht.", "gap": "Das ___ kenne ich nicht.", "id": "w-wort-das", "u": 30}
+{"ans": "Sätze", "art": "der", "de": "der Satz, die Sätze", "ex": "Bitte schreiben Sie fünf Sätze.", "gap": "Bitte schreiben Sie fünf ___.", "id": "w-satz-der", "u": 30}
+{"ans": "Fehler", "art": "der", "de": "der Fehler, die Fehler", "ex": "Ich mache noch viele Fehler.", "gap": "Ich mache noch viele ___.", "id": "w-fehler-der", "u": 30}
+{"ans": "Sprache", "art": "die", "de": "die Sprache, die Sprachen", "ex": "Deutsch ist eine schöne Sprache.", "gap": "Deutsch ist eine schöne ___.", "id": "w-sprache-die", "u": 30}
+{"ans": "Grammatik", "art": "die", "de": "die Grammatik, die Grammatiken", "ex": "Die Grammatik ist nicht leicht.", "gap": "Die ___ ist nicht leicht.", "id": "w-grammatik-die", "u": 30}
+{"ans": "Übung", "art": "die", "de": "die Übung, die Übungen", "ex": "Wir machen jetzt eine Übung.", "gap": "Wir machen jetzt eine ___.", "id": "w-uebung-die", "u": 30}
+{"ans": "Kurs", "art": "der", "de": "der Kurs, die Kurse", "ex": "Der Kurs ist am Dienstag und am Donnerstag.", "gap": "Der ___ ist am Dienstag und am Donnerstag.", "id": "w-kurs-der", "u": 30}
+{"ans": "Hausaufgaben", "art": "die", "de": "die Hausaufgabe, die Hausaufgaben", "ex": "Hast du die Hausaufgaben gemacht?", "gap": "Hast du die ___ gemacht?", "id": "w-hausaufgabe-die", "u": 30}
+{"ans": "langsam", "de": "langsam", "ex": "Sprechen Sie bitte langsam!", "gap": "Sprechen Sie bitte ___!", "id": "w-langsam", "u": 30}
+{"ans": "richtig", "de": "richtig", "ex": "Ist das richtig?", "gap": "Ist das ___?", "id": "w-richtig", "u": 30}
+{"ans": "falsch", "de": "falsch", "ex": "Nein, das ist falsch.", "gap": "Nein, das ist ___.", "id": "w-falsch", "u": 30}
+{"ans": "schwer", "de": "schwer", "ex": "Deutsch ist nicht so schwer.", "gap": "Deutsch ist nicht so ___.", "id": "w-schwer", "u": 30}
+{"ans": "leicht", "de": "leicht", "ex": "Die Übung ist leicht.", "gap": "Die Übung ist ___.", "id": "w-leicht", "u": 30}
+{"ans": "einmal", "de": "noch einmal", "ex": "Bitte noch einmal!", "gap": "Bitte noch ___!", "id": "w-nocheinmal", "u": 30}
+{"ans": "Kreuzen", "de": "ankreuzen", "ex": "Kreuzen Sie die richtige Antwort an!", "gap": "___ Sie die richtige Antwort an!", "id": "w-ankreuzen", "u": 30}
+{"ans": "Aussage", "art": "die", "de": "die Aussage, die Aussagen", "ex": "Ist die Aussage richtig oder falsch?", "gap": "Ist die ___ richtig oder falsch?", "id": "w-aussage-die", "u": 30}
+{"ans": "fehlt", "de": "fehlen", "ex": "Wer fehlt heute?", "gap": "Wer ___ heute?", "id": "w-fehlen", "u": 30}
+{"ans": "möglich", "de": "möglich", "ex": "Ist das möglich?", "gap": "Ist das ___?", "id": "w-moeglich", "u": 30}
+{"ans": "normal", "de": "normal", "ex": "Fehler sind normal.", "gap": "Fehler sind ___.", "id": "w-normal", "u": 30}
+{"ans": "leise", "de": "leise", "ex": "Bitte sprecht leise!", "gap": "Bitte sprecht ___!", "id": "w-leise", "u": 30}
+{"ans": "entschuldige", "de": "entschuldigen", "ex": "Ich entschuldige mich für die Verspätung.", "gap": "Ich ___ mich für die Verspätung.", "id": "w-entschuldigen", "u": 30}
+{"ans": "sich", "de": "sich", "ex": "Sie freut sich auf den Kurs.", "gap": "Sie freut ___ auf den Kurs.", "id": "w-sich", "u": 30}
+{"ans": "Sehenswürdigkeiten", "art": "die", "de": "die Sehenswürdigkeit, die Sehenswürdigkeiten", "ex": "Berlin hat viele Sehenswürdigkeiten.", "gap": "Berlin hat viele ___.", "id": "w-sehenswuerdigkeit-die", "u": 31}
+{"ans": "Turm", "art": "der", "de": "der Turm, die Türme", "ex": "Der Turm am Alexanderplatz ist sehr groß.", "gap": "Der ___ am Alexanderplatz ist sehr groß.", "id": "w-turm-der", "u": 31}
+{"ans": "Schloss", "art": "das", "de": "das Schloss, die Schlösser", "ex": "Das Schloss ist sehr alt und schön.", "gap": "Das ___ ist sehr alt und schön.", "id": "w-schloss-das", "u": 31}
+{"ans": "Brücke", "art": "die", "de": "die Brücke, die Brücken", "ex": "Wir gehen über die Brücke.", "gap": "Wir gehen über die ___.", "id": "w-bruecke-die", "u": 31}
+{"ans": "Park", "art": "der", "de": "der Park, die Parks", "ex": "Im Park haben wir Fußball gespielt.", "gap": "Im ___ haben wir Fußball gespielt.", "id": "w-park-der", "u": 31}
+{"ans": "Fluss", "art": "der", "de": "der Fluss, die Flüsse", "ex": "Die Spree ist ein Fluss in Berlin.", "gap": "Die Spree ist ein ___ in Berlin.", "id": "w-fluss-der", "u": 31}
+{"ans": "Mauer", "art": "die", "de": "die Mauer, die Mauern", "ex": "Wir haben ein Stück von der Mauer gesehen.", "gap": "Wir haben ein Stück von der ___ gesehen.", "id": "w-mauer-die", "u": 31}
+{"ans": "Ausstellung", "art": "die", "de": "die Ausstellung, die Ausstellungen", "ex": "Die Ausstellung hat mir gut gefallen.", "gap": "Die ___ hat mir gut gefallen.", "id": "w-ausstellung-die", "u": 31}
+{"ans": "Führung", "art": "die", "de": "die Führung, die Führungen", "ex": "Die Führung fängt um zehn Uhr an.", "gap": "Die ___ fängt um zehn Uhr an.", "id": "w-fuehrung-die", "u": 31}
+{"ans": "Eintritt", "art": "der", "de": "der Eintritt, die Eintritte", "ex": "Der Eintritt kostet zwölf Euro.", "gap": "Der ___ kostet zwölf Euro.", "id": "w-eintritt-der", "u": 31}
+{"ans": "Stadtplan", "art": "der", "de": "der Stadtplan, die Stadtpläne", "ex": "Hast du einen Stadtplan?", "gap": "Hast du einen ___?", "id": "w-stadtplan-der", "u": 31}
+{"ans": "Touristen", "art": "der", "de": "der Tourist, die Touristen", "ex": "Im Sommer sind viele Touristen in Berlin.", "gap": "Im Sommer sind viele ___ in Berlin.", "id": "w-tourist-der", "u": 31}
+{"ans": "besichtigen", "de": "besichtigen", "ex": "Heute besichtigen wir das Schloss.", "gap": "Heute ___ wir das Schloss.", "id": "w-besichtigen", "u": 31}
+{"ans": "öffnet", "de": "öffnen", "ex": "Wann öffnet das Museum?", "gap": "Wann ___ das Museum?", "id": "w-oeffnen", "u": 31}
+{"ans": "geöffnet", "de": "geöffnet", "ex": "Das Museum ist von 10 bis 18 Uhr geöffnet.", "gap": "Das Museum ist von 10 bis 18 Uhr ___.", "id": "w-geoeffnet", "u": 31}
+{"ans": "geschlossen", "de": "geschlossen", "ex": "Am Montag ist das Museum geschlossen.", "gap": "Am Montag ist das Museum ___.", "id": "w-geschlossen", "u": 31}
+{"ans": "berühmt", "de": "berühmt", "ex": "Das Brandenburger Tor ist sehr berühmt.", "gap": "Das Brandenburger Tor ist sehr ___.", "id": "w-beruehmt", "u": 31}
+{"ans": "historische", "de": "historisch", "ex": "Die Stadt hat viele historische Häuser.", "gap": "Die Stadt hat viele ___ Häuser.", "id": "w-historisch", "u": 31}
+{"ans": "voll", "de": "voll", "ex": "Der Bus war sehr voll.", "gap": "Der Bus war sehr ___.", "id": "w-voll", "u": 31}
+{"ans": "Bäume", "art": "der", "de": "der Baum, die Bäume", "ex": "Im Park stehen viele alte Bäume.", "gap": "Im Park stehen viele alte ___.", "id": "w-baum-der", "u": 31}
+{"ans": "schließt", "de": "schließen", "ex": "Das Museum schließt um 18 Uhr.", "gap": "Das Museum ___ um 18 Uhr.", "id": "w-schliessen", "u": 31}
+{"ans": "hoch", "de": "hoch", "ex": "Der Turm ist 368 Meter hoch.", "gap": "Der Turm ist 368 Meter ___.", "id": "w-hoch", "u": 31}
+{"ans": "Blick", "art": "der", "de": "der Blick, die Blicke", "ex": "Von oben hat man einen tollen Blick.", "gap": "Von oben hat man einen tollen ___.", "id": "w-blick-der", "u": 31}
+{"ans": "kulturelles", "de": "kulturell", "ex": "Berlin hat ein großes kulturelles Angebot.", "gap": "Berlin hat ein großes ___ Angebot.", "id": "w-kulturell", "u": 31}
+{"ans": "meistens", "de": "meistens", "ex": "Ich fahre meistens mit der U-Bahn.", "gap": "Ich fahre ___ mit der U-Bahn.", "id": "w-meistens", "u": 31}
+{"ans": "würde", "de": "würde gern", "ex": "Ich würde gern in Wien wohnen.", "gap": "Ich ___ gern in Wien wohnen.", "id": "w-wuerdegern", "u": 32}
+{"ans": "Pläne", "art": "der", "de": "der Plan, die Pläne", "ex": "Was sind deine Pläne für das nächste Jahr?", "gap": "Was sind deine ___ für das nächste Jahr?", "id": "w-plan-der", "u": 32}
+{"ans": "Wunsch", "art": "der", "de": "der Wunsch, die Wünsche", "ex": "Mein Wunsch ist eine Reise nach Spanien.", "gap": "Mein ___ ist eine Reise nach Spanien.", "id": "w-wunsch-der", "u": 32}
+{"ans": "Traum", "art": "der", "de": "der Traum, die Träume", "ex": "Ein Haus am Meer ist mein Traum.", "gap": "Ein Haus am Meer ist mein ___.", "id": "w-traum-der", "u": 32}
+{"ans": "Ziel", "art": "das", "de": "das Ziel, die Ziele", "ex": "Mein Ziel ist die Prüfung im Juni.", "gap": "Mein ___ ist die Prüfung im Juni.", "id": "w-ziel-das", "u": 32}
+{"ans": "Zukunft", "art": "die", "de": "die Zukunft", "ex": "In der Zukunft möchte ich im Ausland arbeiten.", "gap": "In der ___ möchte ich im Ausland arbeiten.", "id": "w-zukunft-die", "u": 32}
+{"ans": "Ausland", "art": "das", "de": "das Ausland", "ex": "Mein Bruder wohnt im Ausland.", "gap": "Mein Bruder wohnt im ___.", "id": "w-ausland-das", "u": 32}
+{"ans": "Prüfung", "art": "die", "de": "die Prüfung, die Prüfungen", "ex": "Im Mai habe ich eine Prüfung.", "gap": "Im Mai habe ich eine ___.", "id": "w-pruefung-die", "u": 32}
+{"ans": "bestanden", "de": "bestehen", "ex": "Ich habe die Prüfung bestanden!", "gap": "Ich habe die Prüfung ___!", "id": "w-bestehen", "u": 32}
+{"ans": "planen", "de": "planen", "ex": "Wir planen eine Reise nach Wien.", "gap": "Wir ___ eine Reise nach Wien.", "id": "w-planen", "u": 32}
+{"ans": "hoffe", "de": "hoffen", "ex": "Ich hoffe, das Wetter ist schön.", "gap": "Ich ___, das Wetter ist schön.", "id": "w-hoffen", "u": 32}
+{"ans": "glaube", "de": "glauben", "ex": "Ich glaube, dass er krank ist.", "gap": "Ich ___, dass er krank ist.", "id": "w-glauben", "u": 32}
+{"ans": "ziehen", "de": "umziehen", "ex": "Nächstes Jahr ziehen wir nach Berlin um.", "gap": "Nächstes Jahr ___ wir nach Berlin um.", "id": "w-umziehen", "u": 32}
+{"ans": "weil", "de": "weil", "ex": "Ich lerne Deutsch, weil ich in Berlin arbeite.", "gap": "Ich lerne Deutsch, ___ ich in Berlin arbeite.", "id": "w-weil", "u": 32}
+{"ans": "dass", "de": "dass", "ex": "Ich hoffe, dass du kommst.", "gap": "Ich hoffe, ___ du kommst.", "id": "w-dass", "u": 32}
+{"ans": "wichtig", "de": "wichtig", "ex": "Die Prüfung ist sehr wichtig für mich.", "gap": "Die Prüfung ist sehr ___ für mich.", "id": "w-wichtig", "u": 32}
+{"ans": "bestimmt", "de": "bestimmt", "ex": "Du bestehst die Prüfung bestimmt!", "gap": "Du bestehst die Prüfung ___!", "id": "w-bestimmt", "u": 32}
+{"ans": "Endlich", "de": "endlich", "ex": "Endlich haben wir Urlaub!", "gap": "___ haben wir Urlaub!", "id": "w-endlich", "u": 32}
+{"ans": "werden", "de": "werden", "ex": "Ich möchte Lehrerin werden.", "gap": "Ich möchte Lehrerin ___.", "id": "w-werden", "u": 32}
+{"ans": "kümmert", "de": "kümmern", "ex": "Meine Schwester kümmert sich um die Katze.", "gap": "Meine Schwester ___ sich um die Katze.", "id": "w-kuemmern", "u": 32}
+{"ans": "Million", "art": "die", "de": "die Million, die Millionen", "ex": "Mit einer Million Euro kaufe ich ein Haus am Meer.", "gap": "Mit einer ___ Euro kaufe ich ein Haus am Meer.", "id": "w-million-die", "u": 32}
+{"ans": "Milliarde", "art": "die", "de": "die Milliarde, die Milliarden", "ex": "Die Firma verdient eine Milliarde Euro im Jahr.", "gap": "Die Firma verdient eine ___ Euro im Jahr.", "id": "w-milliarde-die", "u": 32}
+{"ans": "Leben", "art": "das", "de": "das Leben, die Leben", "ex": "Mein Leben in Berlin ist schön.", "gap": "Mein ___ in Berlin ist schön.", "id": "w-leben-das", "u": 33}
+{"ans": "lebe", "de": "leben", "ex": "Ich lebe seit zwei Jahren in Deutschland.", "gap": "Ich ___ seit zwei Jahren in Deutschland.", "id": "w-leben", "u": 33}
+{"ans": "Menschen", "art": "der", "de": "der Mensch, die Menschen", "ex": "Die Menschen hier sind sehr freundlich.", "gap": "Die ___ hier sind sehr freundlich.", "id": "w-mensch-der", "u": 33}
+{"ans": "Personen", "art": "die", "de": "die Person, die Personen", "ex": "Wie viele Personen sind in deiner Familie?", "gap": "Wie viele ___ sind in deiner Familie?", "id": "w-person-die", "u": 33}
+{"ans": "Hobbys", "art": "das", "de": "das Hobby, die Hobbys", "ex": "Meine Hobbys sind Lesen und Schwimmen.", "gap": "Meine ___ sind Lesen und Schwimmen.", "id": "w-hobby-das", "u": 33}
+{"ans": "Heimat", "art": "die", "de": "die Heimat", "ex": "Meine Heimat ist Italien.", "gap": "Meine ___ ist Italien.", "id": "w-heimat-die", "u": 33}
+{"ans": "Erfahrung", "art": "die", "de": "die Erfahrung, die Erfahrungen", "ex": "Das war eine tolle Erfahrung.", "gap": "Das war eine tolle ___.", "id": "w-erfahrung-die", "u": 33}
+{"ans": "Tandem", "art": "das", "de": "das Tandem, die Tandems", "ex": "Im Tandem spreche ich Deutsch und Italienisch.", "gap": "Im ___ spreche ich Deutsch und Italienisch.", "id": "w-tandem-das", "u": 33}
+{"ans": "vermisse", "de": "vermissen", "ex": "Ich vermisse meine Familie.", "gap": "Ich ___ meine Familie.", "id": "w-vermissen", "u": 33}
+{"ans": "nett", "de": "nett", "ex": "Deine Kollegen sind sehr nett.", "gap": "Deine Kollegen sind sehr ___.", "id": "w-nett", "u": 33}
+{"ans": "freundlich", "de": "freundlich", "ex": "Die Frau an der Rezeption war sehr freundlich.", "gap": "Die Frau an der Rezeption war sehr ___.", "id": "w-freundlich", "u": 33}
+{"ans": "lustig", "de": "lustig", "ex": "Mein Bruder ist sehr lustig.", "gap": "Mein Bruder ist sehr ___.", "id": "w-lustig", "u": 33}
+{"ans": "ehrlich", "de": "ehrlich", "ex": "Ich bin immer ehrlich.", "gap": "Ich bin immer ___.", "id": "w-ehrlich", "u": 33}
+{"ans": "zufrieden", "de": "zufrieden", "ex": "Ich bin mit meiner Arbeit zufrieden.", "gap": "Ich bin mit meiner Arbeit ___.", "id": "w-zufrieden", "u": 33}
+{"ans": "stolz", "de": "stolz", "ex": "Ich bin stolz auf dich!", "gap": "Ich bin ___ auf dich!", "id": "w-stolz", "u": 33}
+{"ans": "deshalb", "de": "deshalb", "ex": "Ich liebe Deutschland, deshalb lerne ich Deutsch.", "gap": "Ich liebe Deutschland, ___ lerne ich Deutsch.", "id": "w-deshalb", "u": 33}
+{"ans": "genug", "de": "genug", "ex": "Ich habe nicht genug Zeit.", "gap": "Ich habe nicht ___ Zeit.", "id": "w-genug", "u": 33}
+{"ans": "vorstellen", "de": "vorstellen", "ex": "Darf ich mich vorstellen? Ich heiße Lena.", "gap": "Darf ich mich ___? Ich heiße Lena.", "id": "w-vorstellen", "u": 33}
+{"ans": "andere", "de": "andere", "ex": "Ich möchte auch andere Länder sehen.", "gap": "Ich möchte auch ___ Länder sehen.", "id": "w-andere", "u": 33}
+{"ans": "Schluss", "art": "der", "de": "der Schluss, die Schlüsse", "ex": "Zum Schluss trinken wir noch einen Kaffee.", "gap": "Zum ___ trinken wir noch einen Kaffee.", "id": "w-schluss-der", "u": 33}
+{"ans": "Partner", "art": "der", "de": "der Partner, die Partner", "ex": "Mein Partner kommt aus Österreich.", "gap": "Mein ___ kommt aus Österreich.", "id": "w-partner-der", "u": 33}
+{"ans": "Partnerin", "art": "die", "de": "die Partnerin, die Partnerinnen", "ex": "Meine Partnerin im Tandem heißt Emma.", "gap": "Meine ___ im Tandem heißt Emma.", "id": "w-partnerin-die", "u": 33}

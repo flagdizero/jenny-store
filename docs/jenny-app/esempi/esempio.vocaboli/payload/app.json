@@ -1,0 +1,119 @@
+{
+  "format": 3,
+  "name": "Vocaboli",
+  "description": "German words to review, one card at a time, with what the user knows",
+  "icon": "ti-cards",
+  "lives": "notebook",
+  "data": {
+    "words": {
+      "fields": {
+        "de": {
+          "type": "string",
+          "description": "The word in German"
+        },
+        "meaning": {
+          "type": "string",
+          "description": "Its meaning in the notebook's language"
+        }
+      },
+      "ops": {
+        "query": "The words of the deck: German (de) and its meaning in the notebook's language"
+      }
+    },
+    "answers": {
+      "fields": {
+        "word": {
+          "type": "string",
+          "description": "The id of the word (w1, w2…)"
+        },
+        "known": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "word",
+        "known"
+      ],
+      "ops": {
+        "add": "Record whether the user knew a word",
+        "query": "Every answer given in this notebook, oldest first"
+      }
+    },
+    "language": {
+      "fields": {
+        "code": {
+          "type": "string"
+        }
+      },
+      "ops": {
+        "query": "The language chosen for this notebook"
+      }
+    }
+  },
+  "functions": {
+    "count": {
+      "description": "Counts the words the user knows (the last answer on each word counts)",
+      "on": [
+        "write"
+      ]
+    }
+  },
+  "state": {
+    "fields": {
+      "known": {
+        "label": "Words known",
+        "type": "number",
+        "min": 0
+      },
+      "total": {
+        "label": "Words in the deck",
+        "type": "number",
+        "min": 0
+      },
+      "left": {
+        "label": "Words left",
+        "type": "number",
+        "min": 0
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "parole",
+      "name": {
+        "it": "Vocaboli",
+        "en": "Words"
+      },
+      "blocks": [
+        {
+          "kind": "progress",
+          "field": "known",
+          "max": "total",
+          "label": {
+            "it": "parole che sai",
+            "en": "words you know"
+          }
+        },
+        {
+          "kind": "numbers",
+          "items": [
+            {
+              "field": "known",
+              "label": {
+                "it": "sai",
+                "en": "known"
+              }
+            },
+            {
+              "field": "left",
+              "label": {
+                "it": "da imparare",
+                "en": "to learn"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+#!/bin/bash
+# firma jenny store — controlla, committa il codice, firma, verifica, pubblica con un push.
+# Chiede solo la passphrase della chiave main-2026. I passi sono quelli di
+# docs/caricare-un-pezzo.md, nello stesso ordine; al primo che dice di no si ferma.
+# La vetrina è site/v1/: la pubblica la CI di GitHub dopo averla verificata (docs/github.md).
+# Finché il dominio punta ancora a hps, carica anche lì se hps risponde.
+set -euo pipefail
+
+if [ "${1:-} ${2:-}" != "jenny store" ]; then
+  echo "uso: firma jenny store" >&2
+  exit 2
+fi
+
+REPO="$(cd "$(dirname "$(readlink "$0" || echo "$0")")/.." && pwd)"
+KEY="main-2026"
+HPS_ADMIN="http://100.124.67.77:8201"
+PUBLIC="https://jenny-store.flagdizero.com/v1/index.json"
+PY="$REPO/.venv/bin/python"
+TOKEN="$REPO/server/secrets/admin_token"
+
+cd "$REPO"
+step() { printf '\n\033[1m▸ %s\033[0m\n' "$1"; }
+die() { printf '\n\033[31m✗ %s\033[0m\n' "$1" >&2; exit 1; }
+
+# Tutto quel che può dire di no senza la passphrase viene prima di chiederla.
+step "Controllo i pezzi"
+"$PY" -m tools.bottega check || die "Un pezzo non passa il controllo: niente è stato firmato."
+
+step "Committo il codice dei pezzi"
+# L'indice dirà da quale commit viene ogni pezzo: il codice va committato prima della firma.
+git add catalog course-src
+if git diff --cached --quiet; then
+  echo "Niente di nuovo: il codice è già nel repo."
+else
+  git commit -q -m "Pieces for the next index" && echo "Commit fatto (catalog, course-src)."
+fi
+
+step "Firmo con $KEY"
+"$PY" -m tools.bottega sign --key "$KEY" || die "Firma non riuscita: niente è stato pubblicato."
+want="$("$PY" -c 'import json;print(json.load(open("site/v1/index.json"))["serial"])')"
+
+step "Verifico che ogni pezzo sia il suo codice"
+"$PY" -m tools.bottega verify >/dev/null \
+  || die "La verifica non passa: guarda «.venv/bin/python -m tools.bottega verify». Niente è stato spinto."
+
+step "Pubblico (commit e push: la CI di GitHub verifica e mette in vetrina)"
+git add site state
+git commit -q -m "Publish index $want"
+git push -q && echo "Push fatto: l'indice $want arriva in vetrina quando la CI è verde."
+
+if curl -s -o /dev/null -m 8 "$HPS_ADMIN/"; then
+  step "Carico anche su hps (finché il dominio punta lì)"
+  [ -f "$TOKEN" ] || scp -q hps:docker-srv/jenny-store/server/secrets/admin_token "$TOKEN" \
+    || die "Manca il token admin di hps e non riesco a copiarlo."
+  "$PY" -m tools.bottega publish --url "$HPS_ADMIN" \
+    || die "Caricamento su hps non riuscito. L'indice è firmato e spinto: rilancia solo publish."
+fi
+
+step "Guardo da fuori"
+got="$(curl -s -m 15 "$PUBLIC?v=$(date +%s)" | "$PY" -c 'import json,sys;print(json.load(sys.stdin)["serial"])' 2>/dev/null || true)"
+if [ "$got" = "$want" ]; then
+  echo "In vetrina c'è l'indice $got."
+else
+  echo "Fuori vedo ancora l'indice «${got:-niente}», ho firmato il $want: la CI e la cache di Pages"
+  echo "ci mettono qualche minuto. Riprova con:"
+  echo "  curl -s \"$PUBLIC?v=\$(date +%s)\" | grep -o '\"serial\": [0-9]*'"
+fi
+
+printf '\n\033[32m✓ Fatto: indice %s firmato e spinto.\033[0m\n' "$want"

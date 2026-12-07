@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenny's shop</title>
+<style>
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 36rem; margin: 3rem auto; padding: 0 1rem; color: #222; }
+  code { background: #f2f2f2; padding: 0 .25em; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Jenny's shop</h1>
+<p>This is where <a href="https://github.com/flagdizero/jenny-android-ai-agent">Jenny</a>
+downloads the apps, skills and guided notebooks you add from her shop. Every piece is free.</p>
+<p><strong>Every piece is open source.</strong> Its code is in
+<a href="https://github.com/flagdizero/jenny-store/tree/main/catalog">catalog/</a>, and the
+shop's index says, for each piece, the exact commit it was built from. Before anything is
+published here, GitHub rebuilds every piece from that commit and checks it is the same file,
+byte for byte. You can check it yourself:</p>
+<pre><code>git clone https://github.com/flagdizero/jenny-store
+cd jenny-store && pip install cryptography
+python -m tools.bottega verify</code></pre>
+<hr>
+<p lang="it"><strong>La bottega di Jenny.</strong> Ogni pezzo è gratis e open source: il codice è
+nel repo, e l'indice dice da quale commit viene ogni pezzo. GitHub lo ricostruisce e controlla
+che sia lo stesso file prima di pubblicarlo.</p>
+</body>
+</html>

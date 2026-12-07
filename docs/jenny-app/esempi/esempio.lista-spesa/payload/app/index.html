@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista della spesa</title>
+  <link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+  <script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+  <style>
+    main { padding: 12px 16px 96px; display: grid; gap: 12px; }
+    .add { display: grid; grid-template-columns: 1fr 88px auto; gap: 8px; }
+    .list-row { display: flex; align-items: center; gap: 12px; }
+    .list-row .what { flex: 1; min-width: 0; display: grid; }
+    .list-row.done .what { text-decoration: line-through; color: var(--text3); }
+    .tick { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border2);
+            display: grid; place-items: center; flex: none; color: transparent; }
+    .done .tick { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .ghost { background: none; border: 0; color: var(--text3); min-width: 44px; min-height: 44px; }
+  </style>
+</head>
+<body>
+  <main id="app"><div class="empty" id="loading"></div></main>
+  <script>
+    // I testi dell'interfaccia, uno per lingua (jenny.lang).
+    const STRINGS = {
+      it: { loading: 'Carico…', what: 'Cosa comprare', qty: 'Quanto', add: 'Aggiungi',
+            empty: 'Niente da comprare.', bought: (n) => `Già presi (${n})`, back: '← Da comprare',
+            remove: 'Togli', ask: 'Chiedi a Jenny cosa cucinare', failed: 'Non ci sono riuscita.' },
+      en: { loading: 'Loading…', what: 'What to buy', qty: 'How much', add: 'Add',
+            empty: 'Nothing to buy.', bought: (n) => `Bought (${n})`, back: '← To buy',
+            remove: 'Remove', ask: 'Ask Jenny what to cook', failed: 'That did not work.' },
+    };
+    const T = STRINGS[jenny.lang] || STRINGS.en;
+    document.documentElement.lang = STRINGS[jenny.lang] ? jenny.lang : 'en';
+    document.getElementById('loading').textContent = T.loading;
+
+    const app = document.getElementById('app');
+    let items = [];
+    let screen = 'todo'; // 'todo' | 'bought'
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    async function load() {
+      try {
+        const { records } = await jenny.action('items.query');
+        items = records.slice().reverse(); // la query dà dal più vecchio: i nuovi in cima
+      } catch (err) {
+        app.replaceChildren(el('div', 'empty', T.failed));
+        return;
+      }
+      paint();
+    }
+
+    async function act(name, params) {
+      try {
+        await jenny.action(name, params);
+      } catch (err) {
+        app.prepend(el('div', 'badge badge-err', T.failed));
+        return;
+      }
+      load();
+    }
+
+    function row(item) {
+      const r = el('div', 'list-row' + (item.done ? ' done' : ''));
+      const tick = el('span', 'tick');
+      tick.append(el('i', 'ti ti-check'));
+      const what = el('div', 'what', item.what);
+      if (item.qty) what.append(el('small', null, item.qty));
+      const del = el('button', 'ghost');
+      del.type = 'button';
+      del.setAttribute('aria-label', T.remove);
+      del.append(el('i', 'ti ti-x'));
+      del.addEventListener('click', (e) => { e.stopPropagation(); act('items.delete', { id: item.id }); });
+      r.append(tick, what, del);
+      r.addEventListener('click', () => act('items.update', { id: item.id, done: !item.done }));
+      return r;
+    }
+
+    function addBox() {
+      const box = el('div', 'add');
+      const what = el('input'); what.placeholder = T.what;
+      const qty = el('input'); qty.placeholder = T.qty;
+      const go = el('button', 'btn-primary', T.add); go.type = 'button';
+      // Niente modulo HTML: nella sandbox non invierebbe. Tasto + Invio.
+      const save = async () => {
+        const text = what.value.trim();
+        if (!text) return;
+        const params = { what: text, done: false };
+        if (qty.value.trim()) params.qty = qty.value.trim();
+        what.value = ''; qty.value = '';
+        await act('items.add', params);
+        what.focus();
+      };
+      go.addEventListener('click', save);
+      for (const input of [what, qty]) {
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
+      }
+      box.append(what, qty, go);
+      return box;
+    }
+
+    function paint() {
+      const todo = items.filter((i) => !i.done);
+      const bought = items.filter((i) => i.done);
+      if (screen === 'bought') {
+        const back = el('button', null, T.back); back.type = 'button';
+        back.addEventListener('click', () => jenny.back());
+        const list = el('div', 'list');
+        bought.forEach((i) => list.append(row(i)));
+        app.replaceChildren(back, bought.length ? list : el('div', 'empty', T.empty));
+        return;
+      }
+      const list = el('div', 'list');
+      todo.forEach((i) => list.append(row(i)));
+      const parts = [addBox(), todo.length ? list : el('div', 'empty', T.empty)];
+      if (bought.length) {
+        const more = el('button', null, T.bought(bought.length)); more.type = 'button';
+        more.addEventListener('click', () => {
+          jenny.navigate('#bought', { screen: 'bought' }); // prima il livello, poi il disegno
+          screen = 'bought';
+          paint();
+        });
+        parts.push(more);
+      }
+      const ask = el('button', null, T.ask); ask.type = 'button';
+      ask.addEventListener('click', () => jenny.discuss(T.ask + '?'));
+      parts.push(ask);
+      app.replaceChildren(...parts);
+    }
+
+    // Indietro (tasto del telefono o jenny.back()) torna alla lista.
+    window.addEventListener('popstate', (e) => { screen = (e.state && e.state.screen) || 'todo'; paint(); });
+    // Jenny ha cambiato la lista con lo schermo aperto.
+    window.addEventListener('jenny:data-changed', load);
+    load();
+  </script>
+</body>
+</html>

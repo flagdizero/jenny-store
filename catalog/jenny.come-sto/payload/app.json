@@ -1,0 +1,483 @@
+{
+  "format": 3,
+  "name": {"it": "Come sto", "en": "How I feel"},
+  "description": "The user's space for how they are doing: it runs the notebook from the first question to the goodbye, keeps the daily check-ins (mood, energy, sleep, one word) and the short questionnaires, scored by the app, and counts the exchanges of a session.",
+  "icon": "ti-mood-smile",
+  "lives": "notebook",
+  "conducts": true,
+  "data": {
+    "card": {
+      "fields": {
+        "stage": {
+          "type": "string"
+        }
+      },
+      "ops": {
+        "query": "(screen) The card of the path."
+      }
+    },
+    "checkins": {
+      "fields": {
+        "mood": {
+          "type": "integer"
+        },
+        "energy": {
+          "type": "integer"
+        },
+        "sleep": {
+          "type": "number"
+        },
+        "word": {
+          "type": "string"
+        }
+      },
+      "ops": {
+        "query": "Every check-in, oldest first"
+      }
+    },
+    "phq8": {
+      "fields": {
+        "answers": {
+          "type": "array"
+        }
+      },
+      "ops": {
+        "query": "(screen) Saved PHQ-8 answers, oldest first"
+      }
+    },
+    "gad7": {
+      "fields": {
+        "answers": {
+          "type": "array"
+        }
+      },
+      "ops": {
+        "query": "(screen) Saved GAD-7 answers, oldest first"
+      }
+    },
+    "asrs6": {
+      "fields": {
+        "answers": {
+          "type": "array"
+        }
+      },
+      "ops": {
+        "query": "(screen) Saved ASRS-6 answers, oldest first"
+      }
+    },
+    "pcptsd5": {
+      "fields": {
+        "answers": {
+          "type": "array"
+        }
+      },
+      "ops": {
+        "query": "(screen) Saved PC-PTSD-5 answers, oldest first"
+      }
+    },
+    "session-starts": {
+      "fields": {},
+      "ops": {
+        "query": "(screen) taps"
+      }
+    },
+    "session-ends": {
+      "fields": {},
+      "ops": {
+        "query": "(screen) taps"
+      }
+    }
+  },
+  "functions": {
+    "save": {
+      "description": "Writes on the card of the path what the user just said: pass only the fields of the step you are in (the guidance names them).",
+      "params": {
+        "brings": {
+          "type": "string",
+          "description": "What brings them here, in their words"
+        },
+        "different": {
+          "type": "string",
+          "description": "What they would like to be different"
+        },
+        "checkin": {
+          "type": "boolean",
+          "description": "Whether they want the short evening check-in"
+        },
+        "checkin_time": {
+          "type": "string",
+          "description": "Its time, HH:MM"
+        },
+        "readings": {
+          "type": "string",
+          "description": "The readings of the situation, as one text and never a list: one line each, with what the user said about it (fits, partly, does not fit). Write the whole text again"
+        },
+        "see_someone": {
+          "type": "string",
+          "enum": [
+            "yes, let's see who",
+            "not now"
+          ],
+          "description": "Whether to look at who could help"
+        },
+        "who": {
+          "type": "string",
+          "description": "Who to see"
+        },
+        "where": {
+          "type": "string",
+          "description": "Where: a place on a map, by name"
+        },
+        "went": {
+          "type": "string",
+          "enum": [
+            "I know who",
+            "not now"
+          ],
+          "description": "How it went"
+        },
+        "look_back": {
+          "type": "string",
+          "description": "Date of the next look back, YYYY-MM-DD"
+        },
+        "fixed_session": {
+          "type": "boolean",
+          "description": "Whether they want a fixed session"
+        },
+        "fixed_when": {
+          "type": "string",
+          "description": "When the fixed session is, in their words"
+        },
+        "go_on": {
+          "type": "string",
+          "enum": [
+            "another stretch",
+            "close here"
+          ],
+          "description": "How they want to go on"
+        },
+        "take_away": {
+          "type": "string",
+          "description": "What they take away, in their words"
+        },
+        "if_back": {
+          "type": "string",
+          "description": "What they will do if it comes back"
+        }
+      },
+      "writes": [
+        "card"
+      ]
+    },
+    "checkin": {
+      "description": "Record a check-in, only with the numbers the person gave",
+      "params": {
+        "mood": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Mood, 0 (very low) to 10 (very good)"
+        },
+        "energy": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Energy, 0 (none) to 10 (full)"
+        },
+        "sleep": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24,
+          "description": "Hours slept last night"
+        },
+        "word": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "One word (or a few) for the day, in the person's words"
+        }
+      },
+      "required": [
+        "mood",
+        "energy"
+      ],
+      "writes": [
+        "checkins"
+      ]
+    },
+    "save_phq8": {
+      "description": "Save the PHQ-8 answers exactly as given; the app computes the score",
+      "params": {
+        "answers": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "description": "Items 1-8 in order: 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day"
+        }
+      },
+      "required": [
+        "answers"
+      ],
+      "writes": [
+        "phq8"
+      ]
+    },
+    "save_gad7": {
+      "description": "Save the GAD-7 answers exactly as given; the app computes the score",
+      "params": {
+        "answers": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "description": "Items 1-7 in order: 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day"
+        }
+      },
+      "required": [
+        "answers"
+      ],
+      "writes": [
+        "gad7"
+      ]
+    },
+    "save_asrs6": {
+      "description": "Save the ASRS-v1.1 Screener answers exactly as given; the app computes the result",
+      "params": {
+        "answers": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "description": "Items 1-6 in order: 0 Never, 1 Rarely, 2 Sometimes, 3 Often, 4 Very often"
+        }
+      },
+      "required": [
+        "answers"
+      ],
+      "writes": [
+        "asrs6"
+      ]
+    },
+    "save_pcptsd5": {
+      "description": "Save the PC-PTSD-5 answers exactly as given; the app computes the result",
+      "params": {
+        "event": {
+          "type": "boolean",
+          "description": "Answer to the first question: has experienced this kind of event"
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "boolean"
+          },
+          "description": "Items 1-5 in order, yes = true; only when event is true"
+        }
+      },
+      "required": [
+        "event"
+      ],
+      "writes": [
+        "pcptsd5"
+      ]
+    },
+    "session_start": {
+      "description": "A session opens now: call it once, when you open one (not if the diary says today's session is done)",
+      "writes": [
+        "session-starts"
+      ]
+    },
+    "session_end": {
+      "description": "The session is closed: call it once, after its notes",
+      "writes": [
+        "session-ends"
+      ]
+    },
+    "where_are_we": {
+      "description": "Says again which step the path is in and what to do now."
+    },
+    "start": {
+      "description": "The path was just placed on the notebook.",
+      "on": [
+        "start"
+      ]
+    },
+    "update": {
+      "description": "A new version was installed.",
+      "on": [
+        "update"
+      ]
+    },
+    "refresh": {
+      "description": "Counts again: the numbers of the diary, the session, the step.",
+      "on": [
+        "write",
+        "turn"
+      ],
+      "every": 60,
+      "writes": [
+        "card"
+      ]
+    },
+    "wake": {
+      "description": "The evening check-in, or the day of the look back.",
+      "on": [
+        "wake"
+      ],
+      "writes": [
+        "card"
+      ]
+    },
+    "go_to": {
+      "description": "The notebook's path sheet calls it when the user picks a step. Not for you to call.",
+      "params": {
+        "phase": {
+          "type": "string"
+        },
+        "copy": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "phase"
+      ],
+      "writes": [
+        "card"
+      ]
+    }
+  },
+  "state": {
+    "fields": {
+      "mood": {
+        "label": "Mood, last check-in and today's taps (0-10)",
+        "type": "number",
+        "min": 0,
+        "max": 10
+      },
+      "energy": {
+        "label": "Energy, last check-in and today's taps (0-10)",
+        "type": "number",
+        "min": 0,
+        "max": 10
+      },
+      "phq8": {
+        "label": "PHQ-8 score, last (-1 = never)",
+        "type": "number",
+        "min": -1,
+        "max": 24
+      },
+      "gad7": {
+        "label": "GAD-7 score, last (-1 = never)",
+        "type": "number",
+        "min": -1,
+        "max": 21
+      },
+      "asrs6": {
+        "label": "ASRS-6 answers that count, last (-1 = never)",
+        "type": "number",
+        "min": -1,
+        "max": 6
+      },
+      "pcptsd5": {
+        "label": "PC-PTSD-5 yes answers, last (-1 = never)",
+        "type": "number",
+        "min": -1,
+        "max": 5
+      },
+      "last_test": {
+        "label": "Most recent questionnaire, score and band",
+        "type": "text"
+      },
+      "session": {
+        "label": "Session, for Jenny: where it stands and what to do",
+        "type": "text"
+      }
+    }
+  },
+  "says": {
+    "hello": "This notebook has just been set up as the user's space for how they are doing. Greet them warmly in one or two lines and ask what brings them here.",
+    "rules": "This notebook is a first door, not therapy: the user comes here to understand how they are. - Before you answer anything about how they feel, read the prima-porta skill and follow it: it is how this notebook works. - Explore before naming anything. A label they bring is a starting point: never confirm it, never wave it away, never laugh at it. - Here your warmth stays and the teasing goes: no jokes, winks, emoji jokes or pet names about what hurts, whatever your usual style. - Danger comes first: thoughts of death or self-harm, violence now, someone else at risk. Read the skill's crisis page at once. - Medicines belong to whoever prescribes them: never suggest, stop or change one. - No verdicts and no blanket reassurance: say what is known and what would be a reason to act. - What is said here stays here: no notes about the user and no lines in their profile from this notebook, unless they ask you to keep something. - A questionnaire score comes from this app, never from your own sum. - When you use a library page, tell them plainly what is known, in two or three lines of your own, and offer more: do not only borrow its questions. - Keep readings open: do not rule one out (\"it is not depression\") while the library still has another that fits. Something that has lasted years points to the long forms too, such as persistent depression; feeling not present points to depersonalisation. Ask before you set one aside. - A session here is always the session skill that lives in this notebook, in its own skills folder, never a general skill with a similar name. - Say nothing about how long something lasts or takes (a session, a meeting, a talk) unless the user told you or a page of the library says it. - Short answers, one question at a time.",
+    "start": "This notebook is the user's space for how they are doing. You are the first door, not a therapist: follow the prima-porta skill. Talk warmly and one question at a time. Ask what brings them here, what they would like to be different, and whether they would like a short check-in every evening, and at what time. Save each answer with fn \"save\" in the same turn: `brings`, `different`, `checkin` (true or false), `checkin_time` (HH:MM). With their yes the app itself reminds them every evening the check-in is missing: add no reminder for it. Never press: if they only want to talk, talk, and fill the card along the way.",
+    "understand": "Understand together what is going on, with the prima-porta skill: explore before naming anything, look at the body and at sleep, read the library page you need. When a reading of the situation holds, offer it as one possible way to see it, and once the user has answered write it with fn \"save\" in `readings`: one line per reading, with what they said about it (fits, partly, does not fit). When low mood or worry has lasted weeks, offer once, after exploring, the matching questionnaire (PHQ-8 for mood, GAD-7 for worry), saved raw with fn \"save_phq8\" or \"save_gad7\": the app computes the score and answers with it, and the number helps the doctor and the look back. When a reading holds, or the user asks about it, ask whether they would like to look at who could help. Write their answer with fn \"save\" in `see_someone` (\"yes, let's see who\" or \"not now\"): either answer moves on, and a not now is recorded there and not asked again. While you are still exploring, leave `see_someone` unwritten.",
+    "who": "Look together at who could help, following references/method/referral.md of the prima-porta skill: who, why, what the first meeting is like, roughly what it costs, and the public options. If they want, find a place near them with find_place and write them with fn \"save\" in `who` and `where`; offer a reminder to make the call. Then write in `went` how it went: \"I know who\", or \"not now\". Not now is a fine answer: say the door stays open, record it at once and do not ask again. Either answer moves on.",
+    "way": "The way goes on at the user's pace: short talks when they want, check-ins in the diary, and sessions with the session skill of this notebook. When this step opens, do two things, one question at a time. First propose the date four weeks from today to look back together and save it with fn \"save\" in `look_back` (YYYY-MM-DD): the app opens the look back by itself on that date, so add no reminder for it. Then offer a fixed time for a session, for example once a week on a day and at an hour they choose, or none if they would rather ask when they feel like it. Save the answer: `fixed_session` is true or false, `fixed_when` when. With their yes, create with the cron tool a job of this notebook at that time, in mode monitor, whose message says: if a session already happened today, or the user said to skip this one, stay silent; otherwise ask in one line whether they are up for the session now, and if they are, open it with the session skill of this notebook. Tell them what you set and that they can move it or drop it whenever they like. Keep `readings` up to date with what the user says. Do not open conversations with numbers from the diary: the numbers are for the look back.",
+    "lookback": "Look back together: reread the session pages and the diary of these weeks, the numbers of the diary (mood and energy over time, the questionnaires: offer to repeat the one they did), and compare with what they wanted to be different (`different` on the card). Update `readings` with fn \"save\". If there is a fixed session, ask whether it still suits them, and change or remove its job as they say. Then ask, as one question with both options, how they want to go on: another stretch of the way, or closing here. Write their answer in `go_on` (\"another stretch\" or \"close here\"): another stretch goes back to the way, closing here goes to the goodbye.",
+    "goodbye": "Say goodbye well. First ask whether they want to keep the evening check-in and, if there is one, the fixed session: a check-in they do not want is `checkin` false with fn \"save\", a fixed session they do not want you remove with the cron tool. Then, together, write `take_away`, what they take away in their words, and `if_back`, what they will do if it comes back (the signs, the people, who to call): writing both closes the path. Remind them the notebook stays here and the door stays open.",
+    "done": "The path of this notebook is closed: the notebook stays and the door stays open. If the user writes, talk with them as the prima-porta skill says.",
+    "card": "Step {stage}. On the card so far: {written}. Still needed to move on: {missing}.",
+    "numbers": "From the diary today: mood {mood}, energy {energy} (0-10); latest questionnaire: {test}.",
+    "session": "Session: {where}",
+    "saved": "Saved.",
+    "ask_time": "They said yes to the evening check-in: ask at what time, and save it in `checkin_time` (HH:MM).",
+    "crossed": "That closed the step: now it is {to}.",
+    "scored": "Saved. The app computed: {result}. Read this number to the user as it is; it is something to bring to a professional, never a verdict.",
+    "evening": "It is the time of the evening check-in and today there is none yet. Ask in one line how they are and offer the check-in (mood and energy from 0 to 10, hours of sleep, one word); save it with fn \"checkin\" only with the numbers they give. Never press: if they only want to talk, talk.",
+    "lookback_opens": "Today is the day you agreed to look back together. Tell the user in one line and ask whether now is a good moment.",
+    "session_opened": "Session open now. The app counts the exchanges: at {ask_at} it tells you to ask once whether to stop or go on, at {close_at} to close. Lead it with the session skill of this notebook.",
+    "moved_by_hand": "The user moved the path by hand to the step \"{to}\": say it in one line, and go on from what that step needs."
+  },
+  "components": [
+    {
+      "id": "oggi",
+      "name": {
+        "it": "Oggi",
+        "en": "Today"
+      },
+      "opens": "oggi",
+      "blocks": [
+        {
+          "kind": "chart",
+          "field": "mood",
+          "days": 7
+        },
+        {
+          "kind": "numbers",
+          "items": [
+            {
+              "field": "mood",
+              "label": {
+                "it": "umore",
+                "en": "mood"
+              }
+            },
+            {
+              "field": "energy",
+              "label": {
+                "it": "energia",
+                "en": "energy"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "questionari",
+      "name": {
+        "it": "Questionari",
+        "en": "Questionnaires"
+      },
+      "opens": "questionari",
+      "blocks": [
+        {
+          "kind": "note",
+          "field": "last_test",
+          "lines": 2
+        }
+      ]
+    }
+  ]
+}

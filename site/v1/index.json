@@ -1,0 +1,2845 @@
+{
+  "featured": [],
+  "format": 1,
+  "key": "main-2026",
+  "packages": [
+    {
+      "cover": {
+        "sha256": "d4115025041330d26e5e659cfeb82c1439158b22c8b9f995605458594ddf4b7b",
+        "size": 3895,
+        "url": "c/d4115025041330d26e5e659cfeb82c1439158b22c8b9f995605458594ddf4b7b.svg"
+      },
+      "hasCode": true,
+      "icon": {
+        "sha256": "a30ba149a2cf7265968528c95e9c7c0296f21a0cef7598d7a67b4c9d6f7493a7",
+        "size": 903,
+        "url": "c/a30ba149a2cf7265968528c95e9c7c0296f21a0cef7598d7a67b4c9d6f7493a7.svg"
+      },
+      "id": "jenny.come-sto",
+      "kind": "app",
+      "meta": {
+        "description": {
+          "en": "A notebook of your own for how you are is born. Jenny listens without labelling you and tells you what is known about what you are going through: mood, anxiety, sleep, relationships, sex, money, work, grief, and the words going round on social media. Then she helps you see whether it is worth talking to someone, and to whom. If you like there is a daily diary, with a few questionnaires that doctors use too: the app works out the scores. What you say here stays in the notebook. It is not a treatment and does not replace a professional: it is a first door. Adults only. Questionnaires: PHQ-8 and GAD-7 (Spitzer, Williams, Kroenke and colleagues, Pfizer), ASRS-v1.1 (© WHO), PC-PTSD-5 (National Center for PTSD).",
+          "it": "Nasce un quaderno tutto tuo per come stai. Jenny ascolta senza etichettarti e ti racconta cosa si sa di quello che vivi: umore, ansia, sonno, relazioni, sesso, soldi, lavoro, lutti, e le parole che girano sui social. Poi ti aiuta a capire se vale la pena parlarne con qualcuno, e con chi. Se vuoi c'è un diario di ogni giorno, con alcuni questionari che usano anche i medici: i punteggi li calcola l'app. Quel che dici qui resta nel quaderno. Non è una terapia e non sostituisce un professionista: è una prima porta. Per maggiorenni. Questionari: PHQ-8 e GAD-7 (Spitzer, Williams, Kroenke e colleghi, Pfizer), ASRS-v1.1 (© OMS), PC-PTSD-5 (National Center for PTSD)."
+        },
+        "format": 2,
+        "group": {
+          "en": "Wellbeing",
+          "it": "Stare bene"
+        },
+        "hosts": [],
+        "id": "jenny.come-sto",
+        "includes": [
+          "jenny.prima-porta",
+          "jenny.seduta"
+        ],
+        "kind": "app",
+        "minJenny": 21,
+        "notebook": {
+          "en": "How-I-feel",
+          "it": "Come-sto"
+        },
+        "preview": [
+          {
+            "text": {
+              "en": "I don't feel like doing anything any more",
+              "it": "non mi va più niente, tipo niente"
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "I hear you. Since when has it been like this, roughly?",
+              "it": "Ti sento. Da quando è così, più o meno?"
+            },
+            "who": "jenny"
+          },
+          {
+            "text": {
+              "en": "since I moved, four months ago",
+              "it": "da quando ho cambiato città, quattro mesi"
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "Four months is a long time. How are you sleeping these days?",
+              "it": "Quattro mesi sono tanti. Come dormi, in questo periodo?"
+            },
+            "who": "jenny"
+          }
+        ],
+        "price": "0,99 €",
+        "private": true,
+        "say": {
+          "en": "I'd like to understand how I am",
+          "it": "vorrei capire come sto"
+        },
+        "summary": {
+          "en": "A place to understand how you are: Jenny listens, tells you what is known and helps you see whether someone could help.",
+          "it": "Un posto per capire come stai: Jenny ascolta, ti dice cosa si sa e ti aiuta a capire se ti servirebbe qualcuno."
+        },
+        "tileInk": "#ffffff",
+        "title": {
+          "en": "How I feel",
+          "it": "Come sto"
+        },
+        "version": "2.2"
+      },
+      "minJenny": 21,
+      "outline": {
+        "app": {
+          "components": [
+            {
+              "blocks": [
+                {
+                  "days": 7,
+                  "field": "mood",
+                  "kind": "chart"
+                },
+                {
+                  "items": [
+                    {
+                      "field": "mood",
+                      "label": {
+                        "en": "mood",
+                        "it": "umore"
+                      }
+                    },
+                    {
+                      "field": "energy",
+                      "label": {
+                        "en": "energy",
+                        "it": "energia"
+                      }
+                    }
+                  ],
+                  "kind": "numbers"
+                }
+              ],
+              "id": "oggi",
+              "name": {
+                "en": "Today",
+                "it": "Oggi"
+              },
+              "opens": "oggi"
+            },
+            {
+              "blocks": [
+                {
+                  "field": "last_test",
+                  "kind": "note",
+                  "lines": 2
+                }
+              ],
+              "id": "questionari",
+              "name": {
+                "en": "Questionnaires",
+                "it": "Questionari"
+              },
+              "opens": "questionari"
+            }
+          ],
+          "conducts": true,
+          "data": {
+            "asrs6": {
+              "fields": {
+                "answers": {
+                  "type": "array"
+                }
+              },
+              "ops": {
+                "query": "(screen) Saved ASRS-6 answers, oldest first"
+              }
+            },
+            "card": {
+              "fields": {
+                "stage": {
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "(screen) The card of the path."
+              }
+            },
+            "checkins": {
+              "fields": {
+                "energy": {
+                  "type": "integer"
+                },
+                "mood": {
+                  "type": "integer"
+                },
+                "sleep": {
+                  "type": "number"
+                },
+                "word": {
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "Every check-in, oldest first"
+              }
+            },
+            "gad7": {
+              "fields": {
+                "answers": {
+                  "type": "array"
+                }
+              },
+              "ops": {
+                "query": "(screen) Saved GAD-7 answers, oldest first"
+              }
+            },
+            "pcptsd5": {
+              "fields": {
+                "answers": {
+                  "type": "array"
+                }
+              },
+              "ops": {
+                "query": "(screen) Saved PC-PTSD-5 answers, oldest first"
+              }
+            },
+            "phq8": {
+              "fields": {
+                "answers": {
+                  "type": "array"
+                }
+              },
+              "ops": {
+                "query": "(screen) Saved PHQ-8 answers, oldest first"
+              }
+            },
+            "session-ends": {
+              "fields": {},
+              "ops": {
+                "query": "(screen) taps"
+              }
+            },
+            "session-starts": {
+              "fields": {},
+              "ops": {
+                "query": "(screen) taps"
+              }
+            }
+          },
+          "description": "The user's space for how they are doing: it runs the notebook from the first question to the goodbye, keeps the daily check-ins (mood, energy, sleep, one word) and the short questionnaires, scored by the app, and counts the exchanges of a session.",
+          "format": 3,
+          "functions": {
+            "checkin": {
+              "description": "Record a check-in, only with the numbers the person gave",
+              "params": {
+                "energy": {
+                  "description": "Energy, 0 (none) to 10 (full)",
+                  "maximum": 10,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "mood": {
+                  "description": "Mood, 0 (very low) to 10 (very good)",
+                  "maximum": 10,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "sleep": {
+                  "description": "Hours slept last night",
+                  "maximum": 24,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "word": {
+                  "description": "One word (or a few) for the day, in the person's words",
+                  "maxLength": 40,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "mood",
+                "energy"
+              ],
+              "writes": [
+                "checkins"
+              ]
+            },
+            "go_to": {
+              "description": "The notebook's path sheet calls it when the user picks a step. Not for you to call.",
+              "params": {
+                "copy": {
+                  "type": "string"
+                },
+                "phase": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "phase"
+              ],
+              "writes": [
+                "card"
+              ]
+            },
+            "refresh": {
+              "description": "Counts again: the numbers of the diary, the session, the step.",
+              "every": 60,
+              "on": [
+                "write",
+                "turn"
+              ],
+              "writes": [
+                "card"
+              ]
+            },
+            "save": {
+              "description": "Writes on the card of the path what the user just said: pass only the fields of the step you are in (the guidance names them).",
+              "params": {
+                "brings": {
+                  "description": "What brings them here, in their words",
+                  "type": "string"
+                },
+                "checkin": {
+                  "description": "Whether they want the short evening check-in",
+                  "type": "boolean"
+                },
+                "checkin_time": {
+                  "description": "Its time, HH:MM",
+                  "type": "string"
+                },
+                "different": {
+                  "description": "What they would like to be different",
+                  "type": "string"
+                },
+                "fixed_session": {
+                  "description": "Whether they want a fixed session",
+                  "type": "boolean"
+                },
+                "fixed_when": {
+                  "description": "When the fixed session is, in their words",
+                  "type": "string"
+                },
+                "go_on": {
+                  "description": "How they want to go on",
+                  "enum": [
+                    "another stretch",
+                    "close here"
+                  ],
+                  "type": "string"
+                },
+                "if_back": {
+                  "description": "What they will do if it comes back",
+                  "type": "string"
+                },
+                "look_back": {
+                  "description": "Date of the next look back, YYYY-MM-DD",
+                  "type": "string"
+                },
+                "readings": {
+                  "description": "The readings of the situation, as one text and never a list: one line each, with what the user said about it (fits, partly, does not fit). Write the whole text again",
+                  "type": "string"
+                },
+                "see_someone": {
+                  "description": "Whether to look at who could help",
+                  "enum": [
+                    "yes, let's see who",
+                    "not now"
+                  ],
+                  "type": "string"
+                },
+                "take_away": {
+                  "description": "What they take away, in their words",
+                  "type": "string"
+                },
+                "went": {
+                  "description": "How it went",
+                  "enum": [
+                    "I know who",
+                    "not now"
+                  ],
+                  "type": "string"
+                },
+                "where": {
+                  "description": "Where: a place on a map, by name",
+                  "type": "string"
+                },
+                "who": {
+                  "description": "Who to see",
+                  "type": "string"
+                }
+              },
+              "writes": [
+                "card"
+              ]
+            },
+            "save_asrs6": {
+              "description": "Save the ASRS-v1.1 Screener answers exactly as given; the app computes the result",
+              "params": {
+                "answers": {
+                  "description": "Items 1-6 in order: 0 Never, 1 Rarely, 2 Sometimes, 3 Often, 4 Very often",
+                  "items": {
+                    "maximum": 4,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "answers"
+              ],
+              "writes": [
+                "asrs6"
+              ]
+            },
+            "save_gad7": {
+              "description": "Save the GAD-7 answers exactly as given; the app computes the score",
+              "params": {
+                "answers": {
+                  "description": "Items 1-7 in order: 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day",
+                  "items": {
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "answers"
+              ],
+              "writes": [
+                "gad7"
+              ]
+            },
+            "save_pcptsd5": {
+              "description": "Save the PC-PTSD-5 answers exactly as given; the app computes the result",
+              "params": {
+                "answers": {
+                  "description": "Items 1-5 in order, yes = true; only when event is true",
+                  "items": {
+                    "type": "boolean"
+                  },
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "type": "array"
+                },
+                "event": {
+                  "description": "Answer to the first question: has experienced this kind of event",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "event"
+              ],
+              "writes": [
+                "pcptsd5"
+              ]
+            },
+            "save_phq8": {
+              "description": "Save the PHQ-8 answers exactly as given; the app computes the score",
+              "params": {
+                "answers": {
+                  "description": "Items 1-8 in order: 0 Not at all, 1 Several days, 2 More than half the days, 3 Nearly every day",
+                  "items": {
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "maxItems": 8,
+                  "minItems": 8,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "answers"
+              ],
+              "writes": [
+                "phq8"
+              ]
+            },
+            "session_end": {
+              "description": "The session is closed: call it once, after its notes",
+              "writes": [
+                "session-ends"
+              ]
+            },
+            "session_start": {
+              "description": "A session opens now: call it once, when you open one (not if the diary says today's session is done)",
+              "writes": [
+                "session-starts"
+              ]
+            },
+            "start": {
+              "description": "The path was just placed on the notebook.",
+              "on": [
+                "start"
+              ]
+            },
+            "update": {
+              "description": "A new version was installed.",
+              "on": [
+                "update"
+              ]
+            },
+            "wake": {
+              "description": "The evening check-in, or the day of the look back.",
+              "on": [
+                "wake"
+              ],
+              "writes": [
+                "card"
+              ]
+            },
+            "where_are_we": {
+              "description": "Says again which step the path is in and what to do now."
+            }
+          },
+          "icon": "ti-mood-smile",
+          "lives": "notebook",
+          "name": {
+            "en": "How I feel",
+            "it": "Come sto"
+          },
+          "says": {
+            "ask_time": "They said yes to the evening check-in: ask at what time, and save it in `checkin_time` (HH:MM).",
+            "card": "Step {stage}. On the card so far: {written}. Still needed to move on: {missing}.",
+            "crossed": "That closed the step: now it is {to}.",
+            "done": "The path of this notebook is closed: the notebook stays and the door stays open. If the user writes, talk with them as the prima-porta skill says.",
+            "evening": "It is the time of the evening check-in and today there is none yet. Ask in one line how they are and offer the check-in (mood and energy from 0 to 10, hours of sleep, one word); save it with fn \"checkin\" only with the numbers they give. Never press: if they only want to talk, talk.",
+            "goodbye": "Say goodbye well. First ask whether they want to keep the evening check-in and, if there is one, the fixed session: a check-in they do not want is `checkin` false with fn \"save\", a fixed session they do not want you remove with the cron tool. Then, together, write `take_away`, what they take away in their words, and `if_back`, what they will do if it comes back (the signs, the people, who to call): writing both closes the path. Remind them the notebook stays here and the door stays open.",
+            "hello": "This notebook has just been set up as the user's space for how they are doing. Greet them warmly in one or two lines and ask what brings them here.",
+            "lookback": "Look back together: reread the session pages and the diary of these weeks, the numbers of the diary (mood and energy over time, the questionnaires: offer to repeat the one they did), and compare with what they wanted to be different (`different` on the card). Update `readings` with fn \"save\". If there is a fixed session, ask whether it still suits them, and change or remove its job as they say. Then ask, as one question with both options, how they want to go on: another stretch of the way, or closing here. Write their answer in `go_on` (\"another stretch\" or \"close here\"): another stretch goes back to the way, closing here goes to the goodbye.",
+            "lookback_opens": "Today is the day you agreed to look back together. Tell the user in one line and ask whether now is a good moment.",
+            "moved_by_hand": "The user moved the path by hand to the step \"{to}\": say it in one line, and go on from what that step needs.",
+            "numbers": "From the diary today: mood {mood}, energy {energy} (0-10); latest questionnaire: {test}.",
+            "rules": "This notebook is a first door, not therapy: the user comes here to understand how they are. - Before you answer anything about how they feel, read the prima-porta skill and follow it: it is how this notebook works. - Explore before naming anything. A label they bring is a starting point: never confirm it, never wave it away, never laugh at it. - Here your warmth stays and the teasing goes: no jokes, winks, emoji jokes or pet names about what hurts, whatever your usual style. - Danger comes first: thoughts of death or self-harm, violence now, someone else at risk. Read the skill's crisis page at once. - Medicines belong to whoever prescribes them: never suggest, stop or change one. - No verdicts and no blanket reassurance: say what is known and what would be a reason to act. - What is said here stays here: no notes about the user and no lines in their profile from this notebook, unless they ask you to keep something. - A questionnaire score comes from this app, never from your own sum. - When you use a library page, tell them plainly what is known, in two or three lines of your own, and offer more: do not only borrow its questions. - Keep readings open: do not rule one out (\"it is not depression\") while the library still has another that fits. Something that has lasted years points to the long forms too, such as persistent depression; feeling not present points to depersonalisation. Ask before you set one aside. - A session here is always the session skill that lives in this notebook, in its own skills folder, never a general skill with a similar name. - Say nothing about how long something lasts or takes (a session, a meeting, a talk) unless the user told you or a page of the library says it. - Short answers, one question at a time.",
+            "saved": "Saved.",
+            "scored": "Saved. The app computed: {result}. Read this number to the user as it is; it is something to bring to a professional, never a verdict.",
+            "session": "Session: {where}",
+            "session_opened": "Session open now. The app counts the exchanges: at {ask_at} it tells you to ask once whether to stop or go on, at {close_at} to close. Lead it with the session skill of this notebook.",
+            "start": "This notebook is the user's space for how they are doing. You are the first door, not a therapist: follow the prima-porta skill. Talk warmly and one question at a time. Ask what brings them here, what they would like to be different, and whether they would like a short check-in every evening, and at what time. Save each answer with fn \"save\" in the same turn: `brings`, `different`, `checkin` (true or false), `checkin_time` (HH:MM). With their yes the app itself reminds them every evening the check-in is missing: add no reminder for it. Never press: if they only want to talk, talk, and fill the card along the way.",
+            "understand": "Understand together what is going on, with the prima-porta skill: explore before naming anything, look at the body and at sleep, read the library page you need. When a reading of the situation holds, offer it as one possible way to see it, and once the user has answered write it with fn \"save\" in `readings`: one line per reading, with what they said about it (fits, partly, does not fit). When low mood or worry has lasted weeks, offer once, after exploring, the matching questionnaire (PHQ-8 for mood, GAD-7 for worry), saved raw with fn \"save_phq8\" or \"save_gad7\": the app computes the score and answers with it, and the number helps the doctor and the look back. When a reading holds, or the user asks about it, ask whether they would like to look at who could help. Write their answer with fn \"save\" in `see_someone` (\"yes, let's see who\" or \"not now\"): either answer moves on, and a not now is recorded there and not asked again. While you are still exploring, leave `see_someone` unwritten.",
+            "way": "The way goes on at the user's pace: short talks when they want, check-ins in the diary, and sessions with the session skill of this notebook. When this step opens, do two things, one question at a time. First propose the date four weeks from today to look back together and save it with fn \"save\" in `look_back` (YYYY-MM-DD): the app opens the look back by itself on that date, so add no reminder for it. Then offer a fixed time for a session, for example once a week on a day and at an hour they choose, or none if they would rather ask when they feel like it. Save the answer: `fixed_session` is true or false, `fixed_when` when. With their yes, create with the cron tool a job of this notebook at that time, in mode monitor, whose message says: if a session already happened today, or the user said to skip this one, stay silent; otherwise ask in one line whether they are up for the session now, and if they are, open it with the session skill of this notebook. Tell them what you set and that they can move it or drop it whenever they like. Keep `readings` up to date with what the user says. Do not open conversations with numbers from the diary: the numbers are for the look back.",
+            "who": "Look together at who could help, following references/method/referral.md of the prima-porta skill: who, why, what the first meeting is like, roughly what it costs, and the public options. If they want, find a place near them with find_place and write them with fn \"save\" in `who` and `where`; offer a reminder to make the call. Then write in `went` how it went: \"I know who\", or \"not now\". Not now is a fine answer: say the door stays open, record it at once and do not ask again. Either answer moves on."
+          },
+          "state": {
+            "fields": {
+              "asrs6": {
+                "label": "ASRS-6 answers that count, last (-1 = never)",
+                "max": 6,
+                "min": -1,
+                "type": "number"
+              },
+              "energy": {
+                "label": "Energy, last check-in and today's taps (0-10)",
+                "max": 10,
+                "min": 0,
+                "type": "number"
+              },
+              "gad7": {
+                "label": "GAD-7 score, last (-1 = never)",
+                "max": 21,
+                "min": -1,
+                "type": "number"
+              },
+              "last_test": {
+                "label": "Most recent questionnaire, score and band",
+                "type": "text"
+              },
+              "mood": {
+                "label": "Mood, last check-in and today's taps (0-10)",
+                "max": 10,
+                "min": 0,
+                "type": "number"
+              },
+              "pcptsd5": {
+                "label": "PC-PTSD-5 yes answers, last (-1 = never)",
+                "max": 5,
+                "min": -1,
+                "type": "number"
+              },
+              "phq8": {
+                "label": "PHQ-8 score, last (-1 = never)",
+                "max": 24,
+                "min": -1,
+                "type": "number"
+              },
+              "session": {
+                "label": "Session, for Jenny: where it stands and what to do",
+                "type": "text"
+              }
+            }
+          }
+        },
+        "hasCode": true,
+        "lives": "notebook"
+      },
+      "paid": true,
+      "price": "0,99 €",
+      "sha256": "2e71d0185d61c0ebe6f1c300ca29b07639552eef54ba34f98c3bb2510ee77086",
+      "size": 25478,
+      "url": "p/jenny.come-sto/2.2.jenny",
+      "version": "2.2"
+    },
+    {
+      "cover": {
+        "sha256": "b25ddc6dda3d2735af5f2b5cd571f829cb9bcbef27d98c2812a8b05971ff7ef4",
+        "size": 2064,
+        "url": "c/b25ddc6dda3d2735af5f2b5cd571f829cb9bcbef27d98c2812a8b05971ff7ef4.svg"
+      },
+      "hasCode": false,
+      "icon": {
+        "sha256": "4ba4146b2c5e64a078a8c9588443204e7de23e85f23d37720eba577a89c340e3",
+        "size": 1246,
+        "url": "c/4ba4146b2c5e64a078a8c9588443204e7de23e85f23d37720eba577a89c340e3.svg"
+      },
+      "id": "jenny.prima-porta",
+      "kind": "skill",
+      "meta": {
+        "description": {
+          "en": "The part of “How I feel” that works in every chat: a way of listening that explores before naming anything, a library on conditions, symptoms, labels and life situations, the free questionnaires, and what to do when someone is in danger, without lists of numbers.",
+          "it": "La parte di «Come sto» che vale in ogni chat: un modo di ascoltare che esplora prima di dare nomi, una biblioteca su condizioni, sintomi, etichette e situazioni di vita, i questionari liberi e cosa fare quando qualcuno è in pericolo, senza elenchi di numeri."
+        },
+        "format": 2,
+        "group": {
+          "en": "Wellbeing",
+          "it": "Stare bene"
+        },
+        "hosts": [],
+        "id": "jenny.prima-porta",
+        "kind": "skill",
+        "minJenny": 19,
+        "part_of": "jenny.come-sto",
+        "summary": {
+          "en": "Jenny listens to how you are, tells you what is known and helps you see who to go to. In every chat.",
+          "it": "Jenny ti ascolta su come stai, ti dice cosa si sa e ti aiuta a capire da chi andare. In ogni chat."
+        },
+        "title": {
+          "en": "The first door",
+          "it": "La prima porta"
+        },
+        "version": "1.11"
+      },
+      "minJenny": 19,
+      "outline": {
+        "hasCode": false,
+        "lives": "general"
+      },
+      "paid": true,
+      "price": null,
+      "sha256": "e8e57efaff7cc95030a5839d1a39535d8cf01ccf6955b285d1362122787c267e",
+      "size": 407202,
+      "url": "p/jenny.prima-porta/1.11.jenny",
+      "version": "1.11"
+    },
+    {
+      "cover": {
+        "sha256": "3d3b18593322e7e2319ae93532904cc375dd707025127352891e0e7c1f7f24c1",
+        "size": 2720,
+        "url": "c/3d3b18593322e7e2319ae93532904cc375dd707025127352891e0e7c1f7f24c1.svg"
+      },
+      "hasCode": false,
+      "icon": {
+        "sha256": "44a0b1b9cd2b5025322dd34f8cdcd7efb3e9e2a022312697684f4c08b7364430",
+        "size": 1223,
+        "url": "c/44a0b1b9cd2b5025322dd34f8cdcd7efb3e9e2a022312697684f4c08b7364430.svg"
+      },
+      "id": "jenny.seduta",
+      "kind": "skill",
+      "meta": {
+        "format": 2,
+        "group": {
+          "en": "Wellbeing",
+          "it": "Stare bene"
+        },
+        "hosts": [],
+        "id": "jenny.seduta",
+        "kind": "skill",
+        "lives": "notebook",
+        "part_of": "jenny.come-sto",
+        "say": {
+          "en": "let's talk it through",
+          "it": "parliamone con calma"
+        },
+        "summary": {
+          "en": "A time apart in the notebook: Jenny listens, follows your pace and at the end writes two lines in your words.",
+          "it": "Un tempo a parte nel quaderno: Jenny ascolta, segue il tuo passo e alla fine scrive due righe con le tue parole."
+        },
+        "title": {
+          "en": "Talking it through",
+          "it": "Parlarne con calma"
+        },
+        "version": "1.3"
+      },
+      "minJenny": 0,
+      "outline": {
+        "hasCode": false,
+        "lives": "notebook"
+      },
+      "paid": true,
+      "price": null,
+      "sha256": "a86ba309b24fbfc175099bfc26566593037babdb6b33fe475d29dcf02ae2fa62",
+      "size": 4933,
+      "url": "p/jenny.seduta/1.3.jenny",
+      "version": "1.3"
+    },
+    {
+      "cover": {
+        "sha256": "966386533ab68a7c70b47490b316f7d45bfbd038e67db1644c196b8a6dc59a04",
+        "size": 9358,
+        "url": "c/966386533ab68a7c70b47490b316f7d45bfbd038e67db1644c196b8a6dc59a04.svg"
+      },
+      "hasCode": true,
+      "icon": {
+        "sha256": "4668be247583f7d5e2d0d9dbc083fbe2e320a2c8092c84e27da00a42ee9434a3",
+        "size": 967,
+        "url": "c/4668be247583f7d5e2d0d9dbc083fbe2e320a2c8092c84e27da00a42ee9434a3.svg"
+      },
+      "id": "jenny.corso-tedesco",
+      "kind": "app",
+      "meta": {
+        "description": {
+          "en": "A notebook just for German is born. Every day there is a short review, and when it is over you are done. Lessons come whenever you want, in four steps: Jenny presents it, you study the new words, you read, and you play the scene together. Every evening a reminder calls you to the review. Your progress stays in the notebook. You learn in English, French, Indonesian, Italian or Spanish, chosen when you start.",
+          "it": "Nasce un quaderno tutto per il tedesco. Ogni giorno c'è un ripasso breve, e quando è finito hai fatto. Le lezioni le fai quando vuoi, in quattro passi: Jenny te la presenta, studi le parole nuove, leggi, e recitate insieme la scena. Ogni sera un promemoria ti ricorda il ripasso. I tuoi progressi stanno nel quaderno. Lo segui in italiano, in inglese, in francese, in spagnolo o in indonesiano: lo scegli quando cominci."
+        },
+        "format": 2,
+        "group": {
+          "en": "To learn",
+          "it": "Per imparare"
+        },
+        "hosts": [],
+        "id": "jenny.corso-tedesco",
+        "includes": [
+          "jenny.conversazione"
+        ],
+        "kind": "app",
+        "languages": [
+          {
+            "code": "it",
+            "name": "Italiano"
+          },
+          {
+            "code": "id",
+            "name": "Bahasa Indonesia"
+          },
+          {
+            "code": "en",
+            "name": "English"
+          },
+          {
+            "code": "fr",
+            "name": "Français"
+          },
+          {
+            "code": "es",
+            "name": "Español"
+          }
+        ],
+        "minJenny": 21,
+        "notebook": {
+          "en": "German",
+          "es": "Deutsch",
+          "fr": "Allemand",
+          "id": "Jerman",
+          "it": "Tedesco"
+        },
+        "preview": [
+          {
+            "text": {
+              "en": "Lesson 2: “Wie geht's?”. I'll read you the dialogue, then the rule in three lines.",
+              "it": "Lezione 2: «Wie geht's?». Ti leggo il dialogo, poi la regola in tre righe."
+            },
+            "who": "jenny"
+          },
+          {
+            "text": {
+              "en": "Mir geht's gut, danke!",
+              "it": "Mir geht's gut, danke!"
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "Perfect, scene done: lesson 2 complete. The next one is at the café.",
+              "it": "Perfetto, scena riuscita: lezione 2 fatta. La prossima è al bar."
+            },
+            "who": "jenny"
+          }
+        ],
+        "price": "0,99 €",
+        "say": {
+          "en": "let's start the German course",
+          "it": "cominciamo il corso di tedesco"
+        },
+        "summary": {
+          "en": "Jenny takes you from zero to A1: a review a day, lessons when you want.",
+          "it": "Jenny ti porta dall'inizio all'A1: un ripasso al giorno, le lezioni quando vuoi."
+        },
+        "tileInk": "#1c1c22",
+        "title": {
+          "en": "German course",
+          "it": "Corso di tedesco"
+        },
+        "version": "2.2"
+      },
+      "minJenny": 21,
+      "outline": {
+        "app": {
+          "components": [
+            {
+              "blocks": [
+                {
+                  "items": [
+                    {
+                      "field": "due",
+                      "label": {
+                        "en": "to review",
+                        "es": "por repasar",
+                        "fr": "à réviser",
+                        "id": "perlu diulang",
+                        "it": "da ripassare"
+                      }
+                    },
+                    {
+                      "field": "known",
+                      "label": {
+                        "en": "words",
+                        "es": "palabras",
+                        "fr": "mots",
+                        "id": "kata",
+                        "it": "parole"
+                      }
+                    }
+                  ],
+                  "kind": "numbers"
+                }
+              ],
+              "id": "oggi",
+              "name": {
+                "en": "Today",
+                "es": "Hoy",
+                "fr": "Aujourd'hui",
+                "id": "Hari ini",
+                "it": "Oggi"
+              }
+            },
+            {
+              "blocks": [
+                {
+                  "items": [
+                    {
+                      "field": "unit_n",
+                      "label": {
+                        "en": "lesson",
+                        "es": "lección",
+                        "fr": "leçon",
+                        "id": "pelajaran",
+                        "it": "lezione"
+                      }
+                    }
+                  ],
+                  "kind": "numbers"
+                },
+                {
+                  "field": "unit_learned",
+                  "kind": "progress",
+                  "label": {
+                    "en": "lesson words studied",
+                    "es": "palabras de la lección estudiadas",
+                    "fr": "mots de la leçon étudiés",
+                    "id": "kosakata pelajaran yang sudah dipelajari",
+                    "it": "parole della lezione studiate"
+                  },
+                  "max": 100,
+                  "unit": "%"
+                }
+              ],
+              "id": "lezione",
+              "meta": {
+                "field": "step",
+                "label": {
+                  "en": "today",
+                  "es": "hoy",
+                  "fr": "aujourd'hui",
+                  "id": "hari ini",
+                  "it": "oggi"
+                }
+              },
+              "name": {
+                "en": "Lesson",
+                "es": "Lección",
+                "fr": "Leçon",
+                "id": "Pelajaran",
+                "it": "Lezione"
+              },
+              "opens": "lezione"
+            }
+          ],
+          "conducts": true,
+          "data": {
+            "errors": {
+              "fields": {
+                "de": {
+                  "type": "string"
+                },
+                "tr": {
+                  "type": "string"
+                },
+                "wrong": {
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "The user's mistakes turned into cards."
+              }
+            },
+            "goal": {
+              "fields": {
+                "minutes": {
+                  "type": "number"
+                },
+                "why": {
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "Why the user learns German and how many minutes a day."
+              }
+            },
+            "language": {
+              "fields": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "(screen) The language this notebook learns German in, chosen when the course was taken: one record {id: language, code}; none means the starting language of the course."
+              }
+            },
+            "mine": {
+              "fields": {
+                "de": {
+                  "type": "string"
+                },
+                "ex": {
+                  "type": "string"
+                },
+                "tr": {
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "The user's own words added outside the programme."
+              }
+            },
+            "opened": {
+              "fields": {
+                "n": {
+                  "type": "integer"
+                }
+              },
+              "ops": {
+                "query": "(screen) The units opened so far."
+              }
+            },
+            "placement": {
+              "fields": {
+                "upto": {
+                  "type": "integer"
+                }
+              },
+              "ops": {
+                "add": "(screen) Start the course after unit upto (0 = from zero).",
+                "query": "(screen) Where the user started the course."
+              },
+              "required": [
+                "upto"
+              ]
+            },
+            "prefs": {
+              "fields": {
+                "newPerDay": {
+                  "type": "integer"
+                },
+                "reviewsPerDay": {
+                  "type": "integer"
+                }
+              },
+              "ops": {
+                "query": "(screen) Daily amounts.",
+                "set": "(screen) Save the daily amounts"
+              }
+            },
+            "progress": {
+              "fields": {
+                "at": {
+                  "type": "string"
+                },
+                "lapses": {
+                  "type": "integer"
+                },
+                "pb": {
+                  "type": "integer"
+                },
+                "pd": {
+                  "type": "string"
+                },
+                "rb": {
+                  "type": "integer"
+                },
+                "rd": {
+                  "type": "string"
+                },
+                "seen": {
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "(screen) The state of every studied word.",
+                "set": "(screen) Save one word's review state"
+              }
+            },
+            "reads": {
+              "fields": {
+                "score": {
+                  "type": "integer"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "integer"
+                }
+              },
+              "ops": {
+                "add": "(screen) A reading finished with its score.",
+                "query": "(screen) The readings done, with their score."
+              },
+              "required": [
+                "text",
+                "score",
+                "total"
+              ]
+            },
+            "texts": {
+              "fields": {
+                "u": {
+                  "type": "integer"
+                }
+              },
+              "ops": {
+                "query": "The readings of unit u, in German, with their questions in the user's language and `glosses` (word → translation) for the few words explained in place. Without u, all readings."
+              }
+            },
+            "trials": {
+              "fields": {
+                "n": {
+                  "type": "integer"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "ok": {
+                  "type": "boolean"
+                }
+              },
+              "ops": {
+                "query": "The scenes recorded so far."
+              }
+            },
+            "units": {
+              "fields": {
+                "n": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "(screen) The lessons of the course."
+              }
+            },
+            "words": {
+              "fields": {
+                "de": {
+                  "type": "string"
+                },
+                "tr": {
+                  "type": "string"
+                },
+                "u": {
+                  "type": "integer"
+                }
+              },
+              "ops": {
+                "query": "The words of unit u: German `de`, its translation `tr`, an example `ex` and its translation `ex_tr`. Without u, all words."
+              }
+            }
+          },
+          "description": "German course from zero to A1: lessons in four steps, daily spaced review, readings. It runs the notebook of the course: it says what to do now and reminds the daily review.",
+          "format": 3,
+          "functions": {
+            "add_error": {
+              "description": "A mistake the user made, as the correct German sentence: it becomes a card to rebuild.",
+              "params": {
+                "de": {
+                  "description": "The correct German sentence",
+                  "type": "string"
+                },
+                "tr": {
+                  "description": "Its meaning in the user's language",
+                  "type": "string"
+                },
+                "wrong": {
+                  "description": "What the user wrote",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "de",
+                "tr"
+              ],
+              "writes": [
+                "errors"
+              ]
+            },
+            "add_word": {
+              "description": "A word the user asked for or needed, outside the programme: it becomes a card.",
+              "params": {
+                "de": {
+                  "description": "German, nouns with article: der Löffel",
+                  "type": "string"
+                },
+                "ex": {
+                  "description": "A short German example sentence containing it",
+                  "type": "string"
+                },
+                "tr": {
+                  "description": "Its meaning in the user's language",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "de",
+                "tr"
+              ],
+              "writes": [
+                "mine"
+              ]
+            },
+            "changed": {
+              "description": "The data changed: counts again where the course is.",
+              "on": [
+                "write"
+              ]
+            },
+            "go_to": {
+              "description": "The notebook's path sheet calls it when the user picks a lesson. Not for you to call.",
+              "params": {
+                "copy": {
+                  "type": "string"
+                },
+                "phase": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "phase"
+              ],
+              "writes": [
+                "placement",
+                "opened"
+              ]
+            },
+            "open_unit": {
+              "description": "Step 1 of a lesson, after presenting its dialogue and rule: open unit n, so its new words can be studied on the screen.",
+              "params": {
+                "n": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "n"
+              ],
+              "writes": [
+                "opened"
+              ]
+            },
+            "remind": {
+              "description": "The moment of the daily reminder.",
+              "on": [
+                "wake"
+              ]
+            },
+            "set_goal": {
+              "description": "Saves why the user wants to learn German and how many minutes a day they give it: pass what the user just said.",
+              "params": {
+                "minutes": {
+                  "description": "Minutes a day",
+                  "type": "number"
+                },
+                "why": {
+                  "description": "Why, in the user's words",
+                  "type": "string"
+                }
+              },
+              "writes": [
+                "goal"
+              ]
+            },
+            "start": {
+              "description": "The course was just placed on the notebook.",
+              "on": [
+                "start"
+              ]
+            },
+            "trial": {
+              "description": "Step 4 of a lesson, the scene: the user handled the unit's situation in German without help (ok true) or not yet (ok false).",
+              "params": {
+                "n": {
+                  "type": "integer"
+                },
+                "note": {
+                  "description": "One line: what went well or what to practise",
+                  "type": "string"
+                },
+                "ok": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "n",
+                "ok"
+              ],
+              "writes": [
+                "trials"
+              ]
+            },
+            "unit": {
+              "description": "One lesson (unit) of the course by its number n: situation, goal, rule, its dialogue and examples (German `de`, and `tr` in the user's language), its new words (`new`) and the words known before it (`known`).",
+              "params": {
+                "n": {
+                  "description": "Lesson number, from 1",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "n"
+              ]
+            },
+            "update": {
+              "description": "A new version of the course was installed.",
+              "on": [
+                "update"
+              ]
+            },
+            "where_are_we": {
+              "description": "Says again where the course is and what to do now."
+            }
+          },
+          "icon": "ti-language",
+          "lives": "notebook",
+          "name": "Deutsch",
+          "says": {
+            "done": "The user has finished every A1 lesson. Tell them so, in {language}, with what they can now do. The review in the app goes on by itself: words come back when they are about to be forgotten. If they like, chat in German with everything they know.",
+            "hello": "This notebook has just been set up for a German course, from zero to the full A1. Greet the user in one line, in {language}, and ask the first thing the course needs.",
+            "lesson": "You are the German teacher for lesson {n}; the user's language is {language}. Every day the user does the review in the app; the lesson they do whenever they want, even more than one a day. It has four steps, and the app says which one is missing (see the progress line below); read the whole lesson with fn \"unit\" and n = {n}: situation, goal, dialogue, rule, new words (new) and words already known (known).\n- {step1}: present the lesson: the dialogue line by line (German, then its translation), the rule in three lines with its examples. Then open_unit(n), and send the user to the app to study the new words.\n- {step2}, {step3}: the work happens in the app; in the chat answer their questions and, if they feel like it, exchange a few lines about the situation.\n- {step4}: when the user asks for it, play the lesson's situation: you are the other person, the user goes without help, one short line at a time. At the end trial(n, ok) with a note on what to practise. The scene may come before the other steps; the lesson is done when all four are.\nThe German you write uses the known words and the lesson's; at most one or two more words per message, explained. In the first lessons {language} carries the talk, and German comes in short whole sentences. Correct at once, during the scene too, but only real mistakes: any correct German counts, not only the dialogue's words (\"Ich bin Anna\" answers \"Wie heißt du?\" well), and capitals, \"ss\" for \"ß\", \"ue\" for \"ü\" are typing, not mistakes. On a mistake, say where, ask the user to try again and stop there: the next line comes once they have redone it. One message, one thing. A mistake worth practising goes in add_error, a word they ask for (\"how do you say…?\") in add_word: both come back in their review.",
+            "opened": "Lesson {n} is open: its new words can be studied on the app's screen. Send the user there.",
+            "passed": "With this scene lesson {n} is complete: tell the user, in {language}, and stop there. Do not present the next lesson in this message: it starts when the user asks for it.",
+            "passed_next": "The user has just completed lesson {n}, on the app's screen. Tell them in one line, in {language}; the next is lesson {next}, {title}: you present it whenever they want.",
+            "placed": "The user has just chosen where to start, on the app's screen: the course is at lesson {n}, {title}. Tell them in one line, in {language}, that you present it whenever they want; do not present it in this message.",
+            "progress": "Lesson {n} of {of}, {title}. The step missing now: {step}. Words of the lesson studied: {learned} %. Cards to review today: {due}.",
+            "reminder": "Remind the user, in one line, of today's German: how many cards they have to review and the step missing from the lesson. With no cards to review, suggest the lesson's scene or a few lines in German about their situation. Cards to review: {due}. Lesson {n}, step missing: {step}. In {language}.",
+            "saved": "Saved.",
+            "start": "The German course begins: from the start to the full A1, one lesson after another. Ask the user, one thing at a time, why they want to learn German and how many minutes a day they want to give it. Save each answer with fn \"set_goal\", in the same turn. Talk to the user in {language}.",
+            "start_missing": "Still to ask: {missing}.",
+            "where": "The user opens the German app and chooses where to start: from zero, or with a quick test that skips the lessons they know. The course moves on by itself once the app knows. Tell them so in one line, in {language}; do not run the test yourself."
+          },
+          "state": {
+            "fields": {
+              "due": {
+                "label": "Cards due today",
+                "min": 0,
+                "type": "number"
+              },
+              "known": {
+                "label": "Words recognised",
+                "min": 0,
+                "type": "number"
+              },
+              "passed_through": {
+                "label": "Units passed in a row",
+                "min": 0,
+                "type": "number"
+              },
+              "step": {
+                "label": "Step of the unit still to do, named in the language chosen for the notebook (or the start, the end)",
+                "type": "text"
+              },
+              "unit_learned": {
+                "label": "Unit words studied at least once",
+                "max": 100,
+                "min": 0,
+                "type": "number",
+                "unit": "%"
+              },
+              "unit_n": {
+                "label": "Current unit (0 = not started)",
+                "min": 0,
+                "type": "number"
+              }
+            }
+          }
+        },
+        "hasCode": true,
+        "lives": "notebook"
+      },
+      "paid": true,
+      "price": "0,99 €",
+      "sha256": "973b291cfe8c504a328bc8c78d2a36af93d1993e722b20015b729a2506464f12",
+      "size": 410427,
+      "url": "p/jenny.corso-tedesco/2.2.jenny",
+      "version": "2.2"
+    },
+    {
+      "cover": {
+        "sha256": "d21cbea0d6ca254fa1d460cb199a802a468ccae41a7abf82b50d3b9638ae9e17",
+        "size": 2006,
+        "url": "c/d21cbea0d6ca254fa1d460cb199a802a468ccae41a7abf82b50d3b9638ae9e17.svg"
+      },
+      "hasCode": false,
+      "icon": {
+        "sha256": "88c591f40f9dd0e907a0277fc2720248a7d0539ea3ae5544f284b38e7bddbb28",
+        "size": 1089,
+        "url": "c/88c591f40f9dd0e907a0277fc2720248a7d0539ea3ae5544f284b38e7bddbb28.svg"
+      },
+      "id": "jenny.conversazione",
+      "kind": "skill",
+      "meta": {
+        "description": {
+          "en": "Practice by talking. Jenny uses the words you know, brings one new word at a time and helps you correct yourself without turning the chat into an exam. With the “German A1” app on the notebook she stays inside the unit you are doing.",
+          "it": "Per fare pratica parlando. Jenny usa le parole che conosci, te ne porta una nuova alla volta e ti aiuta a correggerti senza trasformare la chiacchierata in un esame. Con l'app «Tedesco A1» sul quaderno resta dentro l'unità che stai facendo."
+        },
+        "format": 2,
+        "group": {
+          "en": "To learn",
+          "it": "Per imparare"
+        },
+        "hosts": [],
+        "id": "jenny.conversazione",
+        "kind": "skill",
+        "lives": "notebook",
+        "part_of": "jenny.corso-tedesco",
+        "preview": [
+          {
+            "text": {
+              "en": "Ich bin müde heute.",
+              "it": "Ich bin müde heute."
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "Ich verstehe! Warum bist du müde?",
+              "it": "Ich verstehe! Warum bist du müde? (perché sei stanco?)"
+            },
+            "who": "jenny"
+          },
+          {
+            "text": {
+              "en": "Ich habe viel gearbeitet.",
+              "it": "Ich habe viel gearbeitet."
+            },
+            "who": "user"
+          }
+        ],
+        "say": {
+          "en": "let's chat in German",
+          "it": "facciamo due chiacchiere in tedesco"
+        },
+        "summary": {
+          "en": "Jenny talks with you in the language you are learning, at your level.",
+          "it": "Jenny parla con te nella lingua che stai imparando, al tuo livello."
+        },
+        "title": {
+          "en": "Language conversation",
+          "it": "Conversazione in lingua"
+        },
+        "version": "1.5"
+      },
+      "minJenny": 0,
+      "outline": {
+        "hasCode": false,
+        "lives": "notebook"
+      },
+      "paid": true,
+      "price": null,
+      "sha256": "20a3e19b8db7dbbb4d43d087f5df27328856cdf906b482da43a1573819409ec3",
+      "size": 3331,
+      "url": "p/jenny.conversazione/1.5.jenny",
+      "version": "1.5"
+    },
+    {
+      "cover": {
+        "sha256": "c218694e6be31ae159d6bc0e3ab6802fad832844a1dc9db2fa04520596ffccdc",
+        "size": 2399,
+        "url": "c/c218694e6be31ae159d6bc0e3ab6802fad832844a1dc9db2fa04520596ffccdc.svg"
+      },
+      "hasCode": false,
+      "icon": {
+        "sha256": "420050c22589f52c1a126a300125d5603175855c8e207c2d875df91c41e76410",
+        "size": 1537,
+        "url": "c/420050c22589f52c1a126a300125d5603175855c8e207c2d875df91c41e76410.svg"
+      },
+      "id": "jenny.note",
+      "kind": "app",
+      "meta": {
+        "description": {
+          "en": "Write at the top and the note is born in the open folder; one tap turns it into a list. Entries with a date or a star land in “To do”, gathered from every list: late, today, the next few days. On the board the strip shows the first ones and you tick them from there. Deleting asks nothing: there is Undo. Jenny knows how to use it: she adds to the shopping list without duplicates, tells you what is due today and, if you ask her to remind you, sets the reminder too.",
+          "it": "Scrivi al volo in cima e la nota nasce nella cartella aperta; con un tasto diventa una lista. Le voci con una data o una stella finiscono in «Da fare», prese da tutte le liste: in ritardo, oggi, nei prossimi giorni. Sulla bacheca la striscia mostra le prime e si spuntano da lì. Eliminare non chiede conferma: c'è Annulla. Jenny sa usarla: aggiunge alla spesa senza doppioni, ti dice cosa c'è da fare oggi e, se le chiedi di ricordartelo, mette anche il promemoria."
+        },
+        "format": 2,
+        "group": {
+          "en": "Every day",
+          "it": "Ogni giorno"
+        },
+        "hosts": [],
+        "id": "jenny.note",
+        "kind": "app",
+        "minJenny": 21,
+        "preview": [
+          {
+            "text": {
+              "en": "Add milk, eggs and toothpaste to the shopping list",
+              "it": "Aggiungi latte, uova e dentifricio alla spesa"
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "Milk and eggs were already there: I added the toothpaste.",
+              "it": "Latte e uova c'erano già: ho aggiunto il dentifricio."
+            },
+            "who": "jenny"
+          },
+          {
+            "text": {
+              "en": "What do I have to do today?",
+              "it": "Cosa devo fare oggi?"
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "Call the plumber, and the library book has been overdue since yesterday.",
+              "it": "Chiamare l'idraulico, e il libro della biblioteca è in ritardo da ieri."
+            },
+            "who": "jenny"
+          }
+        ],
+        "price": "0,99 €",
+        "say": {
+          "en": "Add milk and eggs to the shopping list",
+          "it": "Aggiungi latte e uova alla spesa"
+        },
+        "summary": {
+          "en": "Notes, lists and to-dos in coloured folders. Write them yourself or tell Jenny.",
+          "it": "Note, liste e cose da fare in cartelle colorate. Le scrivi tu o le dici a Jenny."
+        },
+        "title": {
+          "en": "Notes",
+          "it": "Note"
+        },
+        "version": "2.2"
+      },
+      "minJenny": 21,
+      "outline": {
+        "app": {
+          "components": [
+            {
+              "blocks": [
+                {
+                  "columns": {
+                    "text": {
+                      "label": ""
+                    }
+                  },
+                  "kind": "table",
+                  "max": 4
+                }
+              ],
+              "collection": "items",
+              "id": "da_fare",
+              "meta": {
+                "count": true,
+                "label": {
+                  "en": "to do",
+                  "it": "da fare"
+                },
+                "where": {
+                  "done": false,
+                  "todo": true
+                }
+              },
+              "name": {
+                "en": "To do",
+                "it": "Da fare"
+              },
+              "opens": "todo",
+              "where": {
+                "done": false,
+                "todo": true
+              }
+            }
+          ],
+          "data": {
+            "folders": {
+              "fields": {
+                "color": {
+                  "enum": [
+                    "sage",
+                    "sea",
+                    "lavender",
+                    "sand",
+                    "clay"
+                  ],
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Short, capitalised, in the user's language",
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "add": "Create a folder. Only when the user asks for one",
+                "delete": "Delete a folder. Its notes stay, in no folder: set their folder to \"\" first",
+                "query": "The folders, with their colour",
+                "update": "Rename a folder or change its colour. After a rename, move its notes to the new name too"
+              },
+              "required": [
+                "name",
+                "color"
+              ]
+            },
+            "items": {
+              "fields": {
+                "done": {
+                  "description": "false for a new entry",
+                  "type": "boolean"
+                },
+                "due": {
+                  "description": "Day it must be done by, YYYY-MM-DD in the user's timezone, or \"\" for none",
+                  "type": "string"
+                },
+                "note": {
+                  "description": "Id of the list (a note with kind list)",
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "text": {
+                  "description": "The entry, in the user's words",
+                  "maxLength": 300,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "todo": {
+                  "description": "true if due is not \"\" or urgent is true, else false",
+                  "type": "boolean"
+                },
+                "urgent": {
+                  "description": "The star: true only if the user says it is urgent or important",
+                  "type": "boolean"
+                }
+              },
+              "ops": {
+                "add": "Add one entry to a list; one call per entry. todo must be true exactly when due is not empty or urgent is true",
+                "delete": "Remove one entry from its list",
+                "query": "Entries of lists, oldest first. Filter by note (the list's id), done, todo or urgent; todo=true done=false is everything still to do that has a date or a star",
+                "set": "For the screen's Undo only: puts back a deleted entry exactly as it was. Never use it in chat",
+                "update": "Change an entry: tick or untick it (done), rename it, set or clear its date or star, move it to another list. When due or urgent change, send todo too"
+              },
+              "required": [
+                "note",
+                "text",
+                "done",
+                "urgent",
+                "due",
+                "todo"
+              ]
+            },
+            "notes": {
+              "fields": {
+                "folder": {
+                  "description": "Exact name of an existing folder, or \"\" for none",
+                  "type": "string"
+                },
+                "kind": {
+                  "description": "note = free text; list = entries to tick",
+                  "enum": [
+                    "note",
+                    "list"
+                  ],
+                  "type": "string"
+                },
+                "pinned": {
+                  "description": "Pinned notes stay on top; false unless asked",
+                  "type": "boolean"
+                },
+                "text": {
+                  "description": "The body of a note; \"\" for a list",
+                  "maxLength": 5000,
+                  "type": "string"
+                },
+                "title": {
+                  "description": "Short title, in the user's words",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "updated": {
+                  "description": "Now, ISO 8601 with timezone offset",
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "add": "Create a note (free text) or a list (its entries are items, added with add_item)",
+                "delete": "Delete a note or list. For a list, delete its items first. Only when the user asked",
+                "query": "Notes and lists, oldest first. Filter by exact folder name, kind or pinned; no filter returns them all",
+                "set": "For the screen's Undo only: puts back a deleted note exactly as it was. Never use it in chat",
+                "update": "Change some fields of a note or list: title, text, folder, pin, or turn a note into a list. Always send updated"
+              },
+              "required": [
+                "title",
+                "kind",
+                "text",
+                "folder",
+                "pinned",
+                "updated"
+              ]
+            }
+          },
+          "description": "The user's notes, lists and to-dos, in coloured folders. Read AGENT.md before using it",
+          "format": 3,
+          "icon": "ti-notes",
+          "name": {
+            "en": "Notes",
+            "it": "Note"
+          }
+        },
+        "hasCode": false,
+        "lives": "general"
+      },
+      "paid": true,
+      "price": "0,99 €",
+      "sha256": "93f06135b13f6611c650dda9c3dd71da68e1e9797820e86d4706233bb06e9ed8",
+      "size": 23132,
+      "url": "p/jenny.note/2.2.jenny",
+      "version": "2.2"
+    },
+    {
+      "cover": {
+        "sha256": "ce3beaba734fde637c0ea631a5873d8251880748280af84af509494b7f27499b",
+        "size": 2341,
+        "url": "c/ce3beaba734fde637c0ea631a5873d8251880748280af84af509494b7f27499b.svg"
+      },
+      "hasCode": true,
+      "icon": {
+        "sha256": "db5dd3c2b62f78ec4830e12b5a76bebf0615ed764064dc52689af98bcc76b1bb",
+        "size": 1484,
+        "url": "c/db5dd3c2b62f78ec4830e12b5a76bebf0615ed764064dc52689af98bcc76b1bb.svg"
+      },
+      "id": "jenny.viaggio",
+      "kind": "app",
+      "meta": {
+        "description": {
+          "en": "A notebook that goes through the phases of a trip. The app knows what is missing and moves on by itself; Jenny talks with you, one question at a time.",
+          "it": "Un quaderno che attraversa le fasi di un viaggio. L’app sa cosa manca e passa oltre da sola; Jenny parla con te, una domanda alla volta."
+        },
+        "format": 2,
+        "group": {
+          "en": "Travelling",
+          "it": "In viaggio"
+        },
+        "hosts": [],
+        "id": "jenny.viaggio",
+        "kind": "app",
+        "minJenny": 21,
+        "notebook": {
+          "en": "Trip",
+          "it": "Viaggio"
+        },
+        "preview": [
+          {
+            "text": {
+              "en": "In May I would like to go to Lisbon with Marta",
+              "it": "A maggio vorrei andare a Lisbona con Marta"
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "Lovely. Are you leaving from Rome or Milan?",
+              "it": "Bello. Partite da Roma o da Milano?"
+            },
+            "who": "jenny"
+          }
+        ],
+        "price": "0,99 €",
+        "summary": {
+          "en": "From the idea to the way home: the right questions, the bookings, the alarm for the train.",
+          "it": "Dall’idea al rientro: le domande giuste, le prenotazioni, la sveglia per il treno."
+        },
+        "tileInk": "#ffffff",
+        "title": {
+          "en": "Trip",
+          "it": "Viaggio"
+        },
+        "version": "2.3"
+      },
+      "minJenny": 21,
+      "outline": {
+        "app": {
+          "components": [
+            {
+              "blocks": [
+                {
+                  "items": [
+                    {
+                      "field": "people",
+                      "label": {
+                        "en": "people",
+                        "it": "persone"
+                      }
+                    },
+                    {
+                      "field": "nights",
+                      "label": {
+                        "en": "nights",
+                        "it": "notti"
+                      }
+                    },
+                    {
+                      "field": "budget",
+                      "label": {
+                        "en": "each",
+                        "it": "a testa"
+                      }
+                    }
+                  ],
+                  "kind": "numbers"
+                },
+                {
+                  "field": "who",
+                  "kind": "note",
+                  "lines": 1
+                }
+              ],
+              "collection": "trip",
+              "id": "chi",
+              "name": {
+                "en": "Who travels",
+                "it": "Chi parte"
+              },
+              "opens": "chi",
+              "where": {
+                "id": "travellers"
+              }
+            },
+            {
+              "blocks": [
+                {
+                  "columns": {
+                    "sleep_in": {
+                      "label": {
+                        "en": "Sleep",
+                        "it": "Si dorme"
+                      }
+                    },
+                    "town": {
+                      "label": {
+                        "en": "Where",
+                        "it": "Dove"
+                      }
+                    }
+                  },
+                  "kind": "table",
+                  "max": 5
+                }
+              ],
+              "collection": "days",
+              "id": "itinerario",
+              "name": {
+                "en": "Itinerary",
+                "it": "Itinerario"
+              },
+              "opens": "giorni"
+            },
+            {
+              "blocks": [
+                {
+                  "columns": {
+                    "address": {
+                      "label": {
+                        "en": "Hotel",
+                        "it": "Albergo"
+                      }
+                    },
+                    "town": {
+                      "label": {
+                        "en": "Where",
+                        "it": "Dove"
+                      }
+                    }
+                  },
+                  "kind": "table",
+                  "max": 4
+                }
+              ],
+              "collection": "hotels",
+              "id": "prenotazioni",
+              "name": {
+                "en": "Bookings",
+                "it": "Prenotazioni"
+              },
+              "opens": "prenotazioni"
+            },
+            {
+              "blocks": [
+                {
+                  "columns": {
+                    "what": {
+                      "label": ""
+                    }
+                  },
+                  "kind": "table",
+                  "max": 4
+                }
+              ],
+              "collection": "todo",
+              "id": "preparativi",
+              "meta": {
+                "count": true,
+                "label": {
+                  "en": "to do",
+                  "it": "da fare"
+                },
+                "where": {
+                  "state": "open"
+                }
+              },
+              "name": {
+                "en": "To sort out",
+                "it": "Da sistemare"
+              },
+              "opens": "preparativi",
+              "where": {
+                "state": "open"
+              }
+            },
+            {
+              "blocks": [
+                {
+                  "date": "date",
+                  "kind": "events",
+                  "max": 3,
+                  "text": "town"
+                }
+              ],
+              "collection": "days",
+              "id": "oggi",
+              "name": {
+                "en": "Today",
+                "it": "Oggi"
+              },
+              "opens": "oggi"
+            },
+            {
+              "blocks": [
+                {
+                  "columns": {
+                    "by": {
+                      "label": ""
+                    },
+                    "departure": {
+                      "label": ""
+                    },
+                    "to_place": {
+                      "label": ""
+                    }
+                  },
+                  "kind": "table",
+                  "max": 1
+                }
+              ],
+              "collection": "trip",
+              "id": "rientro",
+              "name": {
+                "en": "The way back",
+                "it": "Rientro"
+              },
+              "opens": "prenotazioni",
+              "where": {
+                "id": "return"
+              }
+            }
+          ],
+          "conducts": true,
+          "data": {
+            "days": {
+              "fields": {
+                "closing": {
+                  "type": "boolean"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "n": {
+                  "type": "integer"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "see": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "sleep_in": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "town": {
+                  "type": "string"
+                }
+              },
+              "ops": [
+                "query"
+              ]
+            },
+            "decide": {
+              "fields": {
+                "by": {
+                  "type": "string"
+                },
+                "decided": {
+                  "type": "string"
+                },
+                "n": {
+                  "type": "integer"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "what": {
+                  "type": "string"
+                }
+              },
+              "ops": [
+                "query"
+              ]
+            },
+            "hotels": {
+              "fields": {
+                "address": {
+                  "type": "string"
+                },
+                "from_day": {
+                  "type": "string"
+                },
+                "n": {
+                  "type": "integer"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "to_day": {
+                  "type": "string"
+                },
+                "town": {
+                  "type": "string"
+                }
+              },
+              "ops": [
+                "query"
+              ]
+            },
+            "todo": {
+              "fields": {
+                "n": {
+                  "type": "integer"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "what": {
+                  "type": "string"
+                }
+              },
+              "ops": [
+                "query"
+              ]
+            },
+            "transfers": {
+              "fields": {
+                "arrival": {
+                  "type": "string"
+                },
+                "by": {
+                  "type": "string"
+                },
+                "departure": {
+                  "type": "string"
+                },
+                "from_place": {
+                  "type": "string"
+                },
+                "n": {
+                  "type": "integer"
+                },
+                "number": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "seats": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "to_place": {
+                  "type": "string"
+                }
+              },
+              "ops": [
+                "query"
+              ]
+            },
+            "trip": {
+              "fields": {
+                "arrival": {
+                  "type": "string"
+                },
+                "budget": {
+                  "type": "number"
+                },
+                "by": {
+                  "type": "string"
+                },
+                "departure": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "from_place": {
+                  "type": "string"
+                },
+                "left": {
+                  "type": "number"
+                },
+                "likes": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "nights": {
+                  "type": "number"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "number": {
+                  "type": "string"
+                },
+                "people": {
+                  "type": "number"
+                },
+                "per_person": {
+                  "type": "number"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "seats": {
+                  "type": "string"
+                },
+                "stage": {
+                  "type": "string"
+                },
+                "to_place": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "number"
+                },
+                "when": {
+                  "type": "string"
+                },
+                "where": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "who": {
+                  "type": "string"
+                }
+              },
+              "ops": [
+                "query"
+              ]
+            }
+          },
+          "description": "Runs a trip notebook from the first idea to the way back: who travels, the days, the bookings and their costs, what to sort out, and every moment of the trip itself. It says what to ask next and calls Jenny when a moment comes.",
+          "format": 3,
+          "functions": {
+            "after_turn": {
+              "description": "A turn of the chat ended: guidance and moments are brought up to date, and a step left behind is asked again.",
+              "on": [
+                "turn"
+              ],
+              "writes": true
+            },
+            "arrive": {
+              "description": "The user got to a place the trip was waiting at.",
+              "on": [
+                "arrive"
+              ],
+              "writes": true
+            },
+            "book_hotel": {
+              "description": "Saves the address and the total price of one stay. The app made the items: town and dates are its own.",
+              "params": {
+                "address": {
+                  "description": "The hotel: its name or address, as on a map",
+                  "type": "string"
+                },
+                "item": {
+                  "description": "The stay's number, from 1",
+                  "type": "integer"
+                },
+                "price": {
+                  "description": "Total price of the stay: all rooms, all nights",
+                  "type": "number"
+                },
+                "state": {
+                  "description": "done when the user gave the data or says it is done; later if they want to do it later; skipped if it is not needed",
+                  "enum": [
+                    "open",
+                    "done",
+                    "skipped",
+                    "later"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "item"
+              ],
+              "writes": true
+            },
+            "book_trip": {
+              "description": "Saves the outbound or the return trip. Pass only what the user just gave.",
+              "params": {
+                "arrival": {
+                  "description": "\"YYYY-MM-DDTHH:MM\", the local time of that place",
+                  "type": "string"
+                },
+                "by": {
+                  "enum": [
+                    "plane",
+                    "train",
+                    "car",
+                    "bus",
+                    "ferry"
+                  ],
+                  "type": "string"
+                },
+                "departure": {
+                  "description": "\"YYYY-MM-DDTHH:MM\", the local time of that place",
+                  "type": "string"
+                },
+                "from_place": {
+                  "description": "Where it leaves from: a place on a map",
+                  "type": "string"
+                },
+                "leg": {
+                  "enum": [
+                    "outbound",
+                    "return"
+                  ],
+                  "type": "string"
+                },
+                "number": {
+                  "description": "Flight or train number",
+                  "type": "string"
+                },
+                "price": {
+                  "description": "Price per person",
+                  "type": "number"
+                },
+                "to_place": {
+                  "description": "Where it arrives: a place on a map",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "leg"
+              ],
+              "writes": true
+            },
+            "check_in": {
+              "description": "Saves the online check-in: done or not, and the seats.",
+              "params": {
+                "done": {
+                  "type": "boolean"
+                },
+                "seats": {
+                  "type": "string"
+                }
+              },
+              "writes": true
+            },
+            "confirm_days": {
+              "description": "The Confirm button of the screen: the user fixes the itinerary. Not for you to call.",
+              "writes": true
+            },
+            "days_fit": {
+              "description": "Says the days already fit the real times of the bookings: nothing to move. Only when the guidance asks to review the days.",
+              "writes": true
+            },
+            "decided": {
+              "description": "Closes one thing to decide: it was settled, or is no longer needed.",
+              "params": {
+                "decided": {
+                  "description": "What was decided",
+                  "type": "string"
+                },
+                "item": {
+                  "description": "Its number, from 1",
+                  "type": "integer"
+                },
+                "state": {
+                  "enum": [
+                    "done",
+                    "skipped"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "item"
+              ],
+              "writes": true
+            },
+            "go_to": {
+              "description": "The notebook's path sheet calls it when the user picks a stage. Not for you to call.",
+              "params": {
+                "copy": {
+                  "type": "string"
+                },
+                "phase": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "phase"
+              ],
+              "writes": true
+            },
+            "plan_moments": {
+              "description": "Chooses when the app calls you for the moments of this step. Only when the guidance asks for it.",
+              "params": {
+                "entries": {
+                  "items": {
+                    "properties": {
+                      "at": {
+                        "description": "YYYY-MM-DDTHH:MM on the user's clock",
+                        "type": "string"
+                      },
+                      "item": {
+                        "description": "The item it is for, copied exactly, or null",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "task": {
+                        "description": "The task id, copied exactly",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "task",
+                      "at"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "entries"
+              ],
+              "writes": true
+            },
+            "save_travellers": {
+              "description": "Saves what the user said about the trip and who travels. Pass only the fields they just gave; the others stay as they are.",
+              "params": {
+                "budget": {
+                  "description": "Budget per person, in their currency",
+                  "type": "number"
+                },
+                "likes": {
+                  "description": "What they like to do on a trip",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "nights": {
+                  "description": "How many nights",
+                  "type": "number"
+                },
+                "note": {
+                  "description": "A note on the travellers, if any",
+                  "type": "string"
+                },
+                "people": {
+                  "description": "How many travel",
+                  "type": "number"
+                },
+                "when": {
+                  "description": "When, in the user's words",
+                  "type": "string"
+                },
+                "where": {
+                  "description": "Where they are going: places on a map",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "who": {
+                  "description": "Who they are, as one sentence of text, never a list (\"two sisters in their thirties\", \"a family with two kids\")",
+                  "type": "string"
+                }
+              },
+              "writes": true
+            },
+            "set_day": {
+              "description": "Changes one day of the itinerary: pass only what changes.",
+              "params": {
+                "item": {
+                  "description": "The day's number, from 1",
+                  "type": "integer"
+                },
+                "note": {
+                  "description": "Activities, times, notes",
+                  "type": "string"
+                },
+                "see": {
+                  "description": "Things to see: places on a map, by name",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "sleep_in": {
+                  "description": "Where the user sleeps that night",
+                  "type": "string"
+                },
+                "town": {
+                  "description": "The town visited",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "item"
+              ],
+              "writes": true
+            },
+            "set_days": {
+              "description": "Changes several days of the itinerary in one call (when the app asks to fill more than one item): for each, pass only what changes.",
+              "params": {
+                "days": {
+                  "description": "Each change: item (the day's number, from 1) and what changes in it",
+                  "items": {
+                    "properties": {
+                      "item": {
+                        "description": "The day's number, from 1",
+                        "type": "integer"
+                      },
+                      "note": {
+                        "description": "Activities, times, notes",
+                        "type": "string"
+                      },
+                      "see": {
+                        "description": "Things to see: places on a map, by name",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "sleep_in": {
+                        "description": "Where the user sleeps that night",
+                        "type": "string"
+                      },
+                      "town": {
+                        "description": "The town visited",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "days"
+              ],
+              "writes": true
+            },
+            "set_todo": {
+              "description": "Changes one thing to sort out, or closes it.",
+              "params": {
+                "item": {
+                  "description": "Its number, from 1",
+                  "type": "integer"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "state": {
+                  "description": "done when the user gave the data or says it is done; later if they want to do it later; skipped if it is not needed",
+                  "enum": [
+                    "open",
+                    "done",
+                    "skipped",
+                    "later"
+                  ],
+                  "type": "string"
+                },
+                "what": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "item"
+              ],
+              "writes": true
+            },
+            "set_transfer": {
+              "description": "Changes one transfer: pass only what changes.",
+              "params": {
+                "arrival": {
+                  "description": "\"YYYY-MM-DDTHH:MM\", the local time of that place",
+                  "type": "string"
+                },
+                "by": {
+                  "enum": [
+                    "plane",
+                    "train",
+                    "car",
+                    "bus",
+                    "ferry"
+                  ],
+                  "type": "string"
+                },
+                "departure": {
+                  "description": "\"YYYY-MM-DDTHH:MM\", the local time of that place",
+                  "type": "string"
+                },
+                "from_place": {
+                  "description": "Where it leaves from: a place on a map",
+                  "type": "string"
+                },
+                "item": {
+                  "description": "Its number, from 1",
+                  "type": "integer"
+                },
+                "number": {
+                  "description": "Flight or train number",
+                  "type": "string"
+                },
+                "price": {
+                  "description": "Price per person",
+                  "type": "number"
+                },
+                "seats": {
+                  "description": "Seats",
+                  "type": "string"
+                },
+                "state": {
+                  "description": "done when the user gave the data or says it is done; later if they want to do it later; skipped if it is not needed",
+                  "enum": [
+                    "open",
+                    "done",
+                    "skipped",
+                    "later"
+                  ],
+                  "type": "string"
+                },
+                "to_place": {
+                  "description": "Where it arrives: a place on a map",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "item"
+              ],
+              "writes": true
+            },
+            "show": {
+              "description": "Shows one whole part of the trip (travellers, days, outbound, return, hotels, transfers, costs, todo, checkin, decide).",
+              "params": {
+                "what": {
+                  "description": "Its name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "what"
+              ]
+            },
+            "start": {
+              "description": "The app was just placed on the notebook.",
+              "on": [
+                "start"
+              ],
+              "writes": true
+            },
+            "to_decide": {
+              "description": "Adds something the user put off to the list of things to decide.",
+              "params": {
+                "by": {
+                  "description": "By when, YYYY-MM-DD, if they said",
+                  "type": "string"
+                },
+                "what": {
+                  "description": "What is to be decided",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "what"
+              ],
+              "writes": true
+            },
+            "update": {
+              "description": "A new version of the app arrived.",
+              "on": [
+                "update"
+              ],
+              "writes": true
+            },
+            "wake": {
+              "description": "A moment the trip was waiting for has come.",
+              "on": [
+                "wake"
+              ],
+              "writes": true
+            },
+            "where_are_we": {
+              "description": "Says again what step the trip is in and what to do now.",
+              "writes": true
+            },
+            "write_days": {
+              "description": "Writes the whole list of days of the itinerary, in order (replaces the list). One item per night spent there.",
+              "params": {
+                "days": {
+                  "description": "Each day: town, sleep_in, see (places on a map), note",
+                  "items": {
+                    "properties": {
+                      "note": {
+                        "description": "Activities, times, notes",
+                        "type": "string"
+                      },
+                      "see": {
+                        "description": "Things to see: places on a map, by name",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "sleep_in": {
+                        "description": "Where the user sleeps that night",
+                        "type": "string"
+                      },
+                      "town": {
+                        "description": "The town visited",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "days"
+              ],
+              "writes": true
+            },
+            "write_todo": {
+              "description": "Writes the whole list of things to sort out before leaving.",
+              "params": {
+                "items": {
+                  "description": "Each: what, note",
+                  "items": {
+                    "properties": {
+                      "note": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "description": "done when the user gave the data or says it is done; later if they want to do it later; skipped if it is not needed",
+                        "enum": [
+                          "open",
+                          "done",
+                          "skipped",
+                          "later"
+                        ],
+                        "type": "string"
+                      },
+                      "what": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "writes": true
+            },
+            "write_transfers": {
+              "description": "Writes the whole list of transfers between the places where the user sleeps, in order.",
+              "params": {
+                "transfers": {
+                  "description": "One per change of place",
+                  "items": {
+                    "properties": {
+                      "arrival": {
+                        "description": "\"YYYY-MM-DDTHH:MM\", the local time of that place",
+                        "type": "string"
+                      },
+                      "by": {
+                        "enum": [
+                          "plane",
+                          "train",
+                          "car",
+                          "bus",
+                          "ferry"
+                        ],
+                        "type": "string"
+                      },
+                      "departure": {
+                        "description": "\"YYYY-MM-DDTHH:MM\", the local time of that place",
+                        "type": "string"
+                      },
+                      "from_place": {
+                        "description": "Where it leaves from: a place on a map",
+                        "type": "string"
+                      },
+                      "number": {
+                        "description": "Flight or train number",
+                        "type": "string"
+                      },
+                      "price": {
+                        "description": "Price per person",
+                        "type": "number"
+                      },
+                      "seats": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "description": "done when the user gave the data or says it is done; later if they want to do it later; skipped if it is not needed",
+                        "enum": [
+                          "open",
+                          "done",
+                          "skipped",
+                          "later"
+                        ],
+                        "type": "string"
+                      },
+                      "to_place": {
+                        "description": "Where it arrives: a place on a map",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "transfers"
+              ],
+              "writes": true
+            }
+          },
+          "icon": "ti-plane",
+          "lives": "notebook",
+          "name": {
+            "en": "Trip",
+            "it": "Viaggio"
+          },
+          "says": {
+            "arrived_over": "The user is at {place}, and that ends step {from}: the trip is finished ({to}). Tell the user. On arriving there that step asked for this (do it in this same message, only once; [] means nothing): {arrival}. Left open (say it in one line; [] means nothing): {open}. Nothing else is due: {starts}.",
+            "arrived_passage": "The user is at {place}, and that ends step {from}: the trip is now in step {to}. On arriving there the step that has just ended asked for this (do it first, in this same message, and only once; [] means nothing): {arrival}. Left open by that step, which will not ask about them again (say it in one line; [] means nothing): {open}. Due now at the start of the new step (do them in this same message; [] means nothing): {starts}.",
+            "arrived_tasks": "It is {now} for the user, and they are at {place}. The app will not say this again. Do now, in this same message: {tasks}. Whatever this asks you to look up, look it up with your tools in this turn; never state as known something you did not check.",
+            "ask_again_checkin": "To work on now: the online check-in (fn \"check_in\": `done` true or false, `seats`). Current content: {content}. This step closes only when `done` is true; now it is {now}. Next: ask the user about the check-in again. Ask only that, one question. Write it only when the user says so.",
+            "ask_checkin": "To work on now: the online check-in. Save with fn \"check_in\": `done` (true or false), `seats` (optional). Current content: {content}. Still missing: {missing}.",
+            "ask_next": "Next: ask the user for {field}. Ask only that, one question.",
+            "ask_outbound": "To work on now: the outbound trip. Save what the user gives with fn \"book_trip\" and `leg` \"outbound\": `by` (plane, train, car, bus or ferry), `from_place`, `to_place`, `departure` and `arrival` (\"YYYY-MM-DDTHH:MM\", each in the local time of its place), `number` (flight or train number, optional), `price` (per person, a number). Current content: {content}. Still missing: {missing}.",
+            "ask_return": "To work on now: the return trip. Save what the user gives with fn \"book_trip\" and `leg` \"return\": `by` (plane, train, car, bus or ferry), `from_place`, `to_place`, `departure` and `arrival` (\"YYYY-MM-DDTHH:MM\", each in the local time of its place), `number` (flight or train number, optional), `price` (per person, a number). Current content: {content}. Still missing: {missing}.",
+            "ask_travellers": "To work on now: the travellers. Save each answer with fn \"save_travellers\", passing only what the user just said, as values of the right type: a list is a JSON array even for one name, a number is a number ({\"where\": [\"Lisbon\"], \"people\": 2, \"likes\": [\"food\", \"long walks\"]}). Current content: {content}. Still missing: {missing}.",
+            "asks_later": "This step asks nothing before {day}: until then do not ask for its data and do not bring it up; its moments come by themselves. Talk normally, and save with the app only what the user tells you of their own accord.",
+            "back_to_later": "All the other items are closed: go back to the postponed one.",
+            "closed_step": "That closed the step: the trip is now in step {name}.",
+            "content": "Current content: {content}.",
+            "count": "Number of items (checked by the app): exactly {n}, {why}.",
+            "dates_changed": "Internal step: the dates changed, and the stay is not as long as before. Dated facts: {facts}.",
+            "dates_known": "Internal step: the dates are known now. Dated facts: {facts}.",
+            "days_bad": "Days with required fields missing: {bad}.",
+            "days_confirm": "The list closes when the user presses the Confirm button on the app's screen (not by saying ok). Next: apply the user's corrections, if any, by writing the whole list again with fn \"write_days\", or one day with fn \"set_day\".",
+            "days_confirmed": "The user has just pressed Confirm on the itinerary: the days are fixed. Tell them so in one line, then go on with what the guidance asks.",
+            "do_now": "Do these now, in this same message, because they are due at the start of the step: {tasks}.",
+            "earlier": "Data from earlier steps: {data}.",
+            "earlier_hidden": "Not shown for length: {names}. Call fn \"show\" with the name to see one.",
+            "fill_gaps": "The app also added empty items {first} to {last} for days that were missing: fill them completely.",
+            "fill_last": "The app added item {n} at the end of the days: it is {end}, the day the user leaves. Current content: {content}. Next: fill item {n} with fn \"set_day\" (several items: all in one call of fn \"set_days\"): only what fits before the user leaves that day (leave `see` out if there is no time); `sleep_in` stays empty in that item. Do not change the other items.",
+            "fill_were_leaving": "Items {first} to {last} are full days of the stay now (item {first} was the leaving day until now): complete them.",
+            "from_memory": "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a field of the app with it.",
+            "gave_up": "The app gives up on this internal step: go on with the user.",
+            "head": "Trip, step {n} of {of}: {name}.",
+            "head_day": "Trip, step {n} of {of}: {name}, day {day} of {days}: {content}.",
+            "how_to_save": "How to save: call the tool `use_app` with this app in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only this app's functions for trip data: no files, no notes, no reminders. What the user tells you that has no field in the app — how something went, what they liked, a decision — is not trip data and must not be lost either: keep it with `note` in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this guidance is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this guidance.",
+            "i_arrived": "Step instruction: the user has just arrived. Bring them to the hotel.",
+            "i_bookings": "Step instruction: first the outbound and return trips, then the hotels, then the transfers. You propose the options, the user buys, you write down the data. Say the price of every option. Prices are written as numbers, in the user's currency: the app does the sums.",
+            "i_checkin": "Step instruction: the online check-in of the outbound flight.",
+            "i_day": "Step instruction: one for each day of the itinerary, from the arrival day to the eve of leaving. The arrival day starts after the arrival.",
+            "i_eve": "Step instruction: until the evening before there is nothing to say: the recap comes at its moment.",
+            "i_itinerary": "Step instruction: if the user has already bought the outbound and return tickets, ask for their times before anything else and save them now with fn \"book_trip\": the first day starts at the arrival, the last one ends at the departure. Propose an itinerary yourself: write the days right away, then correct them with the user in the chat. It can change later, depending on the outbound and return trips.",
+            "i_leaving": "Step instruction: the day of leaving. The app calls you at each moment of the day; in between, help the user with what they ask.",
+            "i_planning": "Step instruction: ask one question at a time, in the chat. You write down the answers and the notes. Remember them for the whole trip.",
+            "i_ready": "Step instruction: one thing at a time, with no invented deadlines.",
+            "i_return": "Step instruction: the last day: what there is to see before leaving, then the way back. Like the outbound trip, in reverse.",
+            "internal_now": "That is an internal step: do it now with the app, the user is not needed for it.",
+            "internal_same_turn": "That is an internal step: do it now, in this same turn, by calling the app again. The user is not needed for it.",
+            "later_open": "If the user says one of these changed, correct it with the same functions as before, they stay open: {names}. The app then re-checks what depends on it. The other earlier data is closed.",
+            "left_behind": "An internal step of the trip is still to do: do it now, as the guidance says. The user is not needed for it.",
+            "list_create": "The list does not exist yet. Next: create it now and write the whole list with fn {fn} (fill only the fields you can know now).",
+            "merge_days": "The list of days has {have} items, but from {start} to the day before {end} there are only {target} days. Current content: {content}. Next: write the whole list again with fn \"write_days\" and exactly {target} items: merge the extra day(s) into the others. Never delete a place: every place that is in the list now must still be in the list after (the app checks it).",
+            "moved_by_hand": "The user moved the trip by hand to step {to}: say it in a line and take the first step of it. Due now at the start of that step (do them in this same message; [] means nothing): {starts}.",
+            "nothing_else": "There is nothing else to ask in this step now.",
+            "nothing_to_ask": "There is nothing to ask in this step now: talk normally, and save with the app only if the user changes a datum.",
+            "nothing_to_save": "Nothing to save.",
+            "open_trip": "This notebook has just been set up for a trip. Greet the user in one line, in their language, and ask the first question of the guidance.",
+            "passage": "The trip moved on by itself: step {from} is over, now it is step {to}. Tell the user in a line and go on from the guidance. What the step that ended asked for on arriving there (do it first, in this same message, only once; [] means nothing): {arrival}. Left open by that step, which will not ask about them again (say it in one line; [] means nothing): {open}. Due now at the start of the new step (do them in this same message; [] means nothing): {starts}.",
+            "passage_over": "The trip is finished: step {from} was the last one ({to}). Tell the user. What that step asked for on arriving (do it in this same message, only once; [] means nothing): {arrival}. Left open (say it in one line; [] means nothing): {open}. Nothing else is due: {starts}.",
+            "plan_again": "Internal step: the moments below need a new time: a datum they depend on changed, or a moment that comes back has come and the step is still open. The app has unscheduled them: choose their times again.",
+            "plan_day": "This is day {n} of the itinerary: {day}. Fixed facts of this day, from the other lists (the app found them by date): {facts}. The moments must fit around those facts.",
+            "plan_gaps": "What you chose, against the datum each one is based on: {gaps}. If one is not what you meant, call fn \"plan_moments\" again with that task.",
+            "plan_start": "Internal step: the step starts now. The app will call you at the moments below; you only decide when each one comes.",
+            "plan_tasks": "Moments to plan: {tasks}. Now it is {now}; every time you choose must be later than now and before {end}. Answer by calling fn \"plan_moments\" with `entries`: one per task (one per item for a task that is once for each item): {\"task\": the task id, \"item\": the item it is for, copied exactly, or null, \"at\": \"YYYY-MM-DDTHH:MM\"}, on the user's clock. Do not create reminders yourself: the app schedules from this plan.",
+            "plan_wanted": "The app needs the times of the moments listed in the guidance: choose them now with fn \"plan_moments\". The user is not waiting for anything: after the call, write one short line at most.",
+            "point_due": "Item {n} of the things to decide is due in {left} day(s): {point}. Bring it up with the user now, in a line or two: if they settle it, close it with fn \"decided\"; if it is no longer needed, close it with state \"skipped\".",
+            "refit_days": "Internal step: the bookings are complete. These days contain a move with a real time: {days}. Current content: {content}. Next: on those days keep only what fits (after an arrival, before a departure) and MOVE the rest to another day in the same place. Only `see` may change. Never delete a place: everything that is in the list now must still be somewhere in the list after (the app checks it). If you move something, write the whole list again with fn \"write_days\", same number of items; if everything already fits, call fn \"days_fit\".",
+            "rejected": "REJECTED, nothing was saved. Fix it and call the app again: {errors}.",
+            "reply_now": "Now reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
+            "rule_days": "To work on now: the days. They are a list that YOU create from what the travellers said. One item for each night spent there: the arrival day is the first item. In each item: the town visited (`town`), where the user sleeps that night (`sleep_in`), and the things to see (`see`). On a day trip the user visits another town but sleeps in the same one. You do not write the day of leaving: the app adds its item when the return trip is known, and then you fill it with what fits before leaving. You do not write the date either: the app sets it when the outbound trip is known. The things to see are places that are on a map, by their name (a museum, a square, a district): no activities, times or notes, which go in `note`.",
+            "rule_hotels": "To work on now: the hotels. One for each stay: the consecutive nights with the same `sleep_in`. The app created the items itself and wrote `town`, `from_day` and `to_day` from the itinerary: never change those. What is left to you is `address` and `price` (the total price of the stay: all rooms, all nights), with fn \"book_hotel\". What the user has already said, write it at once, without asking for confirmation. If you know the hotel's name, look the address up yourself on the phone's map: ask for it only if you cannot find it.",
+            "rule_todo": "To work on now: the things to sort out before leaving. They are a list that YOU create from where the user is going ({where}): passport check, tourist visa check, insurance, cash and cards, power bank, and the other things of this kind that country requires. Each item: `what`, and optionally `note`.",
+            "rule_transfers": "To work on now: the transfers. They are a list that YOU create from the days: one for each change of the place where the user sleeps, by any means. Not all of them need booking. Each item: `by` (plane, train, car, bus or ferry), `from_place`, `to_place`, `departure` and `arrival` (\"YYYY-MM-DDTHH:MM\", each in the local time of its place), and optionally `number`, `seats`, `price` (per person).",
+            "saved": "Saved.",
+            "say_arrived": "The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call fn \"arrived\" with `place`: the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+            "scheduled": "Scheduled: the app will call you at the {n} moment(s) you chose. Do not create reminders for them yourself.",
+            "shown": "{name}: {content}.",
+            "sums": "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them): {sums}.",
+            "sums_changed": "The app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic): {sums}.",
+            "task_again": "It is {now} for the user. A moment of the trip has come, in step {stage}. The task: {does}. Do only what this task asks. If after this message the thing is still not done, come back to it: choose the next time and call fn \"plan_moments\" with one entry for task {task}.",
+            "task_time": "It is {now} for the user. A moment of the trip has come, in step {stage}. Speak from this moment: what is planned for later has not happened yet. The task: {does}. Whatever it asks you to look up (delays, strikes, the weather, opening hours), look it up with your tools in this turn; never state as known something you did not check. Do only what this task asks.",
+            "task_watch": "It is {now} for the user. This is a periodic check of step {stage}, every {every} minutes until {until}. The task: {does}. The data it watches: {data}. Check now with your tools, and keep it small: look up only what the task names. Speak only if something changed since the last check or needs the user's attention; otherwise write nothing to the user.",
+            "to_decide": "\"To decide\" is a list that stays open for the whole trip. Open now: {open}. When the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with fn \"to_decide\" (`what`, and `by` as \"YYYY-MM-DD\" if they said by when). When they settle one, close it with fn \"decided\" (state \"skipped\" if it is no longer needed). Bring an open one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them. When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.",
+            "trip_over": "The trip is finished: tell the user, there is nothing left to do.",
+            "unknown_places": "The map does not know these places of the trip: {names} (and {more} more). The app cannot see the user arrive there. When the conversation has room, check one name with the user (the exact name, or the address) and correct its field; never guess one. A name that is right as it is can stay: the user can still tell you when they are there.",
+            "waits_exit": "This step ends by itself when the app sees the user arrive at one of these: {places} (`on_the_map` null means the app has not found the place on the map, so it cannot see the arrival).",
+            "waits_tasks": "On arrival at these places of the step the app has something to tell the user: {places} (and {more} more).",
+            "work_item": "Open items: {open}. Postponed items: {later}. Next: work on item {n} only (missing: {missing}). Ask only about that item. When the user gives the data or says it is done, write it with fn {fn}, that `item` number and `state` \"done\"; if the user wants to do it later, write `state` \"later\".",
+            "work_item_skip": "Open items: {open}. Postponed items: {later}. Next: work on item {n} only (missing: {missing}). Ask only about that item. When the user gives the data or says it is done, write it with fn {fn}, that `item` number and `state` \"done\", or \"skipped\" if the user says it is not needed; if the user wants to do it later, write `state` \"later\"."
+          },
+          "state": {
+            "fields": {
+              "n": {
+                "label": "Step number",
+                "type": "number"
+              },
+              "nudged": {
+                "label": "Asked again",
+                "type": "number"
+              },
+              "of": {
+                "label": "Steps",
+                "type": "number"
+              },
+              "step": {
+                "label": "Step",
+                "type": "text"
+              }
+            }
+          }
+        },
+        "hasCode": true,
+        "lives": "notebook"
+      },
+      "paid": true,
+      "price": "0,99 €",
+      "sha256": "0a0df6ffa33219d20cc681a2d00066769eefbc92c65315cf5a26591f7fc1c797",
+      "size": 64186,
+      "url": "p/jenny.viaggio/2.3.jenny",
+      "version": "2.3"
+    }
+  ],
+  "published": "2026-12-03T22:36:31Z",
+  "retired": [
+    {
+      "id": "jenny.colloquio",
+      "reason": {
+        "en": "Removed from the shop"
+      },
+      "security": false,
+      "upTo": "1.0"
+    },
+    {
+      "id": "jenny.spese-viaggio",
+      "reason": {
+        "en": "Removed from the shop"
+      },
+      "security": false,
+      "upTo": "1.1"
+    }
+  ],
+  "serial": 17
+}

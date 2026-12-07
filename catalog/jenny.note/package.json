@@ -1,0 +1,56 @@
+{
+  "id": "jenny.note",
+  "kind": "app",
+  "version": "2.3",
+  "group": {
+    "it": "Ogni giorno",
+    "en": "Every day"
+  },
+  "title": {
+    "it": "Note",
+    "en": "Notes"
+  },
+  "summary": {
+    "it": "Note, liste e cose da fare in cartelle colorate. Le scrivi tu o le dici a Jenny.",
+    "en": "Notes, lists and to-dos in coloured folders. Write them yourself or tell Jenny."
+  },
+  "description": {
+    "it": "Scrivi al volo in cima e la nota nasce nella cartella aperta; con un tasto diventa una lista. Le voci con una data o una stella finiscono in «Da fare», prese da tutte le liste: in ritardo, oggi, nei prossimi giorni. Sulla bacheca la striscia mostra le prime e si spuntano da lì. Eliminare non chiede conferma: c'è Annulla. Jenny sa usarla: aggiunge alla spesa senza doppioni, ti dice cosa c'è da fare oggi e, se le chiedi di ricordartelo, mette anche il promemoria.",
+    "en": "Write at the top and the note is born in the open folder; one tap turns it into a list. Entries with a date or a star land in “To do”, gathered from every list: late, today, the next few days. On the board the strip shows the first ones and you tick them from there. Deleting asks nothing: there is Undo. Jenny knows how to use it: she adds to the shopping list without duplicates, tells you what is due today and, if you ask her to remind you, sets the reminder too."
+  },
+  "say": {
+    "it": "Aggiungi latte e uova alla spesa",
+    "en": "Add milk and eggs to the shopping list"
+  },
+  "preview": [
+    {
+      "who": "user",
+      "text": {
+        "it": "Aggiungi latte, uova e dentifricio alla spesa",
+        "en": "Add milk, eggs and toothpaste to the shopping list"
+      }
+    },
+    {
+      "who": "jenny",
+      "text": {
+        "it": "Latte e uova c'erano già: ho aggiunto il dentifricio.",
+        "en": "Milk and eggs were already there: I added the toothpaste."
+      }
+    },
+    {
+      "who": "user",
+      "text": {
+        "it": "Cosa devo fare oggi?",
+        "en": "What do I have to do today?"
+      }
+    },
+    {
+      "who": "jenny",
+      "text": {
+        "it": "Chiamare l'idraulico, e il libro della biblioteca è in ritardo da ieri.",
+        "en": "Call the plumber, and the library book has been overdue since yesterday."
+      }
+    }
+  ],
+  "minJenny": 21
+}

@@ -1,0 +1,44 @@
+# La bottega su hps (o sul Mac per le prove).
+#
+# Due porte, due mondi:
+# - la pubblica (8000 nel container) solo su 127.0.0.1:${STORE_PORT:-8200} dell'host: ci arriva il
+#   Cloudflare Tunnel (Public Hostname jenny-store.flagdizero.com → http://localhost:8200);
+# - l'amministrazione (8001) solo su ${STORE_ADMIN_ADDR}: su hps l'indirizzo Tailscale, così il
+#   tunnel non la conosce e da fuori casa non esiste. Il token è il secondo cancello.
+#
+# Prima volta:  docs/operations.md.   Aggiornare:  git pull && docker compose up -d --build
+
+name: jenny-store
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=16m"]
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "7" }
+
+services:
+  store:
+    build: .
+    <<: *hardening
+    environment:
+      # In produzione: la chiave principale e la riserva, mai «test».
+      STORE_ACCEPTED_KEYS: ${STORE_ACCEPTED_KEYS:?set STORE_ACCEPTED_KEYS in .env}
+      STORE_RATE_PER_MINUTE: ${STORE_RATE_PER_MINUTE:-120}
+    secrets: [admin_token]
+    volumes:
+      - data:/data
+    ports:
+      - "127.0.0.1:${STORE_PORT:-8200}:8000"
+      - "${STORE_ADMIN_ADDR:?set STORE_ADMIN_ADDR (the Tailscale address on hps)}:${STORE_ADMIN_PORT:-8201}:8001"
+    mem_limit: 256m
+    pids_limit: 128
+
+volumes:
+  data: {}
+
+secrets:
+  admin_token: { file: ./server/secrets/admin_token }

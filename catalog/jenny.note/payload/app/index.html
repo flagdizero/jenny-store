@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note</title>
+<link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+<script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+<style>
+:root {
+  --ink: var(--heading);
+  --sheet: color-mix(in oklab, var(--bg-solid) 88%, var(--text) 12%);
+}
+body { padding: 0; min-height: 100vh; overflow-x: hidden; }
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+input, textarea { font: inherit; }
+.wrap { padding: 4px 14px 96px; }
+.ti { line-height: 1; }
+
+/* testata: cartelle + cerca */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px;
+  padding: 10px 0 10px 14px; background: color-mix(in oklab, var(--bg-solid) 86%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.chips { flex: 1; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-right: 18px;
+  mask-image: linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; margin: 0;
+  border-radius: 999px; border: 1px solid var(--border2); background: var(--glass); color: var(--text);
+  font-size: 13.5px; font-weight: 550; white-space: nowrap; }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--f); }
+.chip.on { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+.chip.on .dot { box-shadow: 0 0 0 1.5px var(--on-accent); }
+.chip.todo { border-color: color-mix(in oklab, var(--accent) 45%, transparent); }
+.chip .n { min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; display: inline-grid; place-items: center;
+  background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 750; }
+.chip.on .n { background: var(--on-accent); color: var(--accent); }
+.chip.add { width: 34px; padding: 0; justify-content: center; color: var(--text2); }
+.icon-btn { flex: none; width: 40px; height: 40px; padding: 0; margin: 0; display: grid; place-items: center; border-radius: 50%;
+  border: 0; background: transparent; color: var(--text); font-size: 21px; }
+.top .icon-btn { margin-right: 8px; }
+
+/* cattura */
+.capture { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 6px 0 16px; margin: 4px 0 18px;
+  border-radius: 16px; background: var(--bg3); border: 1px solid var(--border2);
+  box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.18); }
+.capture:focus-within { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+.capture > .ti { color: var(--text2); font-size: 19px; }
+.capture input { flex: 1; min-width: 0; height: 100%; padding: 0; margin: 0; border: 0; outline: 0; background: transparent;
+  color: var(--ink); font-size: 15.5px; box-shadow: none; }
+.capture input::placeholder { color: var(--text3); }
+.capture button { flex: none; width: 40px; height: 40px; padding: 0; margin: 0; border: 0; border-radius: 12px; display: grid; place-items: center;
+  background: transparent; color: var(--text2); font-size: 20px; }
+.capture button.on { background: var(--glass-strong); color: var(--accent); }
+.capture button.go { background: var(--accent); color: var(--on-accent); }
+.capture button.go[hidden] { display: none; }
+
+.sec { display: flex; align-items: center; gap: 7px; margin: 0 2px 9px; color: var(--text2);
+  font-size: 11.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+.sec .ti { font-size: 14px; }
+
+/* schede */
+.masonry { columns: 2; column-gap: 10px; margin-bottom: 18px; }
+.card-n { break-inside: avoid; position: relative; margin: 0 0 10px; padding: 13px 14px 11px; border-radius: 16px; cursor: pointer;
+  background: color-mix(in oklab, var(--f, var(--text2)) 22%, var(--bg-solid));
+  border: 1px solid color-mix(in oklab, var(--f, var(--text2)) 38%, transparent); }
+.card-n.plain { background: var(--bg2); border-color: var(--border2); }
+.card-n h4 { margin: 0 0 5px; padding-right: 16px; color: var(--ink); font-size: 15px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.card-n p { margin: 0; color: var(--text); opacity: .82; font-size: 13.5px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.card-n .pin { position: absolute; top: 12px; right: 11px; color: var(--text2); font-size: 15px; }
+.card-n .foot { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--text2); font-size: 11.5px; }
+.card-n .foot .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--f); }
+.card-n .foot .fn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-n .foot .when { margin-left: auto; white-space: nowrap; }
+.mini { list-style: none; margin: 2px 0 0; padding: 0; }
+.mini li { display: flex; align-items: flex-start; gap: 8px; padding: 2.5px 0; font-size: 13.5px; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
+.mini .box { flex: none; width: 15px; height: 15px; padding: 0; margin: 1.5px 0 0; border-radius: 50%; background: transparent;
+  border: 1.6px solid color-mix(in oklab, var(--text) 45%, transparent); position: relative; }
+.mini .box::before { content: ''; position: absolute; inset: -9px; }
+.mini li.done { color: var(--text3); text-decoration: line-through; }
+.mini li.done .box { border: 0; background: color-mix(in oklab, var(--text) 30%, transparent); display: grid; place-items: center; }
+.mini li.done .box::after { content: ''; width: 6px; height: 3.5px; border: solid var(--bg-solid); border-width: 0 0 1.6px 1.6px; transform: rotate(-45deg) translate(1px,-1px); }
+.mini .star { margin-left: auto; color: var(--warning); font-size: 12px; }
+.mini .more { color: var(--text2); font-size: 12px; padding-left: 23px; }
+.prog { flex: none; display: inline-flex; align-items: center; gap: 5px; }
+.prog i { width: 26px; height: 4px; border-radius: 2px; background: color-mix(in oklab, var(--text) 16%, transparent); overflow: hidden; }
+.prog i b { display: block; height: 100%; background: var(--f, var(--accent)); }
+
+/* da fare */
+.hero { display: flex; align-items: flex-end; gap: 14px; margin: 6px 2px 16px; }
+.hero .big { font-size: 44px; font-weight: 700; line-height: .9; color: var(--ink); letter-spacing: -.02em; }
+.hero .lbl { color: var(--text2); font-size: 14px; line-height: 1.3; padding-bottom: 3px; }
+.hero .lbl b { color: var(--ink); font-weight: 600; }
+.grp { margin: 0 0 16px; }
+.grp h5 { display: flex; align-items: center; gap: 8px; margin: 0 2px 7px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
+.grp.late h5 { color: var(--error); }
+.grp.today h5 { color: var(--accent); }
+.grp h5 .c { font-weight: 600; opacity: .7; }
+.task { display: flex; align-items: center; gap: 13px; padding: 11px 14px; margin-bottom: 6px; border-radius: 14px;
+  background: var(--bg2); border: 1px solid var(--border2); }
+.task .box { flex: none; width: 22px; height: 22px; padding: 0; margin: 0; border-radius: 50%; background: transparent;
+  border: 2px solid color-mix(in oklab, var(--text) 40%, transparent); position: relative; }
+.task .box::before { content: ''; position: absolute; inset: -10px; }
+.grp.late .task .box { border-color: color-mix(in oklab, var(--error) 70%, transparent); }
+.task .mid { flex: 1; min-width: 0; padding: 0; margin: 0; border: 0; background: transparent; text-align: left; color: inherit; }
+.task b { display: block; color: var(--ink); font-size: 15px; font-weight: 550; line-height: 1.3; overflow-wrap: anywhere; }
+.task small { display: flex; align-items: center; gap: 6px; margin-top: 3px; color: var(--text2); font-size: 12.5px; }
+.task small .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--f, var(--text3)); }
+.task .star { color: var(--warning); font-size: 18px; }
+.when-late { color: var(--error); font-weight: 600; }
+
+/* nota / lista aperta */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px; padding: 8px 8px;
+  background: color-mix(in oklab, var(--bg-solid) 86%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.bar .sp { flex: 1; }
+.fchip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; margin: 0; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: color-mix(in oklab, var(--f) 18%, transparent); color: color-mix(in oklab, var(--f) 75%, var(--ink)); border: 0; max-width: 60vw; }
+.fchip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fchip .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--f); }
+.fchip.none { --f: var(--text3); color: var(--text2); background: var(--glass); }
+.doc { padding: 6px 20px 120px; }
+.doc .title-in { display: block; width: 100%; padding: 0; margin: 0; border: 0; outline: 0; background: transparent; box-shadow: none;
+  font-size: 25px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); line-height: 1.2; }
+.doc .title-in::placeholder { color: var(--text3); }
+.doc .meta { margin: 6px 0 16px; color: var(--text2); font-size: 12.5px; }
+.doc .body-in { display: block; width: 100%; min-height: 40vh; padding: 0; margin: 0; border: 0; outline: 0; background: transparent; box-shadow: none;
+  resize: none; overflow: hidden; font-size: 16px; line-height: 1.62; color: var(--text); }
+.doc .body-in::placeholder { color: var(--text3); }
+.pbar { height: 5px; border-radius: 3px; background: color-mix(in oklab, var(--text) 12%, transparent); margin: 0 0 12px; overflow: hidden; }
+.pbar b { display: block; height: 100%; border-radius: 3px; background: var(--f, var(--accent)); transition: width .25s; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: flex; align-items: center; gap: 13px; min-height: 48px; padding: 6px 2px; border-bottom: 1px solid var(--border); }
+.item .box { flex: none; width: 23px; height: 23px; padding: 0; margin: 0; border-radius: 50%; background: transparent;
+  border: 2px solid color-mix(in oklab, var(--text) 40%, transparent); position: relative; }
+.item .box::before { content: ''; position: absolute; inset: -11px; }
+.item .t { flex: 1; min-width: 0; padding: 4px 0; margin: 0; border: 0; background: transparent; text-align: left; font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.item .due { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--glass-strong); color: var(--text2); }
+.item .due.soon { background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--accent); }
+.item .due.late { background: color-mix(in oklab, var(--error) 16%, transparent); color: var(--error); }
+.item .star { flex: none; width: 34px; height: 34px; padding: 0; margin: 0 -4px 0 0; border: 0; background: transparent; display: grid; place-items: center;
+  color: var(--warning); font-size: 18px; }
+.item .star.off { color: color-mix(in oklab, var(--text) 22%, transparent); }
+.item.done .t { color: var(--text3); text-decoration: line-through; }
+.item.done .box { border: 0; background: color-mix(in oklab, var(--text) 28%, transparent); display: grid; place-items: center; }
+.item.done .box::after { content: ''; width: 9px; height: 5px; border: solid var(--bg-solid); border-width: 0 0 2.2px 2.2px; transform: rotate(-45deg) translate(1px,-1px); }
+.item.add { border-bottom: 0; }
+.item.add .plus { flex: none; width: 23px; height: 23px; display: grid; place-items: center; font-size: 19px; color: var(--accent); }
+.item.add input { flex: 1; min-width: 0; height: 40px; padding: 0; margin: 0; border: 0; outline: 0; background: transparent; box-shadow: none;
+  font-size: 16px; color: var(--ink); }
+.item.add input::placeholder { color: var(--text3); }
+.donehead { display: flex; align-items: center; gap: 8px; margin: 14px 0 2px; padding: 6px 0; border: 0; background: transparent;
+  color: var(--text2); font-size: 13px; font-weight: 600; }
+.dock { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 8;
+  display: flex; gap: 2px; padding: 5px; border-radius: 20px; background: var(--sheet); border: 1px solid var(--border2);
+  box-shadow: 0 12px 34px rgba(0,0,0,.35); max-width: calc(100vw - 20px); }
+.dock button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 70px; padding: 7px 8px 6px; margin: 0; border: 0; border-radius: 15px;
+  background: transparent; color: var(--text); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.dock button .ti { font-size: 20px; }
+.dock button.j { color: var(--accent); }
+.dock button.del { color: var(--error); }
+.dock button:disabled { opacity: .35; }
+/* con la tastiera aperta la barra coprirebbe la riga che si sta scrivendo */
+body.typing .dock { display: none; }
+
+/* fogli */
+dialog.sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 86vh; margin: 0; padding: 0; overflow: auto;
+  border: 0; border-top: 1px solid var(--border2); border-radius: 22px 22px 0 0; background: var(--sheet); color: var(--text);
+  box-shadow: 0 -10px 40px rgba(0,0,0,.35); }
+dialog.sheet::backdrop { background: rgba(0,0,0,.45); }
+.sheet .in { padding: 8px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+.sheet .grab { display: block; width: 38px; height: 4px; margin: 2px auto 12px; border-radius: 2px; background: var(--border2); }
+.sheet h3 { margin: 0 4px 12px; font-size: 17px; color: var(--ink); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0 10px; margin: 0; border: 0; border-radius: 12px;
+  background: transparent; font-size: 15px; color: var(--ink); text-align: left; }
+.opt .sw { flex: none; width: 26px; height: 26px; border-radius: 8px; background: color-mix(in oklab, var(--f) 30%, transparent); display: grid; place-items: center; }
+.opt .sw i { width: 10px; height: 10px; border-radius: 50%; background: var(--f); }
+.opt .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opt .c { margin-left: auto; color: var(--text2); font-size: 13px; }
+.opt.sel { background: var(--glass-strong); }
+.opt.sel .c::after { content: '  ✓'; color: var(--accent); font-weight: 700; }
+.opt.new { color: var(--accent); }
+.opt.new .sw { background: transparent; border: 1.5px dashed color-mix(in oklab, var(--accent) 60%, transparent); color: var(--accent); }
+.field { display: block; width: 100%; height: 46px; padding: 0 14px; margin: 0 0 12px; border-radius: 12px; border: 1px solid var(--border2);
+  background: var(--bg3); color: var(--ink); font-size: 16px; outline: 0; box-sizing: border-box; }
+.field:focus { border-color: var(--accent); }
+.swatches { display: flex; gap: 12px; padding: 4px 4px 14px; }
+.swatches button { width: 30px; height: 30px; padding: 0; margin: 0; border: 0; border-radius: 50%; background: var(--f); }
+.swatches button.on { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 5px var(--f); }
+.btn-row { display: flex; gap: 10px; margin-top: 4px; }
+.btn-row button { flex: 1; height: 46px; margin: 0; }
+.dates { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.dates button, .dates label { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; margin: 0; border-radius: 999px;
+  font-size: 14px; font-weight: 550; background: var(--glass-strong); border: 1px solid var(--border2); color: var(--text); overflow: hidden; }
+.dates .on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.dates label input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; padding: 0; border: 0; }
+.line { display: flex; align-items: center; gap: 12px; width: 100%; height: 50px; padding: 0 6px; margin: 0; border: 0; border-top: 1px solid var(--border);
+  border-radius: 0; background: transparent; font-size: 15px; color: var(--ink); text-align: left; }
+.line .ti { font-size: 20px; color: var(--text2); }
+.line .tog { margin-left: auto; width: 44px; height: 26px; border-radius: 13px; background: color-mix(in oklab, var(--text) 20%, transparent); position: relative; transition: background .2s; }
+.line .tog::after { content: ''; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s; }
+.line .tog.on { background: var(--warning); }
+.line .tog.on::after { left: 21px; }
+.line.j, .line.j .ti { color: var(--accent); }
+.line.del, .line.del .ti { color: var(--error); }
+.lab { margin: 0 4px 6px; color: var(--text2); font-size: 11.5px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+
+/* cerca */
+.search { display: flex; align-items: center; gap: 10px; height: 46px; margin: 10px 0 6px; padding: 0 6px 0 14px; border-radius: 14px;
+  background: var(--bg3); border: 1px solid var(--accent); box-shadow: 0 0 0 3px var(--accent-subtle); }
+.search .ti { color: var(--text2); font-size: 19px; }
+.search input { flex: 1; min-width: 0; height: 100%; padding: 0; margin: 0; border: 0; outline: 0; background: transparent; box-shadow: none; font-size: 16px; color: var(--ink); }
+.hits { margin: 8px 0 0; }
+.hit { display: block; width: 100%; padding: 11px 14px; margin: 0 0 6px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--border2);
+  text-align: left; color: var(--text); }
+.hit b { display: flex; align-items: center; gap: 7px; color: var(--ink); font-size: 15px; font-weight: 600; }
+.hit b .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--f, var(--text3)); }
+.hit small { display: block; margin-top: 3px; color: var(--text2); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.hit.ask { display: flex; align-items: center; gap: 10px; color: var(--accent); font-weight: 600; background: transparent; border-style: dashed; }
+mark { background: color-mix(in oklab, var(--accent) 30%, transparent); color: var(--ink); border-radius: 2px; padding: 0; }
+.hint { margin: 6px 2px 12px; color: var(--text2); font-size: 12.5px; }
+
+/* avviso */
+.toast { position: fixed; left: 14px; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; align-items: center; gap: 12px;
+  padding: 12px 8px 12px 16px; border-radius: 14px; background: var(--ink); color: var(--bg-solid); font-size: 14.5px; font-weight: 550;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+.toast[hidden] { display: none; }
+.toast span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast button { flex: none; padding: 8px 14px; margin: 0; border: 0; background: transparent; color: var(--accent); font-weight: 750; font-size: 14px; }
+[data-theme="dark"] .toast button { color: color-mix(in oklab, var(--accent) 60%, #6a4b00); }
+.empty-t { text-align: center; padding: 50px 20px; color: var(--text2); line-height: 1.5; }
+.empty-t .ti { display: block; font-size: 34px; margin-bottom: 10px; opacity: .6; }
+
+/* ── il vestito della casa: carattere dei titoli, forma e bordo dal tema (jenny-kit.css) ── */
+/* la testata lascia vedere il fondo della pagina, e sfoca quel che le scorre sotto */
+.top { background: transparent; }
+.wrap { padding-bottom: 110px; }
+.chip { border-width: var(--bw); }
+.chip.on { background: var(--ink); color: var(--bg-solid); }
+.chip.on .n { background: transparent; color: inherit; opacity: .7; }
+.chip .n { background: transparent; color: var(--text2); min-width: 0; padding: 0; font-size: 12.5px; }
+.sec { margin-top: 16px; letter-spacing: .14em; font-size: 10.5px; color: var(--text3); }
+/* la riga per scrivere sta in basso, a portata di pollice */
+.capture { position: fixed; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 6; margin: 0;
+  height: 54px; border-radius: var(--btn-radius); border-width: var(--bw); background: linear-gradient(var(--bg2), var(--bg2)), var(--bg-solid);
+  box-shadow: var(--sheet-shadow), 0 10px 28px -8px rgba(0, 0, 0, .35); }
+.capture button { border-radius: calc(var(--btn-radius) - 4px); }
+.card-n { border-radius: var(--sheet-radius); border-width: var(--bw); box-shadow: var(--sheet-shadow);
+  background: color-mix(in oklab, var(--f, var(--text2)) 11%, var(--bg2));
+  border-color: color-mix(in oklab, var(--f, var(--text2)) 28%, var(--border2)); }
+.card-n.plain { background: var(--bg2); border-color: var(--border2); }
+.card-n h4 { font-weight: 650; }
+.task { border-radius: var(--sheet-radius); border-width: var(--bw); box-shadow: var(--sheet-shadow); }
+.see-all { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 8px 6px 2px; margin: 0; border: 0;
+  background: transparent; color: var(--text2); font-size: 13px; font-weight: 600; }
+.hero .big { font: var(--num-weight) 44px/.95 var(--font-num); }
+.doc .title-in { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track); }
+.hit, .search, .field { border-radius: var(--sheet-radius); border-width: var(--bw); }
+.dock { border-radius: var(--sheet-radius); border-width: var(--bw); }
+
+@media (min-width: 700px) { .masonry { columns: 3; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<dialog id="dlg" class="sheet"></dialog>
+<div id="toast" class="toast" hidden><span></span><button type="button" data-act="undo"></button></div>
+<script>
+'use strict';
+
+const STRINGS = {
+  it: {
+    all: 'Tutte', todo: 'Da fare', search: 'Cerca', back: 'Indietro', newFolder: 'Nuova cartella',
+    capNote: 'Scrivi una nota…', capList: 'Nuova lista: come si chiama?',
+    pinned: 'Fissate', others: 'Altre', more: (n) => `+ altre ${n}`,
+    title: 'Note', seeAll: (n) => `Tutte le ${n} cose da fare`,
+    emptyAll: 'Niente note, per ora.<br>Scrivi qui sotto e vai a capo.', emptyFolder: 'Nessuna nota in questa cartella.',
+    emptyTodo: 'Niente da fare.<br>Una voce con una data o una stella finisce qui.',
+    hero: (today, late) => `cose da fare${today ? `<br><b>${today}</b> per oggi` : ''}${late ? `${today ? ', ' : '<br>'}<b>${late}</b> in ritardo` : ''}`,
+    late: 'In ritardo', today: 'Oggi', next: 'Prossimi giorni', starred: 'Urgenti, senza data',
+    tomorrow: 'Domani', yesterday: 'ieri', todayLow: 'oggi', tomorrowLow: 'domani', saturday: 'Sabato',
+    edited: 'Modificata', listMeta: (d, t) => t ? `${d} di ${t} spuntate` : 'Lista vuota',
+    titlePh: 'Titolo', bodyPh: 'Scrivi…', addPh: 'Aggiungi una voce', noFolder: 'Nessuna cartella',
+    toList: 'Lista', toNote: 'Nota', remind: 'Ricordamelo', toJenny: 'A Jenny', del: 'Elimina', clearDone: 'Togli spuntate',
+    ticked: (n) => `Spuntate (${n})`,
+    moveTo: 'Sposta in', folderName: 'Nome della cartella', create: 'Crea', save: 'Salva', delFolder: 'Elimina cartella',
+    folderTitle: 'Cartella', by: 'Entro', pick: 'Scegli…', none: 'Nessuna', urgent: 'Urgente', askJenny: 'Chiedi a Jenny',
+    removeItem: 'Togli dalla lista', undo: 'Annulla',
+    deleted: (t) => `Eliminata «${t}»`, removed: (t) => `Tolta «${t}»`, cleared: (n) => n === 1 ? 'Tolta 1 voce' : `Tolte ${n} voci`,
+    done: (t) => `Fatto: «${t}»`, folderDeleted: (t) => `Eliminata la cartella «${t}»`, folderExists: 'Esiste già una cartella con questo nome',
+    searchPh: 'Cerca nelle note', noHits: 'Nessuna nota contiene queste parole.', askSearch: (q) => `Chiedi a Jenny: «${q}»`,
+    askSearchText: (q) => `Cerca nelle mie note: ${q}`,
+    remindNote: (t) => `Ricordami «${t}» `, discussNote: (t) => `A proposito della nota «${t}»: `,
+    remindList: (t) => `Ricordami la lista «${t}» `, remindItem: (t) => `Ricordami «${t}» `,
+    error: 'Qualcosa non è andato', untitled: 'Senza titolo',
+  },
+  en: {
+    all: 'All', todo: 'To do', search: 'Search', back: 'Back', newFolder: 'New folder',
+    capNote: 'Write a note…', capList: 'New list: what is it called?',
+    pinned: 'Pinned', others: 'Others', more: (n) => `+ ${n} more`,
+    title: 'Notes', seeAll: (n) => `All ${n} things to do`,
+    emptyAll: 'No notes yet.<br>Write below and press Enter.', emptyFolder: 'No notes in this folder.',
+    emptyTodo: 'Nothing to do.<br>An entry with a date or a star ends up here.',
+    hero: (today, late) => `things to do${today ? `<br><b>${today}</b> today` : ''}${late ? `${today ? ', ' : '<br>'}<b>${late}</b> overdue` : ''}`,
+    late: 'Overdue', today: 'Today', next: 'Next days', starred: 'Urgent, no date',
+    tomorrow: 'Tomorrow', yesterday: 'yesterday', todayLow: 'today', tomorrowLow: 'tomorrow', saturday: 'Saturday',
+    edited: 'Edited', listMeta: (d, t) => t ? `${d} of ${t} ticked` : 'Empty list',
+    titlePh: 'Title', bodyPh: 'Write…', addPh: 'Add an entry', noFolder: 'No folder',
+    toList: 'List', toNote: 'Note', remind: 'Remind me', toJenny: 'To Jenny', del: 'Delete', clearDone: 'Clear ticked',
+    ticked: (n) => `Ticked (${n})`,
+    moveTo: 'Move to', folderName: 'Folder name', create: 'Create', save: 'Save', delFolder: 'Delete folder',
+    folderTitle: 'Folder', by: 'By', pick: 'Pick…', none: 'None', urgent: 'Urgent', askJenny: 'Ask Jenny',
+    removeItem: 'Remove from the list', undo: 'Undo',
+    deleted: (t) => `Deleted “${t}”`, removed: (t) => `Removed “${t}”`, cleared: (n) => n === 1 ? 'Removed 1 entry' : `Removed ${n} entries`,
+    done: (t) => `Done: “${t}”`, folderDeleted: (t) => `Deleted the folder “${t}”`, folderExists: 'A folder with this name already exists',
+    searchPh: 'Search your notes', noHits: 'No note contains these words.', askSearch: (q) => `Ask Jenny: “${q}”`,
+    askSearchText: (q) => `Search my notes: ${q}`,
+    remindNote: (t) => `Remind me about “${t}” `, discussNote: (t) => `About the note “${t}”: `,
+    remindList: (t) => `Remind me about the list “${t}” `, remindItem: (t) => `Remind me to “${t}” `,
+    error: 'Something went wrong', untitled: 'Untitled',
+  },
+};
+const LANG = STRINGS[jenny.lang] ? jenny.lang : 'en';
+const T = STRINGS[LANG];
+const COLORS = { sage: '#8fb08a', sea: '#6fa3c8', lavender: '#ab93d8', sand: '#d6a65c', clay: '#d4805f' };
+
+const app = document.getElementById('app');
+const dlg = document.getElementById('dlg');
+const toastEl = document.getElementById('toast');
+
+let notes = [], items = [], folders = [];
+let view = { v: 'home', f: 'all' };      // la cartella scelta resta anche aprendo una nota
+let capList = false;                     // la barra di cattura crea una lista
+let showDone = false;                    // sezione delle voci spuntate, in una lista
+let query = '';
+let sheet = null;                        // cosa mostra il foglio aperto
+
+/* ── utilità ── */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const nowIso = () => { const d = new Date(), o = -d.getTimezoneOffset(), s = o >= 0 ? '+' : '-';
+  return `${iso(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${s}${pad(Math.floor(Math.abs(o) / 60))}:${pad(Math.abs(o) % 60)}`; };
+const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const nextSaturday = () => addDays(((6 - new Date().getDay() + 7) % 7) || 7);
+const parseDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const daysFromToday = (s) => { const d = parseDay(s); return d ? Math.round((d - midnight(new Date())) / 864e5) : null; };
+const fmt = (opts, d) => new Intl.DateTimeFormat(jenny.lang || 'en', opts).format(d);
+
+function dueLabel(due) {
+  const n = daysFromToday(due);
+  if (n === null) return '';
+  if (n === 0) return T.todayLow;
+  if (n === 1) return T.tomorrowLow;
+  if (n === -1) return T.yesterday;
+  if (n > 1 && n < 7) return fmt({ weekday: 'short' }, parseDay(due));
+  return fmt({ day: 'numeric', month: 'short' }, parseDay(due));
+}
+function whenLabel(stamp) {
+  const d = new Date(stamp);
+  if (isNaN(d)) return '';
+  const n = Math.round((midnight(d) - midnight(new Date())) / 864e5);
+  if (n === 0) return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  if (n === -1) return T.yesterday;
+  if (n > -7 && n < 0) return fmt({ weekday: 'short' }, d);
+  return fmt({ day: 'numeric', month: 'short' }, d);
+}
+const stampOf = (n) => n.updated || n.ts || '';
+const folderOf = (name) => folders.find((f) => f.name === name);
+const colorOf = (name) => { const f = folderOf(name); return f ? (COLORS[f.color] || COLORS.sage) : ''; };
+const fvar = (name) => { const c = colorOf(name); return c ? `--f:${c}` : ''; };
+const itemsOf = (id) => items.filter((i) => i.note === id);
+const noteById = (id) => notes.find((n) => n.id === id);
+const itemById = (id) => items.find((i) => i.id === id);
+const todoOpen = () => items.filter((i) => i.todo && !i.done);
+
+async function act(name, params) {
+  try { return await jenny.action(name, params || {}); }
+  catch (e) { toast(`${T.error}: ${e && e.message ? e.message : e}`); throw e; }
+}
+async function load() {
+  const [a, b, c] = await Promise.all([act('notes.query'), act('items.query'), act('folders.query')]);
+  notes = a.records || []; items = b.records || []; folders = c.records || [];
+}
+
+/* ── avviso con Annulla ── */
+let toastTimer = 0, toastUndo = null;
+function toast(text, undo) {
+  toastEl.querySelector('span').textContent = text;
+  const btn = toastEl.querySelector('button');
+  btn.textContent = T.undo; btn.hidden = !undo;
+  toastUndo = undo || null;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; toastUndo = null; }, undo ? 6000 : 3500);
+}
+
+/* ── home ── */
+function renderTop() {
+  const on = view.f;
+  const n = todoOpen().length;
+  return `<div class="top"><div class="chips">
+    <button class="chip ${on === 'all' ? 'on' : ''}" data-act="filter" data-f="all">${T.all}</button>
+    <button class="chip todo ${on === 'todo' ? 'on' : ''}" data-act="filter" data-f="todo"><i class="ti ti-circle-check"></i>${T.todo}${n ? ` <span class="n">${n}</span>` : ''}</button>
+    ${folders.map((f) => `<button class="chip ${on === f.name ? 'on' : ''}" style="${fvar(f.name)}" data-act="filter" data-f="${esc(f.name)}"><i class="dot"></i>${esc(f.name)}</button>`).join('')}
+    <button class="chip add" data-act="new-folder" aria-label="${T.newFolder}"><i class="ti ti-plus"></i></button>
+  </div><button class="icon-btn" data-act="search" aria-label="${T.search}"><i class="ti ti-search"></i></button></div>`;
+}
+function renderCapture() {
+  return `<div class="capture"><i class="ti ${capList ? 'ti-list-check' : 'ti-pencil'}"></i>
+    <input id="cap" maxlength="200" enterkeyhint="done" placeholder="${capList ? T.capList : T.capNote}" autocomplete="off">
+    <button class="${capList ? 'on' : ''}" data-act="cap-mode" aria-label="${T.toList}"><i class="ti ti-list-check"></i></button>
+    <button class="go" data-act="cap-go" hidden aria-label="${T.create}"><i class="ti ti-arrow-up"></i></button></div>`;
+}
+function card(n) {
+  let inner = `<h4>${esc(n.title || T.untitled)}</h4>`;
+  let prog = '';
+  if (n.kind === 'list') {
+    const its = itemsOf(n.id), open = its.filter((i) => !i.done), done = its.filter((i) => i.done);
+    const show = open.length <= 6 ? open : open.slice(0, 5);
+    inner += `<ul class="mini">${show.map((i) => `<li><button class="box" data-act="tick" data-id="${esc(i.id)}" aria-label="✓"></button><span>${esc(i.text)}</span>${i.urgent ? '<i class="ti ti-star-filled star"></i>' : ''}</li>`).join('')}
+      ${open.length > 6 ? `<li class="more">${T.more(open.length - 5)}</li>` : ''}
+      ${open.length <= 3 ? done.slice(-2).map((i) => `<li class="done"><button class="box" data-act="tick" data-id="${esc(i.id)}" aria-label="✓"></button><span>${esc(i.text)}</span></li>`).join('') : ''}</ul>`;
+    if (its.length) prog = `<span class="prog"><i><b style="width:${Math.round(done.length / its.length * 100)}%"></b></i>${done.length}/${its.length}</span>`;
+  } else if (n.text) {
+    inner += `<p>${esc(n.text.slice(0, 400))}</p>`;
+  }
+  const fold = n.folder && folderOf(n.folder) ? `<i class="dot"></i><span class="fn">${esc(n.folder)}</span>` : '';
+  return `<article class="card-n${fvar(n.folder) ? '' : ' plain'}" style="${fvar(n.folder)}" data-act="open" data-id="${esc(n.id)}">
+    ${n.pinned ? '<i class="ti ti-pin-filled pin"></i>' : ''}${inner}
+    <div class="foot">${fold}${prog}<span class="when">${whenLabel(stampOf(n))}</span></div></article>`;
+}
+/* Le cose di oggi (e quelle rimaste indietro) stanno in cima alle note: tre al massimo, il
+   resto in «Da fare». */
+function renderToday() {
+  const open = todoOpen();
+  const now = open.filter((i) => { const n = daysFromToday(i.due); return n !== null && n <= 0; })
+    .sort((a, b) => (a.due || '').localeCompare(b.due || ''));
+  if (!now.length) return '';
+  return `<div class="sec">${T.today}</div>${now.slice(0, 3).map((i) => task(i, daysFromToday(i.due) < 0)).join('')}`
+    + (open.length > Math.min(3, now.length)
+      ? `<button class="see-all" data-act="filter" data-f="todo">${T.seeAll(open.length)}<i class="ti ti-chevron-right"></i></button>` : '');
+}
+function renderHome() {
+  if (view.f === 'todo') return renderTop() + `<div class="wrap">${renderTodo()}</div>`;
+  if (view.f !== 'all' && !folderOf(view.f)) view.f = 'all';
+  const list = notes.filter((n) => view.f === 'all' || n.folder === view.f)
+    .sort((a, b) => stampOf(b).localeCompare(stampOf(a)));
+  const pinned = list.filter((n) => n.pinned), rest = list.filter((n) => !n.pinned);
+  let body = view.f === 'all' ? renderToday() : '';
+  if (!list.length) body += `<div class="empty-t"><i class="ti ti-notes"></i>${view.f === 'all' ? T.emptyAll : T.emptyFolder}</div>`;
+  else if (pinned.length) {
+    body += `<div class="sec"><i class="ti ti-pin"></i>${T.pinned}</div><div class="masonry">${pinned.map(card).join('')}</div>`;
+    if (rest.length) body += `<div class="sec">${T.others}</div><div class="masonry">${rest.map(card).join('')}</div>`;
+  } else body += `${body ? `<div class="sec">${T.title}</div>` : ''}<div class="masonry">${rest.map(card).join('')}</div>`;
+  return renderTop() + `<div class="wrap">${body}</div>` + renderCapture();
+}
+
+/* ── da fare: le voci con una data o una stella, da tutte le liste ── */
+function task(i, late) {
+  const n = noteById(i.note);
+  const when = i.due ? `<span class="${late ? 'when-late' : ''}">${dueLabel(i.due)}</span>` : '';
+  const sub = [n ? `<i class="dot"></i>${esc(n.title)}` : '', when].filter(Boolean).join(' · ');
+  return `<div class="task" style="${n ? fvar(n.folder) : ''}">
+    <button class="box" data-act="tick" data-id="${esc(i.id)}" aria-label="✓"></button>
+    <button class="mid" data-act="item" data-id="${esc(i.id)}"><b>${esc(i.text)}</b>${sub ? `<small>${sub}</small>` : ''}</button>
+    ${i.urgent ? '<i class="ti ti-star-filled star"></i>' : ''}</div>`;
+}
+function renderTodo() {
+  const open = todoOpen();
+  if (!open.length) return `<div class="empty-t"><i class="ti ti-circle-check"></i>${T.emptyTodo}</div>`;
+  const byDue = (a, b) => (a.due || '').localeCompare(b.due || '') || (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0);
+  const late = [], today = [], next = [], starred = [];
+  for (const i of open) {
+    const n = daysFromToday(i.due);
+    if (n === null) starred.push(i); else if (n < 0) late.push(i); else if (n === 0) today.push(i); else next.push(i);
+  }
+  const grp = (cls, title, list, isLate) => list.length
+    ? `<div class="grp ${cls}"><h5>${title} <span class="c">${list.length}</span></h5>${list.sort(byDue).map((i) => task(i, isLate)).join('')}</div>` : '';
+  return `<div class="hero"><span class="big">${open.length}</span><span class="lbl">${T.hero(today.length, late.length)}</span></div>`
+    + grp('late', T.late, late, true) + grp('today', T.today, today) + grp('', T.next, next) + grp('', T.starred, starred);
+}
+
+/* ── nota o lista aperta ── */
+function renderBar(n) {
+  const has = n.folder && folderOf(n.folder);
+  return `<div class="bar"><button class="icon-btn" data-act="back" aria-label="${T.back}"><i class="ti ti-arrow-left"></i></button>
+    <button class="fchip ${has ? '' : 'none'}" style="${fvar(n.folder)}" data-act="folder-sheet"><i class="dot"></i><span>${esc(has ? n.folder : T.noFolder)}</span></button>
+    <span class="sp"></span>
+    <button class="icon-btn" data-act="pin" aria-label="${T.pinned}"><i class="ti ${n.pinned ? 'ti-pin-filled' : 'ti-pin'}"></i></button></div>`;
+}
+function renderNote(n) {
+  return renderBar(n) + `<div class="doc">
+    <input class="title-in" id="title" maxlength="200" placeholder="${T.titlePh}" value="${esc(n.title)}">
+    <div class="meta">${T.edited} ${whenLabel(stampOf(n))}</div>
+    <textarea class="body-in" id="body" maxlength="5000" placeholder="${T.bodyPh}">${esc(n.text)}</textarea></div>
+    <div class="dock">
+      <button data-act="to-list"><i class="ti ti-list-check"></i>${T.toList}</button>
+      <button class="j" data-act="remind"><i class="ti ti-bell"></i>${T.remind}</button>
+      <button class="j" data-act="discuss"><i class="ti ti-message-circle"></i>${T.toJenny}</button>
+      <button class="del" data-act="delete"><i class="ti ti-trash"></i>${T.del}</button></div>`;
+}
+function itemRow(i) {
+  let due = '';
+  if (i.due) {
+    const d = daysFromToday(i.due);
+    due = `<span class="due ${d < 0 && !i.done ? 'late' : d <= 1 ? 'soon' : ''}"><i class="ti ti-calendar"></i>${dueLabel(i.due)}</span>`;
+  }
+  return `<li class="item ${i.done ? 'done' : ''}">
+    <button class="box" data-act="tick" data-id="${esc(i.id)}" aria-label="✓"></button>
+    <button class="t" data-act="item" data-id="${esc(i.id)}">${esc(i.text)}</button>${due}
+    ${i.done ? '' : `<button class="star ${i.urgent ? '' : 'off'}" data-act="star" data-id="${esc(i.id)}" aria-label="${T.urgent}"><i class="ti ${i.urgent ? 'ti-star-filled' : 'ti-star'}"></i></button>`}</li>`;
+}
+function renderList(n) {
+  const its = itemsOf(n.id), open = its.filter((i) => !i.done), done = its.filter((i) => i.done);
+  const pct = its.length ? Math.round(done.length / its.length * 100) : 0;
+  return renderBar(n) + `<div class="doc" style="${fvar(n.folder)}">
+    <input class="title-in" id="title" maxlength="200" placeholder="${T.titlePh}" value="${esc(n.title)}">
+    <div class="meta">${T.listMeta(done.length, its.length)}</div>
+    ${its.length ? `<div class="pbar"><b style="width:${pct}%"></b></div>` : ''}
+    <ul class="items">${open.map(itemRow).join('')}
+      <li class="item add"><span class="plus"><i class="ti ti-plus"></i></span><input id="add" maxlength="300" enterkeyhint="next" placeholder="${T.addPh}" autocomplete="off"></li></ul>
+    ${done.length ? `<button class="donehead" data-act="show-done"><i class="ti ${showDone ? 'ti-chevron-down' : 'ti-chevron-right'}"></i>${T.ticked(done.length)}</button>
+      ${showDone ? `<ul class="items">${done.map(itemRow).join('')}</ul>` : ''}` : ''}</div>
+    <div class="dock">
+      <button data-act="to-note"><i class="ti ti-align-left"></i>${T.toNote}</button>
+      <button class="j" data-act="remind"><i class="ti ti-bell"></i>${T.remind}</button>
+      <button data-act="clear-done" ${done.length ? '' : 'disabled'}><i class="ti ti-checks"></i>${T.clearDone}</button>
+      <button class="del" data-act="delete"><i class="ti ti-trash"></i>${T.del}</button></div>`;
+}
+
+/* ── cerca ── */
+function snippet(text, q) {
+  const low = text.toLocaleLowerCase(), at = low.indexOf(q);
+  if (at < 0) return esc(text.slice(0, 90));
+  const from = Math.max(0, at - 40), to = Math.min(text.length, at + q.length + 60);
+  return (from ? '…' : '') + esc(text.slice(from, at)) + `<mark>${esc(text.slice(at, at + q.length))}</mark>` + esc(text.slice(at + q.length, to)) + (to < text.length ? '…' : '');
+}
+function renderHits() {
+  const q = query.trim().toLocaleLowerCase();
+  if (!q) return '';
+  const hits = [];
+  for (const n of notes) {
+    const lines = n.kind === 'list' ? itemsOf(n.id).map((i) => i.text) : [n.text || ''];
+    const inTitle = (n.title || '').toLocaleLowerCase().includes(q);
+    const line = lines.find((l) => l.toLocaleLowerCase().includes(q));
+    if (!inTitle && line === undefined) continue;
+    const title = inTitle ? snippet(n.title, q) : esc(n.title);
+    hits.push(`<button class="hit" style="${fvar(n.folder)}" data-act="open" data-id="${esc(n.id)}"><b><i class="dot"></i>${title}</b>${line !== undefined ? `<small>${snippet(line, q)}</small>` : ''}</button>`);
+  }
+  return (hits.length ? hits.join('') : `<div class="hint">${T.noHits}</div>`)
+    + `<button class="hit ask" data-act="ask-search"><i class="ti ti-sparkles"></i>${esc(T.askSearch(query.trim()))}</button>`;
+}
+function renderSearch() {
+  return `<div class="bar"><button class="icon-btn" data-act="back" aria-label="${T.back}"><i class="ti ti-arrow-left"></i></button></div>
+    <div class="wrap" style="padding-top:0"><div class="search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="${T.searchPh}" value="${esc(query)}" autocomplete="off"></div>
+    <div class="hits" id="hits">${renderHits()}</div></div>`;
+}
+
+/* ── disegno ── */
+function render() {
+  let html;
+  if (view.v === 'note') {
+    const n = noteById(view.id);
+    if (!n) { view = { v: 'home', f: view.f }; html = renderHome(); }
+    else html = n.kind === 'list' ? renderList(n) : renderNote(n);
+  } else if (view.v === 'search') html = renderSearch();
+  else html = renderHome();
+  app.innerHTML = html;
+  syncTyping();
+  const body = document.getElementById('body');
+  if (body) grow(body);
+}
+function grow(el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; }
+function editing() {
+  const a = document.activeElement;
+  return a && app.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName);
+}
+async function refresh() {
+  await load();
+  if (sheet) paintSheet();
+  if (!editing()) render();
+}
+
+/* ── salvataggio di titolo e testo, a riposo ── */
+let saveTimer = 0, pending = null;
+function queueSave(id, patch) {
+  pending = { id, patch: Object.assign(pending && pending.id === id ? pending.patch : {}, patch) };
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flush, 700);
+}
+async function flush() {
+  clearTimeout(saveTimer);
+  if (!pending) return;
+  const { id, patch } = pending; pending = null;
+  const n = noteById(id);
+  if (!n) return;
+  if ('title' in patch && !patch.title.trim()) patch.title = T.untitled;
+  patch.updated = nowIso();
+  Object.assign(n, patch);
+  await act('notes.update', Object.assign({ id }, patch));
+}
+
+/* ── azioni ── */
+async function createFromCapture() {
+  const el = document.getElementById('cap');
+  const text = el ? el.value.trim() : '';
+  if (!text) return;
+  const folder = folderOf(view.f) ? view.f : '';
+  const { record } = await act('notes.add', { title: text, kind: capList ? 'list' : 'note', text: '', folder, pinned: false, updated: nowIso() });
+  notes.push(record);
+  if (capList) { capList = false; openNote(record.id); setTimeout(() => focusId('add'), 60); return; }
+  render(); focusId('cap');
+}
+function focusId(id) { const el = document.getElementById(id); if (el) el.focus(); }
+function openNote(id) {
+  view = { v: 'note', id, f: view.f };
+  showDone = false;
+  jenny.navigate('#note', view);
+  render(); window.scrollTo(0, 0);
+}
+async function addItem() {
+  const el = document.getElementById('add');
+  const text = el ? el.value.trim() : '';
+  if (!text || view.v !== 'note') return;
+  el.value = '';
+  const { record } = await act('items.add', { note: view.id, text, done: false, urgent: false, due: '', todo: false });
+  items.push(record);
+  touch(view.id);
+  render(); focusId('add');
+}
+function touch(id) {
+  const n = noteById(id);
+  if (!n) return;
+  n.updated = nowIso();
+  act('notes.update', { id, updated: n.updated }).catch(() => {});
+}
+async function setItem(i, patch) {
+  Object.assign(i, patch);
+  if ('due' in patch || 'urgent' in patch) { i.todo = !!i.due || !!i.urgent; patch.todo = i.todo; }
+  render(); if (sheet) paintSheet();
+  await act('items.update', Object.assign({ id: i.id }, patch));
+}
+async function tick(id) {
+  const i = itemById(id);
+  if (!i) return;
+  const fromTodo = view.v === 'home' && view.f === 'todo';
+  await setItem(i, { done: !i.done });
+  if (fromTodo && i.done) toast(T.done(i.text), () => setItem(i, { done: false }));
+}
+const notePut = (n) => ({ id: n.id, title: n.title || T.untitled, kind: n.kind, text: n.text || '', folder: n.folder || '', pinned: !!n.pinned, updated: n.updated || n.ts });
+const itemPut = (i) => ({ id: i.id, note: i.note, text: i.text, done: !!i.done, urgent: !!i.urgent, due: i.due || '', todo: !!i.todo });
+async function putBack(ns, is) {
+  for (const n of ns) await act('notes.set', notePut(n));
+  for (const i of is) await act('items.set', itemPut(i));
+  await refresh();
+}
+async function deleteNote() {
+  const n = noteById(view.id);
+  if (!n) return;
+  clearTimeout(saveTimer); pending = null;
+  const its = itemsOf(n.id);
+  for (const i of its) await act('items.delete', { id: i.id });
+  await act('notes.delete', { id: n.id });
+  notes = notes.filter((x) => x !== n); items = items.filter((i) => i.note !== n.id);
+  jenny.back();
+  toast(T.deleted(n.title || T.untitled), () => putBack([n], its));
+}
+async function removeItem(i) {
+  dlg.close();
+  items = items.filter((x) => x !== i);
+  render();
+  await act('items.delete', { id: i.id });
+  toast(T.removed(i.text), () => putBack([], [i]));
+}
+async function clearDone() {
+  const done = itemsOf(view.id).filter((i) => i.done);
+  if (!done.length) return;
+  items = items.filter((i) => !done.includes(i));
+  showDone = false; render();
+  for (const i of done) await act('items.delete', { id: i.id });
+  toast(T.cleared(done.length), () => putBack([], done));
+}
+// «- latte», «[x] pane», «• uova»: i segni di elenco più comuni diventano voci
+async function noteToList() {
+  await flush();
+  const n = noteById(view.id);
+  const lines = (n.text || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  for (const raw of lines) {
+    const done = /^\[[xX]\]/.test(raw);
+    const text = raw.replace(/^(\[[ xX]?\]|[-*•·]|\d+[.)])\s*/, '').trim().slice(0, 300);
+    if (text) items.push((await act('items.add', { note: n.id, text, done, urgent: false, due: '', todo: false })).record);
+  }
+  Object.assign(n, { kind: 'list', text: '', updated: nowIso() });
+  await act('notes.update', { id: n.id, kind: 'list', text: '', updated: n.updated });
+  render();
+}
+async function listToNote() {
+  const n = noteById(view.id);
+  const its = itemsOf(n.id);
+  const text = its.map((i) => `${i.done ? '[x] ' : '- '}${i.text}`).join('\n').slice(0, 5000);
+  Object.assign(n, { kind: 'note', text, updated: nowIso() });
+  await act('notes.update', { id: n.id, kind: 'note', text, updated: n.updated });
+  for (const i of its) await act('items.delete', { id: i.id });
+  items = items.filter((i) => i.note !== n.id);
+  render();
+}
+
+/* ── fogli ── */
+function openSheet(s) { sheet = s; paintSheet(); if (!dlg.open) dlg.showModal(); }
+function paintSheet() {
+  if (!sheet) return;
+  let html = '';
+  if (sheet.kind === 'move') {
+    const n = noteById(view.id);
+    if (!n) { dlg.close(); return; }
+    const count = (name) => notes.filter((x) => x.folder === name).length;
+    html = `<h3>${T.moveTo}</h3>
+      ${folders.map((f) => `<button class="opt ${n.folder === f.name ? 'sel' : ''}" style="--f:${COLORS[f.color] || COLORS.sage}" data-act="move" data-f="${esc(f.name)}"><span class="sw"><i></i></span><span class="nm">${esc(f.name)}</span><span class="c">${count(f.name)}</span></button>`).join('')}
+      <button class="opt ${n.folder && folderOf(n.folder) ? '' : 'sel'}" style="--f:var(--text3)" data-act="move" data-f=""><span class="sw"><i></i></span><span class="nm">${T.noFolder}</span><span class="c"></span></button>
+      ${sheet.adding ? folderForm(T.create) : `<button class="opt new" data-act="sheet-new-folder"><span class="sw"><i class="ti ti-plus"></i></span>${T.newFolder}</button>`}`;
+  } else if (sheet.kind === 'folder') {
+    html = `<h3>${sheet.name ? T.folderTitle : T.newFolder}</h3>${folderForm(sheet.name ? T.save : T.create)}
+      ${sheet.name ? `<button class="line del" data-act="folder-delete"><i class="ti ti-trash"></i>${T.delFolder}</button>` : ''}`;
+  } else if (sheet.kind === 'item') {
+    const i = itemById(sheet.id);
+    if (!i) { dlg.close(); return; }
+    const d = i.due || '';
+    const quick = [[T.today, addDays(0)], [T.tomorrow, addDays(1)], [T.saturday, nextSaturday()]];
+    const isQuick = quick.some((q) => q[1] === d);
+    html = `<input class="field" id="itext" maxlength="300" value="${esc(i.text)}">
+      <div class="lab">${T.by}</div><div class="dates">
+      ${quick.map(([l, v]) => `<button class="${d === v ? 'on' : ''}" data-act="due" data-due="${v}">${l}</button>`).join('')}
+      <label class="${d && !isQuick ? 'on' : ''}"><i class="ti ti-calendar"></i>${d && !isQuick ? esc(dueLabel(d)) : T.pick}<input type="date" id="idate" value="${esc(d)}"></label>
+      <button class="${d ? '' : 'on'}" data-act="due" data-due="">${T.none}</button></div>
+      <button class="line" data-act="item-urgent"><i class="ti ti-star"></i>${T.urgent}<span class="tog ${i.urgent ? 'on' : ''}"></span></button>
+      <button class="line j" data-act="item-remind"><i class="ti ti-bell"></i>${T.askJenny}</button>
+      <button class="line del" data-act="item-remove"><i class="ti ti-trash"></i>${T.removeItem}</button>`;
+  }
+  dlg.innerHTML = `<div class="in"><span class="grab"></span>${html}</div>`;
+}
+function folderForm(label) {
+  const c = sheet.color || 'sage';
+  return `<input class="field" id="fname" maxlength="40" placeholder="${T.folderName}" value="${esc(sheet.draft ?? sheet.name ?? '')}">
+    <div class="swatches">${Object.entries(COLORS).map(([k, v]) => `<button class="${k === c ? 'on' : ''}" style="--f:${v}" data-act="swatch" data-c="${k}" aria-label="${k}"></button>`).join('')}</div>
+    <div class="btn-row"><button class="btn-primary" data-act="folder-save">${label}</button></div>`;
+}
+function freeColor() { return Object.keys(COLORS).find((k) => !folders.some((f) => f.color === k)) || 'sage'; }
+async function saveFolder() {
+  const name = (document.getElementById('fname').value || '').trim().slice(0, 40);
+  if (!name) return focusId('fname');
+  const color = sheet.color || 'sage';
+  const clash = folders.find((f) => f.name.toLocaleLowerCase() === name.toLocaleLowerCase() && f.name !== sheet.name);
+  if (clash) return toast(T.folderExists);
+  if (sheet.kind === 'folder' && sheet.name) {          // rinomina o ricolora
+    const f = folderOf(sheet.name), old = sheet.name;
+    await act('folders.update', { id: f.id, name, color });
+    if (name !== old) for (const n of notes.filter((x) => x.folder === old)) await act('notes.update', { id: n.id, folder: name });
+    if (view.f === old) view.f = name;
+  } else {
+    await act('folders.add', { name, color });
+    if (sheet.kind === 'move') {
+      await act('notes.update', { id: view.id, folder: name, updated: nowIso() });
+    } else view.f = name;
+  }
+  sheet = null; dlg.close();
+  await refresh(); render();
+}
+async function deleteFolder() {
+  const f = folderOf(sheet.name);
+  if (!f) return;
+  const moved = notes.filter((n) => n.folder === f.name);
+  for (const n of moved) await act('notes.update', { id: n.id, folder: '' });
+  await act('folders.delete', { id: f.id });
+  sheet = null; dlg.close(); view.f = 'all';
+  await refresh(); render();
+  toast(T.folderDeleted(f.name), async () => {
+    await act('folders.add', { name: f.name, color: f.color });
+    for (const n of moved) await act('notes.update', { id: n.id, folder: f.name });
+    view.f = f.name; await refresh(); render();
+  });
+}
+async function moveTo(name) {
+  const n = noteById(view.id);
+  sheet = null; dlg.close();
+  if (!n || (n.folder || '') === name) return;
+  Object.assign(n, { folder: name, updated: nowIso() });
+  render();
+  await act('notes.update', { id: n.id, folder: name, updated: n.updated });
+}
+function saveItemText() {
+  const el = document.getElementById('itext');
+  const i = sheet && sheet.kind === 'item' && itemById(sheet.id);
+  if (!el || !i) return;
+  const text = el.value.trim().slice(0, 300);
+  if (text && text !== i.text) setItem(i, { text });
+}
+
+/* ── tocchi ── */
+document.addEventListener('click', async (e) => {
+  if (e.target === dlg) { dlg.close(); return; }
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const a = el.dataset.act, id = el.dataset.id;
+  if (a === 'tick') e.stopPropagation();
+  switch (a) {
+    case 'filter':
+      if (el.dataset.f === view.f && folderOf(view.f)) {
+        const f = folderOf(view.f);
+        openSheet({ kind: 'folder', name: f.name, color: f.color });
+      } else { view.f = el.dataset.f; render(); }
+      break;
+    case 'new-folder': openSheet({ kind: 'folder', name: '', color: freeColor() }); setTimeout(() => focusId('fname'), 60); break;
+    case 'search': view = { v: 'search', f: view.f }; jenny.navigate('#search', view); render(); focusId('q'); break;
+    case 'cap-mode': capList = !capList; {
+      const v = document.getElementById('cap') ? document.getElementById('cap').value : '';
+      render(); const c = document.getElementById('cap'); c.value = v; syncGo(); c.focus(); } break;
+    case 'cap-go': await createFromCapture(); break;
+    case 'open': openNote(id); break;
+    case 'back': await flush(); jenny.back(); break;
+    case 'tick': await tick(id); break;
+    case 'star': { const i = itemById(id); if (i) await setItem(i, { urgent: !i.urgent }); } break;
+    case 'item': openSheet({ kind: 'item', id }); break;
+    case 'show-done': showDone = !showDone; render(); break;
+    case 'pin': { await flush(); const n = noteById(view.id); n.pinned = !n.pinned; render();
+      await act('notes.update', { id: n.id, pinned: n.pinned }); } break;
+    case 'folder-sheet': await flush(); openSheet({ kind: 'move', color: freeColor() }); break;
+    case 'move': await moveTo(el.dataset.f); break;
+    case 'sheet-new-folder': sheet.adding = true; paintSheet(); focusId('fname'); break;
+    case 'swatch': sheet.draft = document.getElementById('fname').value; sheet.color = el.dataset.c; paintSheet(); break;
+    case 'folder-save': await saveFolder(); break;
+    case 'folder-delete': await deleteFolder(); break;
+    case 'due': { saveItemText(); const i = itemById(sheet.id); if (i) await setItem(i, { due: el.dataset.due }); } break;
+    case 'item-urgent': { saveItemText(); const i = itemById(sheet.id); if (i) await setItem(i, { urgent: !i.urgent }); } break;
+    case 'item-remind': { saveItemText(); const i = itemById(sheet.id); dlg.close(); if (i) jenny.discuss(T.remindItem(i.text)); } break;
+    case 'item-remove': { const i = itemById(sheet.id); if (i) await removeItem(i); } break;
+    case 'to-list': await noteToList(); break;
+    case 'to-note': await listToNote(); break;
+    case 'clear-done': await clearDone(); break;
+    case 'delete': await deleteNote(); break;
+    case 'remind': { await flush(); const n = noteById(view.id); jenny.discuss(n.kind === 'list' ? T.remindList(n.title) : T.remindNote(n.title)); } break;
+    case 'discuss': { await flush(); jenny.discuss(T.discussNote(noteById(view.id).title)); } break;
+    case 'ask-search': jenny.discuss(T.askSearchText(query.trim())); break;
+    case 'undo': { const u = toastUndo; toastEl.hidden = true; toastUndo = null; if (u) await u(); } break;
+  }
+});
+
+function syncGo() {
+  const c = document.getElementById('cap'), go = app.querySelector('[data-act="cap-go"]');
+  if (c && go) go.hidden = !c.value.trim();
+}
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'cap') syncGo();
+  else if (t.id === 'title' && view.v === 'note') queueSave(view.id, { title: t.value });
+  else if (t.id === 'body' && view.v === 'note') { grow(t); queueSave(view.id, { text: t.value }); }
+  else if (t.id === 'q') { query = t.value; document.getElementById('hits').innerHTML = renderHits(); }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.id === 'idate' && sheet && sheet.kind === 'item') { const i = itemById(sheet.id); if (i) setItem(i, { due: t.value || '' }); }
+  else if (t.id === 'itext') saveItemText();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  const t = e.target;
+  if (t.id === 'cap') { e.preventDefault(); createFromCapture(); }
+  else if (t.id === 'add') { e.preventDefault(); addItem(); }
+  else if (t.id === 'title') { e.preventDefault(); focusId(document.getElementById('body') ? 'body' : 'add'); }
+  else if (t.id === 'itext') { e.preventDefault(); saveItemText(); dlg.close(); }
+  else if (t.id === 'fname') { e.preventDefault(); saveFolder(); }
+});
+// con la tastiera aperta la barra in basso si toglie di mezzo
+// (la tastiera rimpicciolisce il riquadro: chiusa con Indietro, il campo resta a fuoco ma la barra torna)
+const typingField = (t) => t && t.closest && t.closest('.doc') && /^(INPUT|TEXTAREA)$/.test(t.tagName);
+let tallest = innerHeight;
+function syncTyping() {
+  tallest = Math.max(tallest, innerHeight);
+  document.body.classList.toggle('typing', !!typingField(document.activeElement) && innerHeight < tallest - 120);
+}
+document.addEventListener('focusin', () => setTimeout(syncTyping, 0));
+document.addEventListener('focusout', () => setTimeout(syncTyping, 0));
+window.addEventListener('resize', syncTyping);
+// una voce scritta e lasciata lì non si perde
+document.addEventListener('focusout', (e) => { if (e.target.id === 'add' && e.target.value.trim()) addItem(); });
+dlg.addEventListener('close', () => { saveItemText(); sheet = null; });
+
+window.addEventListener('popstate', async (e) => {
+  await flush();
+  const s = e.state;
+  view = s && s.v ? s : { v: 'home', f: view.f };
+  if (view.v !== 'search') query = '';
+  render();
+});
+window.addEventListener('jenny:data-changed', refresh);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+
+(async () => {
+  /* La schedina «Da fare» della bacheca apre l'app sulle cose da fare (`jenny.page`). */
+  if (jenny.page === 'todo') view.f = 'todo';
+  try { await load(); }
+  catch (e) { app.innerHTML = `<div class="empty-t"><i class="ti ti-alert-triangle"></i>${T.error}</div>`; return; }
+  render();
+})();
+</script>
+</body>
+</html>

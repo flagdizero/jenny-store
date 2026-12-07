@@ -1,0 +1,927 @@
+{"ex_tr": "Salut, je suis Tom.", "id": "w-hallo", "tr": "salut, bonjour"}
+{"ex_tr": "Bonjour, Madame Müller !", "id": "w-gutentag", "tr": "bonjour"}
+{"ex_tr": "Bonjour, Anna !", "id": "w-gutenmorgen", "tr": "bonjour (le matin)"}
+{"ex_tr": "Bonsoir, Monsieur Schmidt !", "id": "w-gutenabend", "tr": "bonsoir"}
+{"ex_tr": "Salut, Tom !", "id": "w-tschuess", "tr": "salut, au revoir (en partant)"}
+{"ex_tr": "Au revoir, Madame Weber !", "id": "w-aufwiedersehen", "tr": "au revoir"}
+{"ex_tr": "Je suis Marco.", "id": "w-ich", "tr": "je, moi"}
+{"ex_tr": "Tu es Lisa ?", "id": "w-du", "tr": "tu, toi (à quelqu'un que tu tutoies)"}
+{"ex_tr": "Moi, je suis Anna, et toi, tu es Tom.", "id": "w-sein", "tr": "être"}
+{"ex_tr": "Je m'appelle Giulia.", "id": "w-heissen", "tr": "s'appeler"}
+{"ex_tr": "Je m'appelle Paul.", "id": "w-name-der", "tr": "le nom"}
+{"ex_tr": "Mon nom, c'est Lisa.", "id": "w-mein", "tr": "mon, ma"}
+{"ex_tr": "Quel est ton nom ?", "id": "w-dein", "tr": "ton, ta (à quelqu'un que tu tutoies)"}
+{"ex_tr": "Comment tu t'appelles ?", "id": "w-wie", "tr": "comment"}
+{"ex_tr": "D'où viens-tu ?", "id": "w-woher", "tr": "d'où"}
+{"ex_tr": "Je viens de Bologne.", "id": "w-kommen", "tr": "venir"}
+{"ex_tr": "Tom vient de Hambourg.", "id": "w-aus", "tr": "de (provenance) ; hors de"}
+{"ex_tr": "Marco vient d'Italie.", "id": "w-italien-c", "tr": "l'Italie"}
+{"ex_tr": "Anna vient d'Allemagne.", "id": "w-deutschland-c", "tr": "l'Allemagne"}
+{"ex_tr": "Oui, je suis Anna.", "id": "w-ja", "tr": "oui"}
+{"ex_tr": "Non, je suis Lisa.", "id": "w-nein", "tr": "non"}
+{"ex_tr": "Moi, c'est Tom. Et toi ?", "id": "w-und", "tr": "et"}
+{"ex_tr": "Voici M. Müller.", "id": "w-herr-der", "tr": "monsieur ; le monsieur"}
+{"ex_tr": "Voici Mme Rossi.", "id": "w-frau-die", "tr": "madame ; la femme"}
+{"ex_tr": "Anna et Tom sont allemands.", "id": "w-deutsche-der", "tr": "l'Allemand, l'Allemande (personne)"}
+{"ex_tr": "Comment s'appelle la dame ?", "id": "w-dame-die", "tr": "la dame"}
+{"ex_tr": "Bienvenue, Marco !", "id": "w-herzlichwillkommen", "tr": "bienvenue"}
+{"ex_tr": "D'où viens-tu ? – D'Europe, d'Italie.", "id": "w-europa-c", "tr": "l'Europe"}
+{"ex_tr": "Comment vas-tu, Anna ?", "id": "w-gehen", "tr": "aller"}
+{"ex_tr": "Comme ci, comme ça, merci.", "id": "w-es", "tr": "il, elle (neutre) ; ça"}
+{"ex_tr": "Voici Tom. Il vient de Hambourg.", "id": "w-er", "tr": "il, lui"}
+{"ex_tr": "Voici Lisa. Elle habite à Cologne.", "id": "w-sie", "tr": "elle ; ils, elles"}
+{"ex_tr": "Je vais bien.", "id": "w-gut", "tr": "bon, bien"}
+{"ex_tr": "Je vais mal.", "id": "w-schlecht", "tr": "mauvais, mal"}
+{"ex_tr": "Je suis très fatiguée.", "id": "w-sehr", "tr": "très"}
+{"ex_tr": "Bien, merci. Et toi ?", "id": "w-danke", "tr": "merci"}
+{"ex_tr": "Pardon ? Tu habites où ?", "id": "w-bitte", "tr": "s'il te plaît, s'il vous plaît ; je t'en prie"}
+{"ex_tr": "Moi aussi, je viens d'Italie.", "id": "w-auch", "tr": "aussi"}
+{"ex_tr": "Tom n'habite pas à Berlin.", "id": "w-nicht", "tr": "ne… pas"}
+{"ex_tr": "Luca est fatigué, mais pas très.", "id": "w-aber", "tr": "mais"}
+{"ex_tr": "Tu es fatiguée, Sara ?", "id": "w-muede", "tr": "fatigué"}
+{"ex_tr": "J'habite à Munich.", "id": "w-wohnen", "tr": "habiter"}
+{"ex_tr": "Tu habites où ?", "id": "w-wo", "tr": "où"}
+{"ex_tr": "Paul habite à Hambourg.", "id": "w-in", "tr": "dans, à, en"}
+{"ex_tr": "Cologne est une ville d'Allemagne.", "id": "w-stadt-die", "tr": "la ville"}
+{"ex_tr": "Zéro plus zéro, ça fait zéro.", "id": "w-null", "tr": "zéro"}
+{"ex_tr": "Deux plus un, ça fait trois.", "id": "w-eins", "tr": "un (en comptant)"}
+{"ex_tr": "Un plus un, ça fait deux.", "id": "w-zwei", "tr": "deux"}
+{"ex_tr": "Trois plus trois, ça fait six.", "id": "w-drei", "tr": "trois"}
+{"ex_tr": "Deux plus deux, ça fait quatre.", "id": "w-vier", "tr": "quatre"}
+{"ex_tr": "Quatre plus un, ça fait cinq.", "id": "w-fuenf", "tr": "cinq"}
+{"ex_tr": "Six plus un, ça fait sept.", "id": "w-sechs", "tr": "six"}
+{"ex_tr": "Sept plus un, ça fait huit.", "id": "w-sieben", "tr": "sept"}
+{"ex_tr": "Cinq plus trois, ça fait huit.", "id": "w-acht", "tr": "huit"}
+{"ex_tr": "Neuf, huit, sept… zéro !", "id": "w-neun", "tr": "neuf"}
+{"ex_tr": "Cinq plus cinq, ça fait dix.", "id": "w-zehn", "tr": "dix"}
+{"ex_tr": "Alors, tu habites où ?", "id": "w-also", "tr": "donc, alors"}
+{"ex_tr": "Tom arrive tout de suite.", "id": "w-gleich", "tr": "tout de suite ; pareil"}
+{"ex_tr": "Je prends un café.", "id": "w-kaffee-der", "tr": "le café (la boisson)"}
+{"ex_tr": "Tu veux un thé ?", "id": "w-tee-der", "tr": "le thé"}
+{"ex_tr": "Une eau, s'il vous plaît.", "id": "w-wasser-das", "tr": "l'eau"}
+{"ex_tr": "Tom boit une bière.", "id": "w-bier-das", "tr": "la bière"}
+{"ex_tr": "Un vin et une bière, s'il vous plaît.", "id": "w-wein-der", "tr": "le vin"}
+{"ex_tr": "Je voudrais encore du lait, s'il vous plaît.", "id": "w-milch-die", "tr": "le lait"}
+{"ex_tr": "Le gâteau est très bon !", "id": "w-kuchen-der", "tr": "le gâteau"}
+{"ex_tr": "Le pain coûte deux euros.", "id": "w-brot-das", "tr": "le pain"}
+{"ex_tr": "Où est le café, s'il vous plaît ?", "id": "w-cafe-das", "tr": "le café (l'endroit)"}
+{"ex_tr": "Je voudrais un thé, s'il vous plaît.", "id": "w-moechten", "tr": "je voudrais (vouloir, poliment)"}
+{"ex_tr": "Tu prends quoi, Lisa ?", "id": "w-nehmen", "tr": "prendre"}
+{"ex_tr": "Tu bois quoi ?", "id": "w-trinken", "tr": "boire"}
+{"ex_tr": "Marco mange du gâteau et boit un café.", "id": "w-essen", "tr": "manger"}
+{"ex_tr": "Tu veux boire quoi ?", "id": "w-was", "tr": "que, quoi"}
+{"ex_tr": "Combien coûte un café ?", "id": "w-kosten", "tr": "coûter"}
+{"ex_tr": "Le thé coûte trois euros.", "id": "w-euro-der", "tr": "l'euro"}
+{"ex_tr": "Je voudrais payer, s'il vous plaît.", "id": "w-zahlen", "tr": "payer"}
+{"ex_tr": "Anna et Tom paient ensemble.", "id": "w-zusammen", "tr": "ensemble"}
+{"ex_tr": "Ensemble ou séparément ?", "id": "w-getrennt", "tr": "séparément (chacun paie sa part)"}
+{"ex_tr": "Tu veux du café ou du thé ?", "id": "w-oder", "tr": "ou"}
+{"ex_tr": "Encore une bière, s'il vous plaît !", "id": "w-noch", "tr": "encore"}
+{"ex_tr": "Ça fait onze euros.", "id": "w-elf", "tr": "onze"}
+{"ex_tr": "En tout, ça fait douze euros.", "id": "w-zwoelf", "tr": "douze"}
+{"ex_tr": "Une boisson coûte trois euros.", "id": "w-getraenk-das", "tr": "la boisson"}
+{"ex_tr": "Je voudrais un jus, s'il vous plaît.", "id": "w-saft-der", "tr": "le jus"}
+{"ex_tr": "Un verre d'eau, s'il vous plaît.", "id": "w-glas-das", "tr": "le verre"}
+{"ex_tr": "Je mange deux petits pains.", "id": "w-broetchen-das", "tr": "le petit pain"}
+{"ex_tr": "Un thé sans lait, s'il vous plaît.", "id": "w-ohne", "tr": "sans"}
+{"ex_tr": "Bon appétit, Lisa !", "id": "w-gutenappetit", "tr": "bon appétit"}
+{"ex_tr": "Nous apprenons l'allemand ensemble.", "id": "w-wir", "tr": "nous"}
+{"ex_tr": "D'où venez-vous ?", "id": "w-ihr", "tr": "vous (à plusieurs personnes que tu tutoies)"}
+{"ex_tr": "D'où venez-vous, Madame Weber ?", "id": "w-sie-c", "tr": "vous (politesse)"}
+{"ex_tr": "Nous avons un professeur de Vienne.", "id": "w-haben", "tr": "avoir"}
+{"ex_tr": "Qu'est-ce que tu fais à Berlin ?", "id": "w-machen", "tr": "faire"}
+{"ex_tr": "Lisa apprend l'italien à Rome.", "id": "w-lernen", "tr": "apprendre"}
+{"ex_tr": "Tu as quel âge ?", "id": "w-alt", "tr": "vieux ; (pour l'âge) … ans"}
+{"ex_tr": "Tom a 25 ans.", "id": "w-jahr-das", "tr": "l'an, l'année"}
+{"ex_tr": "Je travaille à Francfort.", "id": "w-arbeiten", "tr": "travailler"}
+{"ex_tr": "Elle travaille comme médecin.", "id": "w-als", "tr": "comme, en tant que"}
+{"ex_tr": "Tu fais quoi comme métier ?", "id": "w-beruf-der", "tr": "le métier, la profession"}
+{"ex_tr": "M. Weber est professeur.", "id": "w-lehrer-der", "tr": "le professeur, l'enseignant"}
+{"ex_tr": "Mme Fischer est professeure à Cologne.", "id": "w-lehrerin-die", "tr": "la professeure, l'enseignante"}
+{"ex_tr": "Max est médecin à Berlin.", "id": "w-arzt-der", "tr": "le médecin"}
+{"ex_tr": "Vous êtes médecin, Madame Wagner ?", "id": "w-aerztin-die", "tr": "la médecin (une femme)"}
+{"ex_tr": "Je suis étudiant à Bologne.", "id": "w-student-der", "tr": "l'étudiant"}
+{"ex_tr": "Lena est étudiante à Vienne.", "id": "w-studentin-die", "tr": "l'étudiante"}
+{"ex_tr": "Tu parles anglais ?", "id": "w-sprechen", "tr": "parler"}
+{"ex_tr": "Tu apprends l'allemand ?", "id": "w-deutsch-c", "tr": "l'allemand (la langue)"}
+{"ex_tr": "Anna parle très bien italien.", "id": "w-italienisch-c", "tr": "l'italien (la langue)"}
+{"ex_tr": "Il parle anglais et allemand.", "id": "w-englisch-c", "tr": "l'anglais (la langue)"}
+{"ex_tr": "Je parle un peu allemand.", "id": "w-einbisschen", "tr": "un peu"}
+{"ex_tr": "Vous travaillez vraiment beaucoup !", "id": "w-viel", "tr": "beaucoup"}
+{"ex_tr": "J'ai vingt ans.", "id": "w-zwanzig", "tr": "vingt"}
+{"ex_tr": "Nous sommes trente étudiants.", "id": "w-dreissig", "tr": "trente"}
+{"ex_tr": "Pourquoi tu apprends l'allemand ?", "id": "w-warum", "tr": "pourquoi"}
+{"ex_tr": "Sara fait ses études à Bologne.", "id": "w-studieren", "tr": "faire des études (à l'université)"}
+{"ex_tr": "C'est votre professeur ?", "id": "w-euer", "tr": "votre (à plusieurs personnes que tu tutoies)"}
+{"ex_tr": "C'est mon premier formulaire en allemand.", "id": "w-erste", "tr": "premier"}
+{"ex_tr": "Mon deuxième prénom, c'est Sofia.", "id": "w-zweite", "tr": "deuxième, second"}
+{"ex_tr": "Voici le formulaire.", "id": "w-formular-das", "tr": "le formulaire"}
+{"ex_tr": "Remplissez le formulaire, s'il vous plaît.", "id": "w-ausfuellen", "tr": "remplir (un formulaire)"}
+{"ex_tr": "Signez le formulaire, s'il vous plaît.", "id": "w-unterschreiben", "tr": "signer"}
+{"ex_tr": "Votre signature, s'il vous plaît !", "id": "w-unterschrift-die", "tr": "la signature"}
+{"ex_tr": "Mon prénom, c'est Luca.", "id": "w-vorname-der", "tr": "le prénom"}
+{"ex_tr": "Quel est votre nom de famille ?", "id": "w-familienname-der", "tr": "le nom de famille"}
+{"ex_tr": "Mon lieu de naissance, c'est Naples.", "id": "w-geburtsort-der", "tr": "le lieu de naissance"}
+{"ex_tr": "Votre année de naissance, s'il vous plaît ? – 1998.", "id": "w-geburtsjahr-das", "tr": "l'année de naissance"}
+{"ex_tr": "Je suis né à Turin.", "id": "w-geboren", "tr": "né"}
+{"ex_tr": "J'ai 25 ans et je suis célibataire.", "id": "w-ledig", "tr": "célibataire"}
+{"ex_tr": "Quelle est votre situation de famille ? – Célibataire.", "id": "w-familienstand-der", "tr": "la situation de famille"}
+{"ex_tr": "Le prénom Luca est masculin.", "id": "w-maennlich", "tr": "masculin"}
+{"ex_tr": "Masculin ou féminin ? – Féminin.", "id": "w-weiblich", "tr": "féminin"}
+{"ex_tr": "Mon code postal, c'est 50667.", "id": "w-postleitzahl-die", "tr": "le code postal"}
+{"ex_tr": "Quel est l'indicatif, s'il vous plaît ?", "id": "w-vorwahl-die", "tr": "l'indicatif (téléphonique)"}
+{"ex_tr": "La date et la signature, s'il vous plaît.", "id": "w-datum-das", "tr": "la date"}
+{"ex_tr": "Épelez-le, s'il vous plaît.", "id": "w-buchstabieren", "tr": "épeler"}
+{"ex_tr": "Mon prénom a six lettres.", "id": "w-buchstabe-der", "tr": "la lettre (de l'alphabet)"}
+{"ex_tr": "Sans signature, le formulaire n'est pas valable.", "id": "w-gueltig", "tr": "valable"}
+{"ex_tr": "Civilité : Monsieur ou Madame ?", "id": "w-anrede-die", "tr": "la civilité (Monsieur, Madame)"}
+{"ex_tr": "Je voudrais m'inscrire.", "id": "w-anmelden", "tr": "inscrire ; (sich anmelden) s'inscrire"}
+{"ex_tr": "L'inscription coûte vingt euros.", "id": "w-anmeldung-die", "tr": "l'inscription"}
+{"ex_tr": "Vous avez de la famille en Allemagne ?", "id": "w-verwandte-der", "tr": "le parent (de la famille, pas le père ni la mère)"}
+{"ex_tr": "Mon mari vient de Hambourg.", "id": "w-ehemann-der", "tr": "le mari"}
+{"ex_tr": "Beaucoup d'étrangers habitent à Cologne.", "id": "w-auslaender-der", "tr": "l'étranger"}
+{"ex_tr": "Bianchi est un nom étranger.", "id": "w-auslaendisch", "tr": "étranger"}
+{"ex_tr": "Le fonctionnaire parle aussi anglais.", "id": "w-beamte-der", "tr": "le fonctionnaire"}
+{"ex_tr": "Prenez la feuille, s'il vous plaît.", "id": "w-bogen-der", "tr": "la feuille, le questionnaire"}
+{"ex_tr": "Voici ma famille.", "id": "w-familie-die", "tr": "la famille"}
+{"ex_tr": "Ma mère s'appelle Julia.", "id": "w-mutter-die", "tr": "la mère"}
+{"ex_tr": "Mon père est médecin.", "id": "w-vater-der", "tr": "le père"}
+{"ex_tr": "Mes parents habitent à Rome.", "id": "w-eltern-die", "tr": "les parents (le père et la mère)"}
+{"ex_tr": "Tu as un frère ?", "id": "w-bruder-der", "tr": "le frère"}
+{"ex_tr": "Ma sœur apprend l'allemand.", "id": "w-schwester-die", "tr": "la sœur"}
+{"ex_tr": "Nous avons deux enfants.", "id": "w-kind-das", "tr": "l'enfant"}
+{"ex_tr": "Son fils est étudiant.", "id": "w-sohn-der", "tr": "le fils"}
+{"ex_tr": "Sa fille a dix ans.", "id": "w-tochter-die", "tr": "la fille (de quelqu'un)"}
+{"ex_tr": "Voici mon mari, Paul.", "id": "w-mann-der", "tr": "l'homme ; le mari"}
+{"ex_tr": "Tu es marié ?", "id": "w-verheiratet", "tr": "marié"}
+{"ex_tr": "Paul et sa femme habitent à Vienne.", "id": "w-seine", "tr": "son, sa, ses (à lui)"}
+{"ex_tr": "Lena et sa mère boivent un café.", "id": "w-ihre", "tr": "son, sa, ses (à elle) ; leur"}
+{"ex_tr": "Notre chien s'appelle Max.", "id": "w-unser", "tr": "notre"}
+{"ex_tr": "Voici une photo d'Italie.", "id": "w-foto-das", "tr": "la photo"}
+{"ex_tr": "Voici mon frère.", "id": "w-hier", "tr": "ici"}
+{"ex_tr": "Là, c'est ma sœur.", "id": "w-da", "tr": "là"}
+{"ex_tr": "Qui est-ce ?", "id": "w-wer", "tr": "qui"}
+{"ex_tr": "Mon frère est encore petit.", "id": "w-klein", "tr": "petit"}
+{"ex_tr": "Ton fils est très grand !", "id": "w-gross", "tr": "grand"}
+{"ex_tr": "Ta mère est très jeune.", "id": "w-jung", "tr": "jeune"}
+{"ex_tr": "Nous avons un chien.", "id": "w-hund-der", "tr": "le chien"}
+{"ex_tr": "Les enfants adorent le chien.", "id": "w-lieben", "tr": "aimer"}
+{"ex_tr": "Ma grand-mère habite à Naples.", "id": "w-grossmutter-die", "tr": "la grand-mère"}
+{"ex_tr": "Mon grand-père est très âgé.", "id": "w-grossvater-der", "tr": "le grand-père"}
+{"ex_tr": "Mamie, comment ça va ?", "id": "w-oma-die", "tr": "mamie"}
+{"ex_tr": "Papi boit un café.", "id": "w-opa-der", "tr": "papi"}
+{"ex_tr": "La petite fille s'appelle Mia.", "id": "w-maedchen-das", "tr": "la fille, la petite fille (neutre en allemand !)"}
+{"ex_tr": "Le bébé est tout petit.", "id": "w-baby-das", "tr": "le bébé"}
+{"ex_tr": "Lisa et Tom se marient.", "id": "w-heiraten", "tr": "se marier"}
+{"ex_tr": "J'ai treize ans.", "id": "w-dreizehn", "tr": "treize"}
+{"ex_tr": "Ça coûte quatorze euros.", "id": "w-vierzehn", "tr": "quatorze"}
+{"ex_tr": "Ma fille a quinze ans.", "id": "w-fuenfzehn", "tr": "quinze"}
+{"ex_tr": "Nous sommes seize étudiants.", "id": "w-sechzehn", "tr": "seize"}
+{"ex_tr": "Lena a dix-sept ans.", "id": "w-siebzehn", "tr": "dix-sept"}
+{"ex_tr": "Ça fait dix-huit euros, s'il vous plaît.", "id": "w-achtzehn", "tr": "dix-huit"}
+{"ex_tr": "Mon frère a dix-neuf ans.", "id": "w-neunzehn", "tr": "dix-neuf"}
+{"ex_tr": "Quarante centimes, s'il vous plaît.", "id": "w-vierzig", "tr": "quarante"}
+{"ex_tr": "Une pomme coûte cinquante centimes.", "id": "w-fuenfzig", "tr": "cinquante"}
+{"ex_tr": "Ma mère a soixante ans.", "id": "w-sechzig", "tr": "soixante"}
+{"ex_tr": "C'est soixante-dix centimes la pièce.", "id": "w-siebzig", "tr": "soixante-dix"}
+{"ex_tr": "M. Weber a quatre-vingts ans.", "id": "w-achtzig", "tr": "quatre-vingts"}
+{"ex_tr": "Quatre-vingt-dix centimes ? Ce n'est pas cher !", "id": "w-neunzig", "tr": "quatre-vingt-dix"}
+{"ex_tr": "Cent euros ? C'est très cher !", "id": "w-hundert", "tr": "cent"}
+{"ex_tr": "Le marché de Bologne est très grand.", "id": "w-markt-der", "tr": "le marché"}
+{"ex_tr": "Un kilo de pommes, s'il vous plaît.", "id": "w-apfel-der", "tr": "la pomme"}
+{"ex_tr": "Les tomates sont très bonnes.", "id": "w-tomate-die", "tr": "la tomate"}
+{"ex_tr": "Combien coûtent les bananes ?", "id": "w-banane-die", "tr": "la banane"}
+{"ex_tr": "C'est deux euros le kilo.", "id": "w-kilo-das", "tr": "le kilo"}
+{"ex_tr": "Une part de gâteau, s'il vous plaît.", "id": "w-stueck-das", "tr": "le morceau, la pièce"}
+{"ex_tr": "Ça fait deux euros dix.", "id": "w-cent-der", "tr": "le centime"}
+{"ex_tr": "Combien coûte le kilo ?", "id": "w-wieviel", "tr": "combien"}
+{"ex_tr": "Les bananes ne sont vraiment pas chères.", "id": "w-billig", "tr": "bon marché, pas cher"}
+{"ex_tr": "Eh bien, c'est cher !", "id": "w-teuer", "tr": "cher"}
+{"ex_tr": "J'achète un kilo de tomates.", "id": "w-kaufen", "tr": "acheter"}
+{"ex_tr": "Ça ne coûte qu'un euro.", "id": "w-nur", "tr": "seulement, ne… que"}
+{"ex_tr": "L'argent est ici.", "id": "w-geld-das", "tr": "l'argent"}
+{"ex_tr": "J'achète un kilo de poires.", "id": "w-birne-die", "tr": "la poire"}
+{"ex_tr": "Les poires sont à très bon prix.", "id": "w-guenstig", "tr": "avantageux, à bon prix"}
+{"ex_tr": "Je n'ai que peu d'argent.", "id": "w-wenig", "tr": "peu"}
+{"ex_tr": "Mille euros ? C'est très cher !", "id": "w-tausend", "tr": "mille"}
+{"ex_tr": "De quoi avons-nous encore besoin ?", "id": "w-brauchen", "tr": "avoir besoin de"}
+{"ex_tr": "Nous n'avons pas de beurre.", "id": "w-kein", "tr": "pas de, aucun"}
+{"ex_tr": "Ici, il n'y a pas de riz.", "id": "w-esgibt", "tr": "il y a"}
+{"ex_tr": "Le supermarché est très grand.", "id": "w-supermarkt-der", "tr": "le supermarché"}
+{"ex_tr": "Tu as du sucre ?", "id": "w-zucker-der", "tr": "le sucre"}
+{"ex_tr": "Il me faut six œufs.", "id": "w-ei-das", "tr": "l'œuf"}
+{"ex_tr": "Le fromage italien est très bon.", "id": "w-kaese-der", "tr": "le fromage"}
+{"ex_tr": "Le beurre est là-bas.", "id": "w-butter-die", "tr": "le beurre"}
+{"ex_tr": "Où est-ce que je trouve le riz ?", "id": "w-reis-der", "tr": "le riz"}
+{"ex_tr": "J'achète deux kilos de pâtes.", "id": "w-nudel-die", "tr": "les pâtes (au pluriel : Nudeln)"}
+{"ex_tr": "Lisa ne mange pas de viande.", "id": "w-fleisch-das", "tr": "la viande"}
+{"ex_tr": "Il y a aussi du poisson ici ?", "id": "w-fisch-der", "tr": "le poisson"}
+{"ex_tr": "Je mange beaucoup de fruits.", "id": "w-obst-das", "tr": "les fruits"}
+{"ex_tr": "Où sont les légumes ?", "id": "w-gemuese-das", "tr": "les légumes"}
+{"ex_tr": "Un litre d'eau ne coûte que 50 centimes.", "id": "w-liter-der", "tr": "le litre"}
+{"ex_tr": "Je prends deux bouteilles d'eau.", "id": "w-flasche-die", "tr": "la bouteille"}
+{"ex_tr": "Je cherche le sucre.", "id": "w-suchen", "tr": "chercher"}
+{"ex_tr": "Je ne trouve pas le beurre.", "id": "w-finden", "tr": "trouver"}
+{"ex_tr": "La caisse est là-bas.", "id": "w-dort", "tr": "là-bas"}
+{"ex_tr": "C'est tout, merci.", "id": "w-alles", "tr": "tout ; tous"}
+{"ex_tr": "Il te faut encore quelque chose ?", "id": "w-etwas", "tr": "quelque chose ; un peu"}
+{"ex_tr": "Où est la caisse, s'il vous plaît ?", "id": "w-kasse-die", "tr": "la caisse"}
+{"ex_tr": "Il ne me faut rien.", "id": "w-nichts", "tr": "rien"}
+{"ex_tr": "Deux cents grammes de fromage, s'il vous plaît.", "id": "w-gramm-das", "tr": "le gramme"}
+{"ex_tr": "Une livre de tomates, s'il vous plaît.", "id": "w-pfund-das", "tr": "la livre (500 grammes)"}
+{"ex_tr": "Le client cherche le riz.", "id": "w-kunde-der", "tr": "le client"}
+{"ex_tr": "Le vendeur travaille à la caisse.", "id": "w-verkaeufer-der", "tr": "le vendeur"}
+{"ex_tr": "Cent grammes de jambon, s'il vous plaît.", "id": "w-schinken-der", "tr": "le jambon"}
+{"ex_tr": "L'huile italienne est très bonne.", "id": "w-oel-das", "tr": "l'huile"}
+{"ex_tr": "Où est le sel, s'il vous plaît ?", "id": "w-salz-das", "tr": "le sel"}
+{"ex_tr": "Le supermarché vend aussi du pain.", "id": "w-verkaufen", "tr": "vendre"}
+{"ex_tr": "Le fromage est en promotion.", "id": "w-angebot-das", "tr": "l'offre, la promotion"}
+{"ex_tr": "Je me lève à six heures.", "id": "w-aufstehen", "tr": "se lever"}
+{"ex_tr": "Le soir, je fais les courses.", "id": "w-einkaufen", "tr": "faire les courses"}
+{"ex_tr": "Le soir, Lisa regarde la télé.", "id": "w-fernsehen", "tr": "regarder la télé"}
+{"ex_tr": "Le travail commence à huit heures.", "id": "w-anfangen", "tr": "commencer"}
+{"ex_tr": "Je prends mon petit-déjeuner à sept heures.", "id": "w-fruehstuecken", "tr": "prendre le petit-déjeuner"}
+{"ex_tr": "Mon fils dort encore.", "id": "w-schlafen", "tr": "dormir"}
+{"ex_tr": "Il est huit heures.", "id": "w-uhr-die", "tr": "la montre, l'horloge ; l'heure (um acht Uhr)"}
+{"ex_tr": "Nous mangeons à midi.", "id": "w-um", "tr": "à (l'heure) ; autour de"}
+{"ex_tr": "Il est sept heures et demie.", "id": "w-halb", "tr": "demi ; et demie"}
+{"ex_tr": "Maintenant, je rentre à la maison.", "id": "w-jetzt", "tr": "maintenant"}
+{"ex_tr": "Il est très tard !", "id": "w-spaet", "tr": "tard"}
+{"ex_tr": "Je me lève tôt.", "id": "w-frueh", "tr": "tôt"}
+{"ex_tr": "Le matin, je bois un café.", "id": "w-morgen-der", "tr": "le matin"}
+{"ex_tr": "À midi, je ne mange que du pain.", "id": "w-mittag-der", "tr": "le midi"}
+{"ex_tr": "Le soir, je suis très fatiguée.", "id": "w-abend-der", "tr": "le soir"}
+{"ex_tr": "Bonne nuit, Lena ! Dors bien !", "id": "w-nacht-die", "tr": "la nuit"}
+{"ex_tr": "Ma journée commence tôt.", "id": "w-tag-der", "tr": "le jour, la journée"}
+{"ex_tr": "D'abord je prends mon petit-déjeuner, ensuite je travaille.", "id": "w-dann", "tr": "ensuite, puis"}
+{"ex_tr": "D'abord, je bois un café.", "id": "w-zuerst", "tr": "d'abord"}
+{"ex_tr": "À cinq heures, je rentre à la maison.", "id": "w-nachhause", "tr": "à la maison (on y va)"}
+{"ex_tr": "Le soir, je suis à la maison.", "id": "w-zuhause", "tr": "à la maison (on y est)"}
+{"ex_tr": "Mon travail commence à neuf heures.", "id": "w-arbeit-die", "tr": "le travail"}
+{"ex_tr": "Maintenant, c'est l'après-midi.", "id": "w-nachmittag-der", "tr": "l'après-midi"}
+{"ex_tr": "Dans la matinée, je travaille à la maison.", "id": "w-vormittag-der", "tr": "la matinée"}
+{"ex_tr": "Une seconde, s'il te plaît !", "id": "w-sekunde-die", "tr": "la seconde"}
+{"ex_tr": "Il est huit heures et quart.", "id": "w-viertel-das", "tr": "le quart (Viertel nach acht)"}
+{"ex_tr": "J'achète un journal.", "id": "w-zeitung-die", "tr": "le journal"}
+{"ex_tr": "J'arrive tout de suite !", "id": "w-sofort", "tr": "tout de suite"}
+{"ex_tr": "Tu as fini ?", "id": "w-fertig", "tr": "prêt ; fini"}
+{"ex_tr": "Le travail commence à neuf heures.", "id": "w-beginnen", "tr": "commencer"}
+{"ex_tr": "Au début, je suis très fatigué.", "id": "w-anfang-der", "tr": "le début"}
+{"ex_tr": "À la fin, nous buvons un café.", "id": "w-ende-das", "tr": "la fin"}
+{"ex_tr": "À cinq heures, j'arrête de travailler.", "id": "w-aufhoeren", "tr": "arrêter"}
+{"ex_tr": "J'adore danser.", "id": "w-gern", "tr": "volontiers (faire avec plaisir)"}
+{"ex_tr": "Jonas joue très bien au foot.", "id": "w-spielen", "tr": "jouer"}
+{"ex_tr": "J'aime lire des livres.", "id": "w-lesen", "tr": "lire"}
+{"ex_tr": "Tu aimes regarder des films ?", "id": "w-sehen", "tr": "voir"}
+{"ex_tr": "Le samedi, je vais nager.", "id": "w-schwimmen", "tr": "nager"}
+{"ex_tr": "Tu aimes danser ?", "id": "w-tanzen", "tr": "danser"}
+{"ex_tr": "Mon père cuisine très bien.", "id": "w-kochen", "tr": "cuisiner"}
+{"ex_tr": "Tu entends ça ?", "id": "w-hoeren", "tr": "écouter, entendre"}
+{"ex_tr": "Le soir, j'écoute de la musique.", "id": "w-musik-die", "tr": "la musique"}
+{"ex_tr": "Le samedi, je regarde le foot.", "id": "w-fussball-der", "tr": "le football"}
+{"ex_tr": "Le livre est très bien.", "id": "w-buch-das", "tr": "le livre"}
+{"ex_tr": "Le film commence à huit heures.", "id": "w-film-der", "tr": "le film"}
+{"ex_tr": "Samedi, nous allons au cinéma.", "id": "w-kino-das", "tr": "le cinéma"}
+{"ex_tr": "Le week-end, j'ai le temps.", "id": "w-wochenende-das", "tr": "le week-end"}
+{"ex_tr": "Le samedi, je fais les courses.", "id": "w-samstag-der", "tr": "le samedi"}
+{"ex_tr": "Le dimanche, je me lève tard.", "id": "w-sonntag-der", "tr": "le dimanche"}
+{"ex_tr": "Le soir, je lis un livre.", "id": "w-am", "tr": "le (jour : am Sonntag) ; à"}
+{"ex_tr": "Je vais souvent au cinéma.", "id": "w-oft", "tr": "souvent"}
+{"ex_tr": "Parfois, je cuisine du poisson.", "id": "w-manchmal", "tr": "parfois"}
+{"ex_tr": "Je nage toujours le dimanche.", "id": "w-immer", "tr": "toujours"}
+{"ex_tr": "Je ne danse jamais.", "id": "w-nie", "tr": "jamais"}
+{"ex_tr": "Tu as le temps samedi ?", "id": "w-zeit-die", "tr": "le temps"}
+{"ex_tr": "Mon ami aime jouer au foot.", "id": "w-freund-der", "tr": "l'ami ; le copain (petit ami)"}
+{"ex_tr": "Mon amie lit souvent.", "id": "w-freundin-die", "tr": "l'amie ; la copine (petite amie)"}
+{"ex_tr": "Je lis chaque jour.", "id": "w-jeder", "tr": "chaque"}
+{"ex_tr": "Je lis volontiers, car j'ai le temps.", "id": "w-denn", "tr": "car"}
+{"ex_tr": "Pendant mon temps libre, j'aime lire.", "id": "w-freizeit-die", "tr": "le temps libre, les loisirs"}
+{"ex_tr": "J'aime faire du sport.", "id": "w-sport-der", "tr": "le sport"}
+{"ex_tr": "Mon père court tous les matins.", "id": "w-laufen", "tr": "courir ; marcher"}
+{"ex_tr": "Tu aimes écouter des chansons italiennes ?", "id": "w-lied-das", "tr": "la chanson"}
+{"ex_tr": "J'arrive vers huit heures.", "id": "w-gegen", "tr": "vers (l'heure) ; contre"}
+{"ex_tr": "Mon appartement est petit, mais joli.", "id": "w-wohnung-die", "tr": "l'appartement, le logement"}
+{"ex_tr": "Nous habitons dans une maison.", "id": "w-haus-das", "tr": "la maison"}
+{"ex_tr": "L'appartement a trois pièces.", "id": "w-zimmer-das", "tr": "la pièce, la chambre"}
+{"ex_tr": "Où est la cuisine ?", "id": "w-kueche-die", "tr": "la cuisine"}
+{"ex_tr": "La salle de bains est en haut.", "id": "w-bad-das", "tr": "la salle de bains"}
+{"ex_tr": "La chambre est très calme.", "id": "w-schlafzimmer-das", "tr": "la chambre (à coucher)"}
+{"ex_tr": "Au salon, nous regardons la télé.", "id": "w-wohnzimmer-das", "tr": "le salon, la salle de séjour"}
+{"ex_tr": "Il y a aussi un balcon.", "id": "w-balkon-der", "tr": "le balcon"}
+{"ex_tr": "Les enfants jouent dans le jardin.", "id": "w-garten-der", "tr": "le jardin"}
+{"ex_tr": "Le loyer est trop cher.", "id": "w-miete-die", "tr": "le loyer"}
+{"ex_tr": "Le salon est bien lumineux.", "id": "w-hell", "tr": "clair, lumineux"}
+{"ex_tr": "La salle de bains est très sombre.", "id": "w-dunkel", "tr": "sombre"}
+{"ex_tr": "Ton balcon est vraiment beau !", "id": "w-schoen", "tr": "beau, joli"}
+{"ex_tr": "La cuisine est neuve ?", "id": "w-neu", "tr": "neuf, nouveau"}
+{"ex_tr": "Ici, c'est très calme.", "id": "w-ruhig", "tr": "calme"}
+{"ex_tr": "La ville est trop bruyante.", "id": "w-laut", "tr": "bruyant"}
+{"ex_tr": "La maison est neuve et moderne.", "id": "w-modern", "tr": "moderne"}
+{"ex_tr": "La cuisine est petite, mais on s'y sent bien.", "id": "w-gemuetlich", "tr": "confortable, douillet"}
+{"ex_tr": "Les chambres sont en haut.", "id": "w-oben", "tr": "en haut"}
+{"ex_tr": "La cuisine est en bas.", "id": "w-unten", "tr": "en bas"}
+{"ex_tr": "La pièce est trop petite.", "id": "w-zu", "tr": "trop ; à, vers"}
+{"ex_tr": "Mon studio est petit, mais lumineux.", "id": "w-apartment-das", "tr": "le studio"}
+{"ex_tr": "L'appartement est au deuxième étage.", "id": "w-stock-der", "tr": "l'étage (im 2. Stock)"}
+{"ex_tr": "La cuisinière est neuve.", "id": "w-herd-der", "tr": "la cuisinière, les plaques"}
+{"ex_tr": "Le lait est dans le frigo.", "id": "w-kuehlschrank-der", "tr": "le réfrigérateur, le frigo"}
+{"ex_tr": "L'escalier est très sombre.", "id": "w-treppe-die", "tr": "l'escalier"}
+{"ex_tr": "Où sont les toilettes, s'il vous plaît ?", "id": "w-toilette-die", "tr": "les toilettes"}
+{"ex_tr": "Au salon, il y a beaucoup de lumière.", "id": "w-licht-das", "tr": "la lumière"}
+{"ex_tr": "Allume la lumière, s'il te plaît !", "id": "w-anmachen", "tr": "allumer"}
+{"ex_tr": "J'éteins la cuisinière.", "id": "w-ausmachen", "tr": "éteindre"}
+{"ex_tr": "L'appartement fait soixante mètres carrés.", "id": "w-quadratmeter-der", "tr": "le mètre carré"}
+{"ex_tr": "Excusez-moi, où est la poste ?", "id": "w-entschuldigung-die", "tr": "excusez-moi, pardon ; l'excuse"}
+{"ex_tr": "Comment est-ce que je vais à la gare ?", "id": "w-bahnhof-der", "tr": "la gare"}
+{"ex_tr": "Le musée est ici, à droite.", "id": "w-museum-das", "tr": "le musée"}
+{"ex_tr": "Allez tout droit dans cette rue.", "id": "w-strasse-die", "tr": "la rue"}
+{"ex_tr": "La place est très belle.", "id": "w-platz-der", "tr": "la place"}
+{"ex_tr": "Il y a une banque par ici ?", "id": "w-bank-die", "tr": "la banque"}
+{"ex_tr": "La pharmacie est à côté de la banque.", "id": "w-apotheke-die", "tr": "la pharmacie"}
+{"ex_tr": "Comment est-ce que je vais à la poste ?", "id": "w-post-die", "tr": "la poste"}
+{"ex_tr": "L'hôtel n'est pas loin.", "id": "w-hotel-das", "tr": "l'hôtel"}
+{"ex_tr": "L'église est très vieille.", "id": "w-kirche-die", "tr": "l'église"}
+{"ex_tr": "La banque est au coin.", "id": "w-ecke-die", "tr": "le coin"}
+{"ex_tr": "Au feu, tournez à gauche.", "id": "w-ampel-die", "tr": "le feu (rouge)"}
+{"ex_tr": "La poste est ici, à gauche.", "id": "w-links", "tr": "à gauche"}
+{"ex_tr": "Ensuite, tournez à droite.", "id": "w-rechts", "tr": "à droite"}
+{"ex_tr": "Allez toujours tout droit.", "id": "w-geradeaus", "tr": "tout droit"}
+{"ex_tr": "Le musée est loin ?", "id": "w-weit", "tr": "loin"}
+{"ex_tr": "La gare est très près.", "id": "w-nah", "tr": "près, proche"}
+{"ex_tr": "L'hôtel est à côté de l'église.", "id": "w-neben", "tr": "à côté de"}
+{"ex_tr": "Le café est en face.", "id": "w-gegenueber", "tr": "en face"}
+{"ex_tr": "Je demande à la dame, là.", "id": "w-fragen", "tr": "demander"}
+{"ex_tr": "Je ne sais pas.", "id": "w-wissen", "tr": "savoir"}
+{"ex_tr": "Désolé, je ne sais pas.", "id": "w-tutmirleid", "tr": "je suis désolé"}
+{"ex_tr": "La police est à côté de la poste.", "id": "w-polizei-die", "tr": "la police"}
+{"ex_tr": "Là, il y a un panneau : musée, à gauche.", "id": "w-schild-das", "tr": "le panneau"}
+{"ex_tr": "Au milieu, il y a une place.", "id": "w-mitte-die", "tr": "le milieu, le centre"}
+{"ex_tr": "Mon village est petit et calme.", "id": "w-dorf-das", "tr": "le village"}
+{"ex_tr": "Le village n'a qu'une église.", "id": "w-ort-der", "tr": "le lieu, la localité"}
+{"ex_tr": "Au kiosque, j'achète un journal.", "id": "w-kiosk-der", "tr": "le kiosque à journaux"}
+{"ex_tr": "La boulangerie a de très bons petits pains.", "id": "w-baeckerei-die", "tr": "la boulangerie"}
+{"ex_tr": "Nous nous promenons à travers la ville.", "id": "w-durch", "tr": "à travers"}
+{"ex_tr": "Je voudrais cinq timbres, s'il vous plaît.", "id": "w-briefmarke-die", "tr": "le timbre"}
+{"ex_tr": "L'expéditeur, c'est mon frère.", "id": "w-absender-der", "tr": "l'expéditeur"}
+{"ex_tr": "Le destinataire habite à Vienne.", "id": "w-empfaenger-der", "tr": "le destinataire"}
+{"ex_tr": "J'ai un compte en Italie.", "id": "w-konto-das", "tr": "le compte (en banque)"}
+{"ex_tr": "Je fais le virement du loyer.", "id": "w-ueberweisen", "tr": "virer (de l'argent), faire un virement"}
+{"ex_tr": "Allez au guichet deux, s'il vous plaît.", "id": "w-schalter-der", "tr": "le guichet"}
+{"ex_tr": "J'ai besoin d'un renseignement.", "id": "w-information-die", "tr": "l'information, le renseignement"}
+{"ex_tr": "Il n'y a pas de papier dans l'imprimante.", "id": "w-papier-das", "tr": "le papier ; le document"}
+{"ex_tr": "J'imprime le formulaire.", "id": "w-drucken", "tr": "imprimer"}
+{"ex_tr": "Il y a une imprimante ici ?", "id": "w-drucker-der", "tr": "l'imprimante"}
+{"ex_tr": "Qui a encore un fax ?", "id": "w-fax-das", "tr": "le fax"}
+{"ex_tr": "Je paie sur Internet.", "id": "w-internet-das", "tr": "Internet"}
+{"ex_tr": "J'utilise très souvent Internet.", "id": "w-benutzen", "tr": "utiliser"}
+{"ex_tr": "Vous avez un stylo, s'il vous plaît ?", "id": "w-kugelschreiber-der", "tr": "le stylo (à bille)"}
+{"ex_tr": "Pas de crayon, s'il vous plaît : prenez un stylo.", "id": "w-bleistift-der", "tr": "le crayon"}
+{"ex_tr": "Paul reçoit un journal d'Italie.", "id": "w-bekommen", "tr": "recevoir, obtenir"}
+{"ex_tr": "Je peux avoir encore un café ?", "id": "w-kriegen", "tr": "recevoir, avoir (familier)"}
+{"ex_tr": "Le dépliant est en allemand et en anglais.", "id": "w-prospekt-der", "tr": "le dépliant, le prospectus"}
+{"ex_tr": "Je lis les annonces dans le journal.", "id": "w-anzeige-die", "tr": "l'annonce (dans le journal)"}
+{"ex_tr": "La machine ne marche pas.", "id": "w-maschine-die", "tr": "la machine, l'appareil"}
+{"ex_tr": "C'est une banque internationale.", "id": "w-international", "tr": "international"}
+{"ex_tr": "L'offre : vingt pour cent moins cher !", "id": "w-prozent-das", "tr": "le pour cent"}
+{"ex_tr": "Il va à Hambourg.", "id": "w-fahren", "tr": "aller (en véhicule), rouler"}
+{"ex_tr": "Je prends le métro.", "id": "w-mit", "tr": "avec"}
+{"ex_tr": "Le train va de Berlin à Munich.", "id": "w-von", "tr": "de"}
+{"ex_tr": "Je vais jusqu'à la gare.", "id": "w-bis", "tr": "jusqu'à"}
+{"ex_tr": "Nous allons à Vienne.", "id": "w-nach", "tr": "à (ville, pays) ; après"}
+{"ex_tr": "Le bus arrive à huit heures.", "id": "w-bus-der", "tr": "le bus"}
+{"ex_tr": "Le train est très rapide.", "id": "w-zug-der", "tr": "le train"}
+{"ex_tr": "Prends le métro, il est rapide.", "id": "w-ubahn-die", "tr": "le métro"}
+{"ex_tr": "Le tram va jusqu'à la place.", "id": "w-strassenbahn-die", "tr": "le tram"}
+{"ex_tr": "Mon père va au travail en voiture.", "id": "w-auto-das", "tr": "la voiture"}
+{"ex_tr": "Lisa rentre à la maison à vélo.", "id": "w-fahrrad-das", "tr": "le vélo"}
+{"ex_tr": "J'y vais à pied, ce n'est pas loin.", "id": "w-zufuss", "tr": "à pied"}
+{"ex_tr": "Un billet pour Cologne, s'il vous plaît.", "id": "w-fahrkarte-die", "tr": "le billet, le ticket"}
+{"ex_tr": "L'arrêt est au coin.", "id": "w-haltestelle-die", "tr": "l'arrêt"}
+{"ex_tr": "Nous montons à la gare.", "id": "w-einsteigen", "tr": "monter (dans un véhicule)"}
+{"ex_tr": "Je descends à la poste.", "id": "w-aussteigen", "tr": "descendre (d'un véhicule)"}
+{"ex_tr": "À la gare, vous changez.", "id": "w-umsteigen", "tr": "changer (de ligne, de train)"}
+{"ex_tr": "Le bus arrive dans cinq minutes.", "id": "w-minute-die", "tr": "la minute"}
+{"ex_tr": "Je mets une heure pour aller au travail.", "id": "w-stunde-die", "tr": "l'heure (durée)"}
+{"ex_tr": "Tu mets longtemps pour aller au travail ?", "id": "w-lange", "tr": "longtemps"}
+{"ex_tr": "Le métro est rapide.", "id": "w-schnell", "tr": "rapide, vite"}
+{"ex_tr": "Le train va directement à Munich.", "id": "w-direkt", "tr": "direct, directement"}
+{"ex_tr": "Ça dure combien de temps ?", "id": "w-dauern", "tr": "durer"}
+{"ex_tr": "Tu vas où ?", "id": "w-wohin", "tr": "où (avec mouvement)"}
+{"ex_tr": "Avec le RER, j'y suis en dix minutes.", "id": "w-sbahn-die", "tr": "le train de banlieue, le RER"}
+{"ex_tr": "On prend un taxi ?", "id": "w-taxi-das", "tr": "le taxi"}
+{"ex_tr": "Mon frère conduit un camion.", "id": "w-lkw-der", "tr": "le camion"}
+{"ex_tr": "Sur l'autoroute, il y a beaucoup de camions.", "id": "w-autobahn-die", "tr": "l'autoroute"}
+{"ex_tr": "Le chauffeur ne parle qu'anglais.", "id": "w-fahrer-der", "tr": "le conducteur, le chauffeur"}
+{"ex_tr": "Le bus s'arrête ici ?", "id": "w-halten", "tr": "s'arrêter ; tenir"}
+{"ex_tr": "Dimanche, nous faisons du vélo.", "id": "w-radfahren-c", "tr": "faire du vélo"}
+{"ex_tr": "Jusqu'au travail, il y a douze kilomètres.", "id": "w-kilometer-der", "tr": "le kilomètre"}
+{"ex_tr": "Tu peux venir lundi ?", "id": "w-koennen", "tr": "pouvoir ; savoir (faire)"}
+{"ex_tr": "Aujourd'hui, je dois travailler.", "id": "w-muessen", "tr": "devoir"}
+{"ex_tr": "Mardi, j'ai un rendez-vous.", "id": "w-termin-der", "tr": "le rendez-vous"}
+{"ex_tr": "Lundi, malheureusement, je ne peux pas.", "id": "w-montag-der", "tr": "le lundi"}
+{"ex_tr": "Mardi, je dois travailler tard.", "id": "w-dienstag-der", "tr": "le mardi"}
+{"ex_tr": "Tu as le temps mercredi ?", "id": "w-mittwoch-der", "tr": "le mercredi"}
+{"ex_tr": "Le jeudi, je joue au foot.", "id": "w-donnerstag-der", "tr": "le jeudi"}
+{"ex_tr": "Vendredi, nous allons au cinéma.", "id": "w-freitag-der", "tr": "le vendredi"}
+{"ex_tr": "La semaine prochaine, je vais à Vienne.", "id": "w-woche-die", "tr": "la semaine"}
+{"ex_tr": "Aujourd'hui, je n'ai pas le temps.", "id": "w-heute", "tr": "aujourd'hui"}
+{"ex_tr": "Tu viens demain ?", "id": "w-morgen", "tr": "demain"}
+{"ex_tr": "Quand est-ce que tu as le temps ?", "id": "w-wann", "tr": "quand"}
+{"ex_tr": "Vendredi prochain, je suis libre.", "id": "w-naechste", "tr": "prochain"}
+{"ex_tr": "Malheureusement, je ne peux pas venir.", "id": "w-leider", "tr": "malheureusement"}
+{"ex_tr": "Jeudi, peut-être ?", "id": "w-vielleicht", "tr": "peut-être"}
+{"ex_tr": "Bien sûr, je viens avec plaisir !", "id": "w-klar", "tr": "clair ; bien sûr"}
+{"ex_tr": "Mercredi, je suis libre.", "id": "w-frei", "tr": "libre"}
+{"ex_tr": "Lundi à huit heures, ça te va ?", "id": "w-passen", "tr": "convenir, aller bien"}
+{"ex_tr": "Demain, je dois aller chez le coiffeur.", "id": "w-friseur-der", "tr": "le coiffeur"}
+{"ex_tr": "Je peux partir plus tôt aujourd'hui ?", "id": "w-duerfen", "tr": "avoir le droit, pouvoir (avec permission)"}
+{"ex_tr": "Ma mère ne le permet pas.", "id": "w-erlauben", "tr": "permettre"}
+{"ex_tr": "Un instant, s'il vous plaît !", "id": "w-moment-der", "tr": "le moment, l'instant"}
+{"ex_tr": "En semaine, je me lève à six heures.", "id": "w-wochentag-der", "tr": "le jour de la semaine (jour ouvrable)"}
+{"ex_tr": "Là, tout de suite, je n'ai pas le temps.", "id": "w-gerade", "tr": "justement, en ce moment"}
+{"ex_tr": "Je suis pressé !", "id": "w-eilig", "tr": "urgent, pressé"}
+{"ex_tr": "En ce moment, je travaille énormément.", "id": "w-zurzeit", "tr": "en ce moment, actuellement"}
+{"ex_tr": "Le film finit à dix heures.", "id": "w-enden", "tr": "finir, se terminer"}
+{"ex_tr": "Samedi, je suis libre.", "id": "w-sonnabend-der", "tr": "le samedi (dans le nord)"}
+{"ex_tr": "Je n'aime pas le poisson.", "id": "w-moegen", "tr": "aimer (un plat, une personne)"}
+{"ex_tr": "La soupe est très bonne.", "id": "w-schmecken", "tr": "avoir (bon) goût"}
+{"ex_tr": "J'aimerais une salade.", "id": "w-haettegern", "tr": "j'aimerais, je voudrais"}
+{"ex_tr": "Le restaurant est sur la place.", "id": "w-restaurant-das", "tr": "le restaurant"}
+{"ex_tr": "La carte, s'il vous plaît !", "id": "w-speisekarte-die", "tr": "la carte, le menu"}
+{"ex_tr": "Cette table est libre ?", "id": "w-tisch-der", "tr": "la table"}
+{"ex_tr": "Le serveur demande : « Qu'est-ce que vous désirez ? »", "id": "w-kellner-der", "tr": "le serveur"}
+{"ex_tr": "La serveuse vient d'Italie.", "id": "w-kellnerin-die", "tr": "la serveuse"}
+{"ex_tr": "La soupe est trop épicée.", "id": "w-suppe-die", "tr": "la soupe"}
+{"ex_tr": "Je prends une salade au fromage.", "id": "w-salat-der", "tr": "la salade"}
+{"ex_tr": "La pizza, ici, est délicieuse.", "id": "w-pizza-die", "tr": "la pizza"}
+{"ex_tr": "Le poulet coûte douze euros.", "id": "w-haehnchen-das", "tr": "le poulet"}
+{"ex_tr": "J'aimerais du poisson avec des pommes de terre.", "id": "w-kartoffel-die", "tr": "la pomme de terre"}
+{"ex_tr": "Vous voulez encore un dessert ?", "id": "w-nachtisch-der", "tr": "le dessert"}
+{"ex_tr": "L'addition, s'il vous plaît !", "id": "w-rechnung-die", "tr": "l'addition"}
+{"ex_tr": "Tu laisses combien de pourboire ?", "id": "w-trinkgeld-das", "tr": "le pourboire"}
+{"ex_tr": "J'ai faim !", "id": "w-hunger-der", "tr": "la faim"}
+{"ex_tr": "Tu as soif ?", "id": "w-durst-der", "tr": "la soif"}
+{"ex_tr": "Le gâteau est délicieux.", "id": "w-lecker", "tr": "bon, délicieux"}
+{"ex_tr": "La soupe est épicée ?", "id": "w-scharf", "tr": "épicé, piquant"}
+{"ex_tr": "Merci, je n'ai plus faim.", "id": "w-satt", "tr": "rassasié"}
+{"ex_tr": "La pizza est tellement bonne !", "id": "w-so", "tr": "si, tellement ; ainsi"}
+{"ex_tr": "Vingt euros, gardez la monnaie.", "id": "w-stimmtso", "tr": "gardez la monnaie"}
+{"ex_tr": "Nous voudrions commander, s'il vous plaît.", "id": "w-bestellen", "tr": "commander"}
+{"ex_tr": "Qu'est-ce que vous nous conseillez ?", "id": "w-empfehlen", "tr": "conseiller, recommander"}
+{"ex_tr": "Je peux vous offrir un café ?", "id": "w-anbieten", "tr": "offrir, proposer"}
+{"ex_tr": "Le bistrot est petit, mais on s'y sent bien.", "id": "w-lokal-das", "tr": "le bistrot, l'établissement"}
+{"ex_tr": "Le café est très amer.", "id": "w-bitter", "tr": "amer"}
+{"ex_tr": "Je peux vous demander l'addition ?", "id": "w-bitten", "tr": "demander (poliment), prier"}
+{"ex_tr": "Je peux emporter le gâteau ?", "id": "w-mitnehmen", "tr": "emporter, prendre avec soi"}
+{"ex_tr": "Les vêtements, ici, sont chers.", "id": "w-kleidung-die", "tr": "les vêtements"}
+{"ex_tr": "Le magasin est à côté de la banque.", "id": "w-geschaeft-das", "tr": "le magasin"}
+{"ex_tr": "La veste me plaît.", "id": "w-jacke-die", "tr": "la veste"}
+{"ex_tr": "Je cherche un pantalon.", "id": "w-hose-die", "tr": "le pantalon"}
+{"ex_tr": "La chemise est trop petite.", "id": "w-hemd-das", "tr": "la chemise"}
+{"ex_tr": "La robe est très belle.", "id": "w-kleid-das", "tr": "la robe"}
+{"ex_tr": "Les chaussures ne me plaisent pas.", "id": "w-schuh-der", "tr": "la chaussure"}
+{"ex_tr": "Je voudrais un pull.", "id": "w-pullover-der", "tr": "le pull"}
+{"ex_tr": "La veste te plaît ?", "id": "w-gefallen", "tr": "plaire"}
+{"ex_tr": "Je peux essayer le pantalon ?", "id": "w-anprobieren", "tr": "essayer (un vêtement)"}
+{"ex_tr": "Quelle taille faites-vous ?", "id": "w-groesse-die", "tr": "la taille"}
+{"ex_tr": "Le prix est intéressant.", "id": "w-preis-der", "tr": "le prix"}
+{"ex_tr": "Quelle veste tu prends ?", "id": "w-welche", "tr": "quel, quelle"}
+{"ex_tr": "Je prends la robe rouge.", "id": "w-rot", "tr": "rouge"}
+{"ex_tr": "Le pantalon est bleu.", "id": "w-blau", "tr": "bleu"}
+{"ex_tr": "Le pull vert te plaît ?", "id": "w-gruen", "tr": "vert"}
+{"ex_tr": "Une chemise jaune ? Non, merci !", "id": "w-gelb", "tr": "jaune"}
+{"ex_tr": "Je cherche des chaussures noires.", "id": "w-schwarz", "tr": "noir"}
+{"ex_tr": "La chemise blanche va bien.", "id": "w-weiss", "tr": "blanc"}
+{"ex_tr": "Le pull gris coûte 40 euros.", "id": "w-grau", "tr": "gris"}
+{"ex_tr": "Les chaussures marron me plaisent.", "id": "w-braun", "tr": "marron"}
+{"ex_tr": "De quelle couleur est la veste ?", "id": "w-farbe-die", "tr": "la couleur"}
+{"ex_tr": "Ma couleur préférée, c'est le bleu.", "id": "w-lieblingsfarbe-die", "tr": "la couleur préférée"}
+{"ex_tr": "J'ai besoin d'un nouveau sac.", "id": "w-tasche-die", "tr": "le sac"}
+{"ex_tr": "Qu'est-ce que tu mets samedi ?", "id": "w-anziehen", "tr": "mettre (un vêtement), habiller"}
+{"ex_tr": "La veste te va bien.", "id": "w-aussehen", "tr": "avoir l'air"}
+{"ex_tr": "Elle a les cheveux longs et noirs.", "id": "w-haar-das", "tr": "les cheveux"}
+{"ex_tr": "Le pantalon est trop long.", "id": "w-lang", "tr": "long"}
+{"ex_tr": "Les chaussures sont trop larges.", "id": "w-breit", "tr": "large"}
+{"ex_tr": "Mon frère mesure deux mètres !", "id": "w-meter-der", "tr": "le mètre"}
+{"ex_tr": "Le pantalon est trop long de cinq centimètres.", "id": "w-zentimeter-der", "tr": "le centimètre"}
+{"ex_tr": "Combien coûte ce sac ?", "id": "w-diese", "tr": "ce, cette"}
+{"ex_tr": "Quel temps fait-il aujourd'hui ?", "id": "w-wetter-das", "tr": "le temps (la météo)"}
+{"ex_tr": "Aujourd'hui, il pleut.", "id": "w-regnen", "tr": "pleuvoir"}
+{"ex_tr": "En hiver, il neige souvent.", "id": "w-schneien", "tr": "neiger"}
+{"ex_tr": "Aujourd'hui, il y a beaucoup de soleil.", "id": "w-sonne-die", "tr": "le soleil"}
+{"ex_tr": "Demain, il y aura du soleil.", "id": "w-scheinen", "tr": "briller"}
+{"ex_tr": "En été, il fait chaud.", "id": "w-warm", "tr": "chaud"}
+{"ex_tr": "Aujourd'hui, il fait très froid.", "id": "w-kalt", "tr": "froid"}
+{"ex_tr": "Il fait vingt degrés.", "id": "w-grad-das", "tr": "le degré"}
+{"ex_tr": "Au printemps, il fait beau.", "id": "w-fruehling-der", "tr": "le printemps"}
+{"ex_tr": "En été, nous aimons nager.", "id": "w-sommer-der", "tr": "l'été"}
+{"ex_tr": "En automne, il pleut beaucoup.", "id": "w-herbst-der", "tr": "l'automne"}
+{"ex_tr": "L'hiver à Berlin est froid.", "id": "w-winter-der", "tr": "l'hiver"}
+{"ex_tr": "Une année a douze mois.", "id": "w-monat-der", "tr": "le mois"}
+{"ex_tr": "En janvier, il fait très froid.", "id": "w-januar-der", "tr": "janvier"}
+{"ex_tr": "En février, il neige à Munich.", "id": "w-februar-der", "tr": "février"}
+{"ex_tr": "En mars, le printemps arrive.", "id": "w-maerz-der", "tr": "mars"}
+{"ex_tr": "En avril, il pleut souvent.", "id": "w-april-der", "tr": "avril"}
+{"ex_tr": "Le mois de mai est chaud et beau.", "id": "w-mai-der", "tr": "mai"}
+{"ex_tr": "En juin, je suis en vacances.", "id": "w-juni-der", "tr": "juin"}
+{"ex_tr": "En juillet, nous allons en Italie.", "id": "w-juli-der", "tr": "juillet"}
+{"ex_tr": "En août, il fait souvent trente degrés.", "id": "w-august-der", "tr": "août"}
+{"ex_tr": "En septembre, il ne fait pas si chaud.", "id": "w-september-der", "tr": "septembre"}
+{"ex_tr": "Mon frère vient en octobre.", "id": "w-oktober-der", "tr": "octobre"}
+{"ex_tr": "Novembre est souvent sombre.", "id": "w-november-der", "tr": "novembre"}
+{"ex_tr": "En décembre, il neige parfois.", "id": "w-dezember-der", "tr": "décembre"}
+{"ex_tr": "Demain, il va beaucoup pleuvoir.", "id": "w-regen-der", "tr": "la pluie"}
+{"ex_tr": "Aujourd'hui, le vent est très froid.", "id": "w-wind-der", "tr": "le vent"}
+{"ex_tr": "Au printemps, tout est vert.", "id": "w-fruehjahr-das", "tr": "le printemps"}
+{"ex_tr": "Dehors, il fait froid.", "id": "w-draussen", "tr": "dehors"}
+{"ex_tr": "Dans le nord, il pleut souvent.", "id": "w-norden-der", "tr": "le nord"}
+{"ex_tr": "Dans le sud, il fait chaud.", "id": "w-sueden-der", "tr": "le sud"}
+{"ex_tr": "Dans l'ouest, il y a beaucoup de vent.", "id": "w-westen-der", "tr": "l'ouest"}
+{"ex_tr": "Dans l'est, il neige aujourd'hui.", "id": "w-osten-der", "tr": "l'est"}
+{"ex_tr": "Mon fils est malade.", "id": "w-krank", "tr": "malade"}
+{"ex_tr": "Les fruits, c'est bon pour la santé.", "id": "w-gesund", "tr": "en bonne santé ; sain"}
+{"ex_tr": "J'ai mal à la tête.", "id": "w-wehtun", "tr": "faire mal"}
+{"ex_tr": "J'ai très mal à la tête.", "id": "w-kopf-der", "tr": "la tête"}
+{"ex_tr": "Tu as mal au ventre ?", "id": "w-bauch-der", "tr": "le ventre"}
+{"ex_tr": "J'ai mal à la gorge, je ne peux pas parler.", "id": "w-hals-der", "tr": "la gorge ; le cou"}
+{"ex_tr": "Mon père a souvent mal au dos.", "id": "w-ruecken-der", "tr": "le dos"}
+{"ex_tr": "J'ai mal aux yeux.", "id": "w-auge-das", "tr": "l'œil"}
+{"ex_tr": "Je ne peux pas marcher, j'ai mal à la jambe.", "id": "w-bein-das", "tr": "la jambe"}
+{"ex_tr": "Après le foot, j'ai mal au bras.", "id": "w-arm-der", "tr": "le bras"}
+{"ex_tr": "J'ai mal à la gorge.", "id": "w-schmerz-der", "tr": "la douleur"}
+{"ex_tr": "J'ai de la fièvre, 39 degrés.", "id": "w-fieber-das", "tr": "la fièvre"}
+{"ex_tr": "J'ai un rhume.", "id": "w-erkaeltung-die", "tr": "le rhume"}
+{"ex_tr": "Prenez un comprimé le matin.", "id": "w-tablette-die", "tr": "le comprimé"}
+{"ex_tr": "Le cabinet est à côté de la pharmacie.", "id": "w-praxis-die", "tr": "le cabinet (médical)"}
+{"ex_tr": "Vous devez boire beaucoup.", "id": "w-sollen", "tr": "devoir (conseil, consigne)"}
+{"ex_tr": "Restez à la maison aujourd'hui !", "id": "w-bleiben", "tr": "rester"}
+{"ex_tr": "Tu dois rester au lit.", "id": "w-bett-das", "tr": "le lit"}
+{"ex_tr": "Je suis malade depuis lundi.", "id": "w-seit", "tr": "depuis"}
+{"ex_tr": "Hier, j'étais très fatigué.", "id": "w-gestern", "tr": "hier"}
+{"ex_tr": "J'ai les mains froides.", "id": "w-hand-die", "tr": "la main"}
+{"ex_tr": "J'ai mal à la bouche.", "id": "w-mund-der", "tr": "la bouche"}
+{"ex_tr": "J'ai besoin d'aide.", "id": "w-hilfe-die", "tr": "l'aide"}
+{"ex_tr": "Attention à l'escalier !", "id": "w-vorsicht-die", "tr": "la prudence ; attention !"}
+{"ex_tr": "Bonjour, docteur !", "id": "w-doktor-der", "tr": "le docteur"}
+{"ex_tr": "Mon père ne fume plus.", "id": "w-rauchen", "tr": "fumer"}
+{"ex_tr": "Il fume dix cigarettes par jour.", "id": "w-zigarette-die", "tr": "la cigarette"}
+{"ex_tr": "Ici, il est interdit de fumer.", "id": "w-verboten", "tr": "interdit"}
+{"ex_tr": "Je ne sens aucune odeur.", "id": "w-riechen", "tr": "sentir (une odeur)"}
+{"ex_tr": "Mon poids : 70 kilos.", "id": "w-gewicht-das", "tr": "le poids"}
+{"ex_tr": "Mon grand-père est mort, malheureusement.", "id": "w-tot", "tr": "mort"}
+{"ex_tr": "Mon papi : né en 1930, décédé en 2019.", "id": "w-gestorben", "tr": "décédé"}
+{"ex_tr": "Vous avez du feu ?", "id": "w-feuer-das", "tr": "le feu"}
+{"ex_tr": "Je veux apprendre l'allemand.", "id": "w-wollen", "tr": "vouloir"}
+{"ex_tr": "Je travaille dans une banque.", "id": "w-bei", "tr": "chez, auprès de"}
+{"ex_tr": "Le mail est pour le chef.", "id": "w-fuer", "tr": "pour"}
+{"ex_tr": "Mon collègue vient d'Espagne.", "id": "w-kollege-der", "tr": "le collègue"}
+{"ex_tr": "Ma collègue s'appelle Julia.", "id": "w-kollegin-die", "tr": "la collègue"}
+{"ex_tr": "Le chef n'est pas là aujourd'hui.", "id": "w-chef-der", "tr": "le chef, le patron"}
+{"ex_tr": "Ma cheffe est très jeune.", "id": "w-chefin-die", "tr": "la cheffe, la patronne"}
+{"ex_tr": "Le bureau est lumineux et moderne.", "id": "w-buero-das", "tr": "le bureau"}
+{"ex_tr": "L'entreprise est à Francfort.", "id": "w-firma-die", "tr": "l'entreprise, la société"}
+{"ex_tr": "Je travaille toujours sur l'ordinateur.", "id": "w-computer-der", "tr": "l'ordinateur"}
+{"ex_tr": "D'abord, je lis le mail du chef.", "id": "w-email-die", "tr": "le mail, le courriel"}
+{"ex_tr": "J'écris un mail à Mme Weber.", "id": "w-schreiben", "tr": "écrire"}
+{"ex_tr": "Où est mon téléphone ?", "id": "w-telefon-das", "tr": "le téléphone"}
+{"ex_tr": "Le chef est au téléphone avec Berlin.", "id": "w-telefonieren", "tr": "téléphoner"}
+{"ex_tr": "La réunion commence à neuf heures.", "id": "w-besprechung-die", "tr": "la réunion"}
+{"ex_tr": "À midi, nous faisons une pause.", "id": "w-pause-die", "tr": "la pause"}
+{"ex_tr": "À cinq heures, j'ai fini ma journée.", "id": "w-feierabend-der", "tr": "la fin de la journée de travail"}
+{"ex_tr": "Tu peux m'aider ?", "id": "w-helfen", "tr": "aider"}
+{"ex_tr": "Mon travail est très intéressant.", "id": "w-interessant", "tr": "intéressant"}
+{"ex_tr": "La journée a été fatigante.", "id": "w-anstrengend", "tr": "fatigant"}
+{"ex_tr": "La semaine dernière, j'ai beaucoup travaillé.", "id": "w-letzte", "tr": "dernier"}
+{"ex_tr": "Dimanche, il a encore plu.", "id": "w-wieder", "tr": "de nouveau, encore"}
+{"ex_tr": "J'ai retrouvé Lisa au café.", "id": "w-treffen", "tr": "rencontrer, retrouver"}
+{"ex_tr": "Nous avons rendu visite à mes parents.", "id": "w-besuchen", "tr": "rendre visite à"}
+{"ex_tr": "La fête était géniale !", "id": "w-party-die", "tr": "la fête"}
+{"ex_tr": "Nous avons fait la fête jusqu'à deux heures.", "id": "w-feiern", "tr": "faire la fête, fêter"}
+{"ex_tr": "Samedi, j'ai nettoyé la cuisine.", "id": "w-putzen", "tr": "nettoyer"}
+{"ex_tr": "Tu as lavé la voiture ?", "id": "w-waschen", "tr": "laver"}
+{"ex_tr": "J'ai rangé ma chambre.", "id": "w-aufraeumen", "tr": "ranger"}
+{"ex_tr": "Dimanche, nous nous sommes promenés.", "id": "w-spazierengehen", "tr": "se promener"}
+{"ex_tr": "Tu as vu le match ?", "id": "w-spiel-das", "tr": "le match ; le jeu"}
+{"ex_tr": "Nous avons gagné le match !", "id": "w-gewinnen", "tr": "gagner"}
+{"ex_tr": "Malheureusement, nous avons perdu.", "id": "w-verlieren", "tr": "perdre"}
+{"ex_tr": "Raconte, c'était comment, la fête ?", "id": "w-erzaehlen", "tr": "raconter"}
+{"ex_tr": "Le week-end était génial !", "id": "w-toll", "tr": "génial"}
+{"ex_tr": "Le film était très ennuyeux.", "id": "w-langweilig", "tr": "ennuyeux"}
+{"ex_tr": "Tu n'étais pas là ? Dommage !", "id": "w-schade", "tr": "dommage"}
+{"ex_tr": "Dimanche, nous avons fait un barbecue dans le jardin.", "id": "w-grillen", "tr": "faire un barbecue"}
+{"ex_tr": "Nous avons fait une excursion.", "id": "w-ausflug-der", "tr": "l'excursion, la sortie"}
+{"ex_tr": "Nous avons beaucoup ri.", "id": "w-lachen", "tr": "rire"}
+{"ex_tr": "Nous avons eu de la chance : il n'a pas plu.", "id": "w-glueck-das", "tr": "la chance ; le bonheur"}
+{"ex_tr": "Le temps était merveilleux !", "id": "w-wunderbar", "tr": "merveilleux"}
+{"ex_tr": "Le voyage était très beau.", "id": "w-reise-die", "tr": "le voyage"}
+{"ex_tr": "L'année dernière, j'ai beaucoup voyagé.", "id": "w-reisen", "tr": "voyager"}
+{"ex_tr": "En août, je suis en vacances.", "id": "w-urlaub-der", "tr": "les vacances, le congé"}
+{"ex_tr": "Nous sommes allés en Espagne en avion.", "id": "w-fliegen", "tr": "aller en avion, voler"}
+{"ex_tr": "L'avion est arrivé à dix heures.", "id": "w-flugzeug-das", "tr": "l'avion"}
+{"ex_tr": "L'aéroport est loin de la ville.", "id": "w-flughafen-der", "tr": "l'aéroport"}
+{"ex_tr": "Je n'ai pas trouvé ma valise.", "id": "w-koffer-der", "tr": "la valise"}
+{"ex_tr": "Quand es-tu arrivé à Berlin ?", "id": "w-ankommen", "tr": "arriver"}
+{"ex_tr": "Le train est parti à huit heures.", "id": "w-abfahren", "tr": "partir"}
+{"ex_tr": "Un aller-retour pour Vienne, s'il vous plaît.", "id": "w-zurueck", "tr": "retour ; en arrière"}
+{"ex_tr": "Nous avons dormi à l'hôtel.", "id": "w-uebernachten", "tr": "passer la nuit"}
+{"ex_tr": "Nous avons nagé dans la mer.", "id": "w-meer-das", "tr": "la mer"}
+{"ex_tr": "Nous avons fait une randonnée en montagne.", "id": "w-berg-der", "tr": "la montagne"}
+{"ex_tr": "Le lac était froid, mais beau.", "id": "w-see-der", "tr": "le lac"}
+{"ex_tr": "À la plage, j'ai beaucoup lu.", "id": "w-strand-der", "tr": "la plage"}
+{"ex_tr": "L'Autriche est un beau pays.", "id": "w-land-das", "tr": "le pays ; la campagne"}
+{"ex_tr": "Dans les Alpes, nous avons fait beaucoup de randonnées.", "id": "w-wandern", "tr": "faire de la randonnée"}
+{"ex_tr": "J'ai photographié l'église.", "id": "w-fotografieren", "tr": "photographier"}
+{"ex_tr": "Où sont mes bagages ?", "id": "w-gepaeck-das", "tr": "les bagages"}
+{"ex_tr": "Vous partez quand ?", "id": "w-abfliegen", "tr": "décoller, partir en avion"}
+{"ex_tr": "Le vol part à dix heures.", "id": "w-abflug-der", "tr": "le départ (du vol)"}
+{"ex_tr": "J'ai acheté le voyage dans une agence.", "id": "w-reisebuero-das", "tr": "l'agence de voyages"}
+{"ex_tr": "Le guide a raconté beaucoup de choses.", "id": "w-reisefuehrer-der", "tr": "le guide (livre ou personne)"}
+{"ex_tr": "J'aimerais voir le monde.", "id": "w-welt-die", "tr": "le monde"}
+{"ex_tr": "Nous sommes tous européens.", "id": "w-europaeer-der", "tr": "l'Européen"}
+{"ex_tr": "J'aime les villes européennes.", "id": "w-europaeisch", "tr": "européen"}
+{"ex_tr": "Je ne suis pas d'ici.", "id": "w-fremd", "tr": "étranger, inconnu"}
+{"ex_tr": "À la douane, nous avons attendu une heure.", "id": "w-zoll-der", "tr": "la douane"}
+{"ex_tr": "Ma fille va à l'école.", "id": "w-schule-die", "tr": "l'école"}
+{"ex_tr": "M. Weber a trente élèves.", "id": "w-schueler-der", "tr": "l'élève"}
+{"ex_tr": "Le cours commence à huit heures.", "id": "w-unterricht-der", "tr": "le cours, l'enseignement"}
+{"ex_tr": "Demain, nous avons un contrôle.", "id": "w-test-der", "tr": "le contrôle, le test"}
+{"ex_tr": "Nous lisons un texte en allemand.", "id": "w-text-der", "tr": "le texte"}
+{"ex_tr": "J'ai fait tous les exercices.", "id": "w-aufgabe-die", "tr": "l'exercice ; la tâche"}
+{"ex_tr": "Tu as un exemple ?", "id": "w-beispiel-das", "tr": "l'exemple"}
+{"ex_tr": "Qui a la solution ?", "id": "w-loesung-die", "tr": "la solution"}
+{"ex_tr": "Le résultat du contrôle est bon.", "id": "w-ergebnis-das", "tr": "le résultat"}
+{"ex_tr": "Le sujet d'aujourd'hui, c'est le travail.", "id": "w-thema-das", "tr": "le sujet, le thème"}
+{"ex_tr": "La deuxième partie du contrôle était longue.", "id": "w-teil-der", "tr": "la partie"}
+{"ex_tr": "Après mes études, j'ai travaillé à Milan.", "id": "w-studium-das", "tr": "les études (universitaires)"}
+{"ex_tr": "Je fais un stage dans une entreprise.", "id": "w-praktikum-das", "tr": "le stage"}
+{"ex_tr": "Sara a un petit boulot au café.", "id": "w-job-der", "tr": "le petit boulot"}
+{"ex_tr": "Il cherche un poste de chauffeur.", "id": "w-stelle-die", "tr": "le poste, l'emploi"}
+{"ex_tr": "Mon frère est au chômage depuis mai.", "id": "w-arbeitslos", "tr": "au chômage"}
+{"ex_tr": "Ma mère est à son compte, elle a un magasin.", "id": "w-selbststaendig", "tr": "à son compte, indépendant"}
+{"ex_tr": "Tu gagnes combien par mois ?", "id": "w-verdienen", "tr": "gagner (de l'argent)"}
+{"ex_tr": "Mon fils va à l'école maternelle.", "id": "w-kindergarten-der", "tr": "l'école maternelle"}
+{"ex_tr": "Paul est homme au foyer et cuisine tous les jours.", "id": "w-hausmann-der", "tr": "l'homme au foyer"}
+{"ex_tr": "J'ai réservé une chambre.", "id": "w-reservieren", "tr": "réserver"}
+{"ex_tr": "Je voudrais une chambre simple pour deux nuits.", "id": "w-einzelzimmer-das", "tr": "la chambre simple"}
+{"ex_tr": "La chambre double coûte 90 euros.", "id": "w-doppelzimmer-das", "tr": "la chambre double"}
+{"ex_tr": "Le petit-déjeuner est servi de sept à dix heures.", "id": "w-fruehstueck-das", "tr": "le petit-déjeuner"}
+{"ex_tr": "La clé est à la réception.", "id": "w-rezeption-die", "tr": "la réception"}
+{"ex_tr": "Voici votre clé, chambre 12.", "id": "w-schluessel-der", "tr": "la clé"}
+{"ex_tr": "L'ascenseur est là-bas, à gauche.", "id": "w-aufzug-der", "tr": "l'ascenseur"}
+{"ex_tr": "La douche est froide.", "id": "w-dusche-die", "tr": "la douche"}
+{"ex_tr": "Il me faut encore une serviette.", "id": "w-handtuch-das", "tr": "la serviette (de toilette)"}
+{"ex_tr": "Vous avez une pièce d'identité ?", "id": "w-ausweis-der", "tr": "la pièce d'identité"}
+{"ex_tr": "Il y a un parking ici ?", "id": "w-parkplatz-der", "tr": "le parking, la place de parking"}
+{"ex_tr": "Le téléphone ne marche pas.", "id": "w-funktionieren", "tr": "marcher, fonctionner"}
+{"ex_tr": "L'ascenseur est en panne.", "id": "w-kaputt", "tr": "en panne, cassé"}
+{"ex_tr": "La chambre est très propre.", "id": "w-sauber", "tr": "propre"}
+{"ex_tr": "La serviette est sale.", "id": "w-schmutzig", "tr": "sale"}
+{"ex_tr": "Vous pouvez me réveiller à sept heures ?", "id": "w-wecken", "tr": "réveiller"}
+{"ex_tr": "Je vous appelle demain.", "id": "w-anrufen", "tr": "appeler (au téléphone)"}
+{"ex_tr": "Où est-ce que je peux payer la chambre ?", "id": "w-bezahlen", "tr": "payer"}
+{"ex_tr": "Le petit-déjeuner est compris ?", "id": "w-inklusive", "tr": "compris"}
+{"ex_tr": "Nous prenons la chambre en demi-pension.", "id": "w-halbpension-die", "tr": "la demi-pension"}
+{"ex_tr": "Les toilettes sont occupées.", "id": "w-besetzt", "tr": "occupé"}
+{"ex_tr": "La réparation prend deux jours.", "id": "w-reparatur-die", "tr": "la réparation"}
+{"ex_tr": "L'homme répare l'ascenseur.", "id": "w-reparieren", "tr": "réparer"}
+{"ex_tr": "L'entrée est ici, à droite.", "id": "w-eingang-der", "tr": "l'entrée"}
+{"ex_tr": "Où est la sortie, s'il vous plaît ?", "id": "w-ausgang-der", "tr": "la sortie"}
+{"ex_tr": "Merci de rendre la clé à la réception.", "id": "w-abgeben", "tr": "rendre, déposer"}
+{"ex_tr": "Appuyez ici, et l'ascenseur arrive.", "id": "w-druecken", "tr": "appuyer"}
+{"ex_tr": "Samedi, c'est mon anniversaire.", "id": "w-geburtstag-der", "tr": "l'anniversaire"}
+{"ex_tr": "La fête commence à huit heures.", "id": "w-fest-das", "tr": "la fête"}
+{"ex_tr": "Merci pour l'invitation !", "id": "w-einladung-die", "tr": "l'invitation"}
+{"ex_tr": "Je t'invite à mon anniversaire.", "id": "w-einladen", "tr": "inviter"}
+{"ex_tr": "Qu'est-ce que tu lui offres ?", "id": "w-schenken", "tr": "offrir"}
+{"ex_tr": "Le cadeau est pour toi.", "id": "w-geschenk-das", "tr": "le cadeau"}
+{"ex_tr": "Je donne des fleurs à ma mère.", "id": "w-geben", "tr": "donner"}
+{"ex_tr": "Les fleurs sont pour toi.", "id": "w-blume-die", "tr": "la fleur"}
+{"ex_tr": "Le gâteau est délicieux.", "id": "w-torte-die", "tr": "le gâteau (à étages)"}
+{"ex_tr": "Sur le gâteau, il y a trente bougies.", "id": "w-kerze-die", "tr": "la bougie"}
+{"ex_tr": "Nous avons vingt invités.", "id": "w-gast-der", "tr": "l'invité"}
+{"ex_tr": "J'apporte un gâteau.", "id": "w-mitbringen", "tr": "apporter"}
+{"ex_tr": "Tu connais ma sœur ?", "id": "w-kennen", "tr": "connaître"}
+{"ex_tr": "J'aimerais faire la connaissance de tes amis.", "id": "w-kennenlernen", "tr": "faire la connaissance de"}
+{"ex_tr": "Joyeux anniversaire !", "id": "w-herzlichenglueckwunsch", "tr": "félicitations ; joyeux anniversaire"}
+{"ex_tr": "Joyeux anniversaire, Anna !", "id": "w-allesgute", "tr": "meilleurs vœux"}
+{"ex_tr": "Ma mère est très heureuse.", "id": "w-gluecklich", "tr": "heureux"}
+{"ex_tr": "Aujourd'hui, je suis très content.", "id": "w-froh", "tr": "content"}
+{"ex_tr": "C'est une surprise pour toi !", "id": "w-ueberraschung-die", "tr": "la surprise"}
+{"ex_tr": "Nous te souhaitons un joyeux anniversaire !", "id": "w-gratulieren", "tr": "féliciter, souhaiter"}
+{"ex_tr": "Je te remercie pour les fleurs.", "id": "w-danken", "tr": "remercier"}
+{"ex_tr": "Merci beaucoup pour le cadeau !", "id": "w-dank-der", "tr": "le merci, la reconnaissance"}
+{"ex_tr": "En mai, nous fêtons notre mariage.", "id": "w-hochzeit-die", "tr": "le mariage"}
+{"ex_tr": "J'ai hâte d'être à la fête.", "id": "w-freuen", "tr": "réjouir (sich freuen : se réjouir)"}
+{"ex_tr": "Bien des choses à tes parents !", "id": "w-gruss-der", "tr": "le salut, les salutations"}
+{"ex_tr": "À la fête, j'ai croisé une connaissance.", "id": "w-bekannte-der", "tr": "la connaissance (une personne)"}
+{"ex_tr": "La chanson est très connue.", "id": "w-bekannt", "tr": "connu"}
+{"ex_tr": "Le livre est sur la table.", "id": "w-liegen", "tr": "être couché, se trouver (à plat)"}
+{"ex_tr": "La chaise est à côté du lit.", "id": "w-stehen", "tr": "être debout, se trouver"}
+{"ex_tr": "Le tableau est accroché au mur.", "id": "w-haengen", "tr": "être accroché"}
+{"ex_tr": "Le chat dort sur le canapé.", "id": "w-auf", "tr": "sur"}
+{"ex_tr": "Le chien est sous la table.", "id": "w-unter", "tr": "sous"}
+{"ex_tr": "La lampe est accrochée au-dessus de la table.", "id": "w-ueber", "tr": "au-dessus de"}
+{"ex_tr": "Le vélo est devant la maison.", "id": "w-vor", "tr": "devant"}
+{"ex_tr": "Le jardin est derrière la maison.", "id": "w-hinter", "tr": "derrière"}
+{"ex_tr": "Le canapé est entre la fenêtre et la porte.", "id": "w-zwischen", "tr": "entre"}
+{"ex_tr": "Il nous faut encore deux chaises.", "id": "w-stuhl-der", "tr": "la chaise"}
+{"ex_tr": "Le canapé est neuf et très confortable.", "id": "w-sofa-das", "tr": "le canapé"}
+{"ex_tr": "La veste est dans l'armoire.", "id": "w-schrank-der", "tr": "l'armoire, le placard"}
+{"ex_tr": "Les livres sont sur l'étagère.", "id": "w-regal-das", "tr": "l'étagère"}
+{"ex_tr": "La lampe est à côté du canapé.", "id": "w-lampe-die", "tr": "la lampe"}
+{"ex_tr": "La table est devant la fenêtre.", "id": "w-fenster-das", "tr": "la fenêtre"}
+{"ex_tr": "La clé est devant la porte.", "id": "w-tuer-die", "tr": "la porte"}
+{"ex_tr": "Au mur, il y a une photo.", "id": "w-wand-die", "tr": "le mur"}
+{"ex_tr": "Les chaussures sont par terre.", "id": "w-boden-der", "tr": "le sol, le plancher"}
+{"ex_tr": "Le tapis du salon est rouge.", "id": "w-teppich-der", "tr": "le tapis"}
+{"ex_tr": "Le tableau est accroché au-dessus du canapé.", "id": "w-bild-das", "tr": "le tableau, l'image"}
+{"ex_tr": "Où est le chat ? Sous le lit !", "id": "w-katze-die", "tr": "le chat"}
+{"ex_tr": "Je pose le livre sur la table.", "id": "w-legen", "tr": "poser (à plat)"}
+{"ex_tr": "Nous mettons le canapé devant la fenêtre.", "id": "w-stellen", "tr": "mettre (debout)"}
+{"ex_tr": "Les enfants sont assis sur le canapé.", "id": "w-sitzen", "tr": "être assis"}
+{"ex_tr": "À gauche, il y a le lit, et à côté, une armoire.", "id": "w-daneben", "tr": "à côté"}
+{"ex_tr": "La salle de bains est au fond à gauche.", "id": "w-hinten", "tr": "derrière, au fond"}
+{"ex_tr": "L'appartement a trois pièces.", "id": "w-raum-der", "tr": "la pièce ; l'espace"}
+{"ex_tr": "Tout va bien ?", "id": "w-ordnung-die", "tr": "l'ordre (in Ordnung : ça va)"}
+{"ex_tr": "Le vélo est à mon frère.", "id": "w-gehoeren", "tr": "appartenir, être à"}
+{"ex_tr": "M. Weber loue un appartement.", "id": "w-vermieten", "tr": "louer (à quelqu'un)"}
+{"ex_tr": "Le propriétaire habite en bas.", "id": "w-vermieter-der", "tr": "le propriétaire (bailleur)"}
+{"ex_tr": "Nous déménageons en mai.", "id": "w-ausziehen", "tr": "déménager (quitter) ; enlever"}
+{"ex_tr": "Ma clé a disparu !", "id": "w-wegsein", "tr": "avoir disparu"}
+{"ex_tr": "Le train pour Munich part de la voie 7.", "id": "w-gleis-das", "tr": "la voie"}
+{"ex_tr": "Le départ est à 14 h 30.", "id": "w-abfahrt-die", "tr": "le départ"}
+{"ex_tr": "L'arrivée à Berlin est à 18 heures.", "id": "w-ankunft-die", "tr": "l'arrivée"}
+{"ex_tr": "Le train a dix minutes de retard.", "id": "w-verspaetung-die", "tr": "le retard"}
+{"ex_tr": "Le train est à l'heure aujourd'hui ?", "id": "w-puenktlich", "tr": "à l'heure, ponctuel"}
+{"ex_tr": "Les horaires sont affichés là-bas, au mur.", "id": "w-fahrplan-der", "tr": "les horaires"}
+{"ex_tr": "Demandez au guichet d'information, s'il vous plaît.", "id": "w-auskunft-die", "tr": "le guichet d'information ; le renseignement"}
+{"ex_tr": "Tu entends l'annonce ?", "id": "w-durchsage-die", "tr": "l'annonce"}
+{"ex_tr": "J'achète mon billet au distributeur.", "id": "w-automat-der", "tr": "le distributeur (de billets)"}
+{"ex_tr": "Un billet pour Cologne, aller simple, s'il vous plaît.", "id": "w-einfach", "tr": "simple ; aller simple"}
+{"ex_tr": "Pour Hambourg, aller-retour, s'il vous plaît.", "id": "w-hinundzurueck", "tr": "aller-retour"}
+{"ex_tr": "La deuxième classe est moins chère.", "id": "w-klasse-die", "tr": "la classe"}
+{"ex_tr": "Nous attendons le train.", "id": "w-warten", "tr": "attendre"}
+{"ex_tr": "Vite, on va rater le train !", "id": "w-verpassen", "tr": "rater, manquer"}
+{"ex_tr": "Le train part à quelle heure exactement ?", "id": "w-genau", "tr": "exact, exactement"}
+{"ex_tr": "Le trajet est court, seulement une heure.", "id": "w-kurz", "tr": "court"}
+{"ex_tr": "Nous attendons sur le quai.", "id": "w-bahnsteig-der", "tr": "le quai"}
+{"ex_tr": "À Francfort, j'ai seulement dix minutes pour la correspondance.", "id": "w-anschluss-der", "tr": "la correspondance"}
+{"ex_tr": "J'ai acheté le billet sur internet.", "id": "w-ticket-das", "tr": "le billet"}
+{"ex_tr": "Je n'entends pas l'annonce.", "id": "w-ansage-die", "tr": "l'annonce"}
+{"ex_tr": "Le distributeur est dans le hall.", "id": "w-halle-die", "tr": "le hall"}
+{"ex_tr": "Un billet pour deux adultes, s'il vous plaît.", "id": "w-erwachsene-der", "tr": "l'adulte"}
+{"ex_tr": "Pour les jeunes, le billet est moins cher.", "id": "w-jugendliche-der", "tr": "le jeune, l'adolescent"}
+{"ex_tr": "Attention, le train part !", "id": "w-achtung-die", "tr": "attention"}
+{"ex_tr": "La porte s'ouvre automatiquement.", "id": "w-automatisch", "tr": "automatique"}
+{"ex_tr": "Nous habitons au troisième étage.", "id": "w-dritte", "tr": "troisième"}
+{"ex_tr": "Aujourd'hui, c'est mon quatrième jour à Berlin.", "id": "w-vierte", "tr": "quatrième"}
+{"ex_tr": "Je t'écris un message.", "id": "w-nachricht-die", "tr": "le message ; la nouvelle"}
+{"ex_tr": "Mon portable est cassé.", "id": "w-handy-das", "tr": "le portable"}
+{"ex_tr": "C'est quoi, ton numéro ?", "id": "w-nummer-die", "tr": "le numéro"}
+{"ex_tr": "Envoie-moi ton adresse, s'il te plaît !", "id": "w-adresse-die", "tr": "l'adresse"}
+{"ex_tr": "J'écris une lettre à ma mère.", "id": "w-brief-der", "tr": "la lettre"}
+{"ex_tr": "J'ai une question.", "id": "w-frage-die", "tr": "la question"}
+{"ex_tr": "Merci pour ta réponse !", "id": "w-antwort-die", "tr": "la réponse"}
+{"ex_tr": "Réponds-moi vite, s'il te plaît !", "id": "w-antworten", "tr": "répondre"}
+{"ex_tr": "Envoie-moi une photo !", "id": "w-schicken", "tr": "envoyer"}
+{"ex_tr": "Rappelle-moi, s'il te plaît !", "id": "w-zurueckrufen", "tr": "rappeler"}
+{"ex_tr": "Je n'arrive pas à te joindre.", "id": "w-erreichen", "tr": "joindre (au téléphone)"}
+{"ex_tr": "J'ai oublié ton numéro.", "id": "w-vergessen", "tr": "oublier"}
+{"ex_tr": "Pense au billet !", "id": "w-denken", "tr": "penser"}
+{"ex_tr": "Je pense souvent à toi.", "id": "w-an", "tr": "à (penser à) ; près de"}
+{"ex_tr": "Chère Anna, comment vas-tu ?", "id": "w-liebe", "tr": "cher (dans une lettre)"}
+{"ex_tr": "Amitiés de Rome !", "id": "w-vielegruesse", "tr": "amitiés, bien à toi"}
+{"ex_tr": "À bientôt, Tom !", "id": "w-bald", "tr": "bientôt"}
+{"ex_tr": "Tu es déjà à la maison ?", "id": "w-schon", "tr": "déjà"}
+{"ex_tr": "Écris-moi donc un message !", "id": "w-mal", "tr": "(adoucit une demande) ; fois"}
+{"ex_tr": "Merci de votre appel. Au revoir !", "id": "w-aufwiederhoeren", "tr": "au revoir (au téléphone)"}
+{"ex_tr": "J'attends ton appel.", "id": "w-anruf-der", "tr": "l'appel"}
+{"ex_tr": "Laisse un message sur le répondeur, s'il te plaît !", "id": "w-anrufbeantworter-der", "tr": "le répondeur"}
+{"ex_tr": "L'entretien avec le chef s'est bien passé.", "id": "w-gespraech-das", "tr": "la conversation, l'entretien"}
+{"ex_tr": "Clique sur la photo !", "id": "w-anklicken", "tr": "cliquer sur"}
+{"ex_tr": "En voiture, j'aime écouter un CD.", "id": "w-cd-die", "tr": "le CD"}
+{"ex_tr": "Ça te dit, un concert ?", "id": "w-lust-die", "tr": "l'envie"}
+{"ex_tr": "C'est une bonne idée !", "id": "w-idee-die", "tr": "l'idée"}
+{"ex_tr": "Tu as une proposition ?", "id": "w-vorschlag-der", "tr": "la proposition"}
+{"ex_tr": "Le concert commence à neuf heures.", "id": "w-konzert-das", "tr": "le concert"}
+{"ex_tr": "Après, on va dans un bar.", "id": "w-bar-die", "tr": "le bar"}
+{"ex_tr": "Et si on allait au théâtre ?", "id": "w-theater-das", "tr": "le théâtre"}
+{"ex_tr": "J'ai deux billets pour le concert.", "id": "w-karte-die", "tr": "le billet ; la carte"}
+{"ex_tr": "Samedi, nous sortons.", "id": "w-ausgehen", "tr": "sortir (le soir)"}
+{"ex_tr": "Je passe te prendre à huit heures.", "id": "w-abholen", "tr": "passer prendre, aller chercher"}
+{"ex_tr": "Avant, on mange une pizza.", "id": "w-vorher", "tr": "avant"}
+{"ex_tr": "Et après ? On va encore dans un bar ?", "id": "w-nachher", "tr": "après"}
+{"ex_tr": "Dimanche, nous cuisinons ensemble.", "id": "w-gemeinsam", "tr": "ensemble"}
+{"ex_tr": "Ce n'est pas un problème.", "id": "w-problem-das", "tr": "le problème"}
+{"ex_tr": "Le film commence quand ? Aucune idée !", "id": "w-keineahnung", "tr": "aucune idée"}
+{"ex_tr": "Cinéma ou théâtre ? Ça m'est égal.", "id": "w-egal", "tr": "égal"}
+{"ex_tr": "Tu es sûr ?", "id": "w-sicher", "tr": "sûr"}
+{"ex_tr": "D'accord, alors à samedi !", "id": "w-okay", "tr": "d'accord"}
+{"ex_tr": "Le concert était super !", "id": "w-super", "tr": "super"}
+{"ex_tr": "Samedi, nous allons en boîte.", "id": "w-disco-die", "tr": "la boîte (de nuit)"}
+{"ex_tr": "Nous allons à Vienne en groupe.", "id": "w-gruppe-die", "tr": "le groupe"}
+{"ex_tr": "Tu viens au cinéma avec nous ?", "id": "w-mitkommen", "tr": "venir (avec)"}
+{"ex_tr": "On joue au foot. Tu en es ?", "id": "w-mitmachen", "tr": "participer"}
+{"ex_tr": "Mon fils joue au foot dans un club.", "id": "w-verein-der", "tr": "le club, l'association"}
+{"ex_tr": "En été, nous allons souvent à la piscine.", "id": "w-schwimmbad-das", "tr": "la piscine"}
+{"ex_tr": "Je n'aime pas aller seul au cinéma.", "id": "w-allein", "tr": "seul"}
+{"ex_tr": "Nous avons tous les deux le temps samedi.", "id": "w-beide", "tr": "tous les deux"}
+{"ex_tr": "Tu es fâché contre moi ?", "id": "w-boese", "tr": "fâché ; méchant"}
+{"ex_tr": "Excusez-moi, je ne comprends pas.", "id": "w-verstehen", "tr": "comprendre"}
+{"ex_tr": "Le soir, je révise les mots.", "id": "w-wiederholen", "tr": "répéter ; réviser"}
+{"ex_tr": "Qu'est-ce que dit la professeure ?", "id": "w-sagen", "tr": "dire"}
+{"ex_tr": "Que veut dire ce mot ?", "id": "w-bedeuten", "tr": "signifier, vouloir dire"}
+{"ex_tr": "La professeure explique la grammaire.", "id": "w-erklaeren", "tr": "expliquer"}
+{"ex_tr": "Nous nous entraînons ensemble en allemand.", "id": "w-ueben", "tr": "s'entraîner"}
+{"ex_tr": "Comment ça s'écrit ?", "id": "w-man", "tr": "on"}
+{"ex_tr": "Ce mot, je ne le connais pas.", "id": "w-wort-das", "tr": "le mot"}
+{"ex_tr": "Écrivez cinq phrases, s'il vous plaît.", "id": "w-satz-der", "tr": "la phrase"}
+{"ex_tr": "Je fais encore beaucoup de fautes.", "id": "w-fehler-der", "tr": "la faute, l'erreur"}
+{"ex_tr": "L'allemand est une belle langue.", "id": "w-sprache-die", "tr": "la langue"}
+{"ex_tr": "La grammaire n'est pas facile.", "id": "w-grammatik-die", "tr": "la grammaire"}
+{"ex_tr": "Maintenant, nous faisons un exercice.", "id": "w-uebung-die", "tr": "l'exercice"}
+{"ex_tr": "Le cours a lieu le mardi et le jeudi.", "id": "w-kurs-der", "tr": "le cours"}
+{"ex_tr": "Tu as fait tes devoirs ?", "id": "w-hausaufgabe-die", "tr": "le devoir (à la maison)"}
+{"ex_tr": "Parlez lentement, s'il vous plaît !", "id": "w-langsam", "tr": "lent, lentement"}
+{"ex_tr": "C'est juste ?", "id": "w-richtig", "tr": "juste, correct"}
+{"ex_tr": "Non, c'est faux.", "id": "w-falsch", "tr": "faux"}
+{"ex_tr": "L'allemand n'est pas si difficile.", "id": "w-schwer", "tr": "difficile ; lourd"}
+{"ex_tr": "L'exercice est facile.", "id": "w-leicht", "tr": "facile ; léger"}
+{"ex_tr": "Encore une fois, s'il vous plaît !", "id": "w-nocheinmal", "tr": "encore une fois"}
+{"ex_tr": "Cochez la bonne réponse !", "id": "w-ankreuzen", "tr": "cocher"}
+{"ex_tr": "L'affirmation est-elle vraie ou fausse ?", "id": "w-aussage-die", "tr": "l'affirmation"}
+{"ex_tr": "Qui est absent aujourd'hui ?", "id": "w-fehlen", "tr": "manquer, être absent"}
+{"ex_tr": "C'est possible ?", "id": "w-moeglich", "tr": "possible"}
+{"ex_tr": "Les fautes, c'est normal.", "id": "w-normal", "tr": "normal"}
+{"ex_tr": "Parlez doucement, s'il vous plaît !", "id": "w-leise", "tr": "doucement, à voix basse"}
+{"ex_tr": "Je m'excuse pour le retard.", "id": "w-entschuldigen", "tr": "excuser (sich entschuldigen : s'excuser)"}
+{"ex_tr": "Elle a hâte que le cours commence.", "id": "w-sich", "tr": "se (pronom réfléchi)"}
+{"ex_tr": "Berlin a beaucoup de sites touristiques.", "id": "w-sehenswuerdigkeit-die", "tr": "le monument, le site touristique"}
+{"ex_tr": "La tour de l'Alexanderplatz est très haute.", "id": "w-turm-der", "tr": "la tour"}
+{"ex_tr": "Le château est très ancien et très beau.", "id": "w-schloss-das", "tr": "le château"}
+{"ex_tr": "Nous traversons le pont.", "id": "w-bruecke-die", "tr": "le pont"}
+{"ex_tr": "Au parc, nous avons joué au foot.", "id": "w-park-der", "tr": "le parc"}
+{"ex_tr": "La Spree est une rivière de Berlin.", "id": "w-fluss-der", "tr": "le fleuve, la rivière"}
+{"ex_tr": "Nous avons vu un morceau du Mur.", "id": "w-mauer-die", "tr": "le mur"}
+{"ex_tr": "L'exposition m'a beaucoup plu.", "id": "w-ausstellung-die", "tr": "l'exposition"}
+{"ex_tr": "La visite guidée commence à dix heures.", "id": "w-fuehrung-die", "tr": "la visite guidée"}
+{"ex_tr": "L'entrée coûte douze euros.", "id": "w-eintritt-der", "tr": "l'entrée (le prix)"}
+{"ex_tr": "Tu as un plan de la ville ?", "id": "w-stadtplan-der", "tr": "le plan de la ville"}
+{"ex_tr": "En été, il y a beaucoup de touristes à Berlin.", "id": "w-tourist-der", "tr": "le touriste"}
+{"ex_tr": "Aujourd'hui, nous visitons le château.", "id": "w-besichtigen", "tr": "visiter (un lieu)"}
+{"ex_tr": "Le musée ouvre à quelle heure ?", "id": "w-oeffnen", "tr": "ouvrir"}
+{"ex_tr": "Le musée est ouvert de 10 à 18 heures.", "id": "w-geoeffnet", "tr": "ouvert"}
+{"ex_tr": "Le lundi, le musée est fermé.", "id": "w-geschlossen", "tr": "fermé"}
+{"ex_tr": "La porte de Brandebourg est très célèbre.", "id": "w-beruehmt", "tr": "célèbre"}
+{"ex_tr": "La ville a beaucoup de maisons historiques.", "id": "w-historisch", "tr": "historique"}
+{"ex_tr": "Le bus était bondé.", "id": "w-voll", "tr": "plein, bondé"}
+{"ex_tr": "Dans le parc, il y a beaucoup de vieux arbres.", "id": "w-baum-der", "tr": "l'arbre"}
+{"ex_tr": "Le musée ferme à 18 heures.", "id": "w-schliessen", "tr": "fermer"}
+{"ex_tr": "La tour fait 368 mètres de haut.", "id": "w-hoch", "tr": "haut"}
+{"ex_tr": "D'en haut, on a une vue magnifique.", "id": "w-blick-der", "tr": "le regard ; la vue"}
+{"ex_tr": "Berlin a une grande offre culturelle.", "id": "w-kulturell", "tr": "culturel"}
+{"ex_tr": "La plupart du temps, je prends le métro.", "id": "w-meistens", "tr": "la plupart du temps"}
+{"ex_tr": "J'aimerais habiter à Vienne.", "id": "w-wuerdegern", "tr": "j'aimerais"}
+{"ex_tr": "Quels sont tes projets pour l'année prochaine ?", "id": "w-plan-der", "tr": "le projet, le plan"}
+{"ex_tr": "Mon souhait, c'est un voyage en Espagne.", "id": "w-wunsch-der", "tr": "le souhait, le vœu"}
+{"ex_tr": "Une maison au bord de la mer, c'est mon rêve.", "id": "w-traum-der", "tr": "le rêve"}
+{"ex_tr": "Mon objectif, c'est l'examen de juin.", "id": "w-ziel-das", "tr": "le but, l'objectif"}
+{"ex_tr": "À l'avenir, j'aimerais travailler à l'étranger.", "id": "w-zukunft-die", "tr": "l'avenir, le futur"}
+{"ex_tr": "Mon frère vit à l'étranger.", "id": "w-ausland-das", "tr": "l'étranger"}
+{"ex_tr": "En mai, j'ai un examen.", "id": "w-pruefung-die", "tr": "l'examen"}
+{"ex_tr": "J'ai réussi l'examen !", "id": "w-bestehen", "tr": "réussir (un examen)"}
+{"ex_tr": "Nous organisons un voyage à Vienne.", "id": "w-planen", "tr": "prévoir, organiser"}
+{"ex_tr": "J'espère qu'il fera beau.", "id": "w-hoffen", "tr": "espérer"}
+{"ex_tr": "Je crois qu'il est malade.", "id": "w-glauben", "tr": "croire"}
+{"ex_tr": "L'année prochaine, nous déménageons à Berlin.", "id": "w-umziehen", "tr": "déménager"}
+{"ex_tr": "J'apprends l'allemand parce que je travaille à Berlin.", "id": "w-weil", "tr": "parce que"}
+{"ex_tr": "J'espère que tu viendras.", "id": "w-dass", "tr": "que (conjonction)"}
+{"ex_tr": "L'examen est très important pour moi.", "id": "w-wichtig", "tr": "important"}
+{"ex_tr": "Tu vas sûrement réussir l'examen !", "id": "w-bestimmt", "tr": "sûrement, certainement"}
+{"ex_tr": "Enfin les vacances !", "id": "w-endlich", "tr": "enfin"}
+{"ex_tr": "J'aimerais devenir professeure.", "id": "w-werden", "tr": "devenir"}
+{"ex_tr": "Ma sœur s'occupe du chat.", "id": "w-kuemmern", "tr": "(sich kümmern um) s'occuper de"}
+{"ex_tr": "Avec un million d'euros, j'achète une maison au bord de la mer.", "id": "w-million-die", "tr": "le million"}
+{"ex_tr": "L'entreprise gagne un milliard d'euros par an.", "id": "w-milliarde-die", "tr": "le milliard"}
+{"ex_tr": "Ma vie à Berlin est belle.", "id": "w-leben-das", "tr": "la vie"}
+{"ex_tr": "Je vis en Allemagne depuis deux ans.", "id": "w-leben", "tr": "vivre"}
+{"ex_tr": "Ici, les gens sont très aimables.", "id": "w-mensch-der", "tr": "l'être humain, la personne"}
+{"ex_tr": "Combien de personnes y a-t-il dans ta famille ?", "id": "w-person-die", "tr": "la personne"}
+{"ex_tr": "Mes loisirs, ce sont la lecture et la natation.", "id": "w-hobby-das", "tr": "le loisir, le hobby"}
+{"ex_tr": "Mon pays natal, c'est l'Italie.", "id": "w-heimat-die", "tr": "le pays natal, la terre d'origine"}
+{"ex_tr": "C'était une expérience géniale.", "id": "w-erfahrung-die", "tr": "l'expérience"}
+{"ex_tr": "En tandem, je parle allemand et italien.", "id": "w-tandem-das", "tr": "le tandem (échange de langues)"}
+{"ex_tr": "Ma famille me manque.", "id": "w-vermissen", "tr": "manquer (à quelqu'un)"}
+{"ex_tr": "Tes collègues sont très sympas.", "id": "w-nett", "tr": "gentil, sympa"}
+{"ex_tr": "La dame de la réception était très aimable.", "id": "w-freundlich", "tr": "aimable"}
+{"ex_tr": "Mon frère est très drôle.", "id": "w-lustig", "tr": "drôle, amusant"}
+{"ex_tr": "Je suis toujours franc.", "id": "w-ehrlich", "tr": "honnête, franc"}
+{"ex_tr": "Je suis content de mon travail.", "id": "w-zufrieden", "tr": "satisfait, content"}
+{"ex_tr": "Je suis fier de toi !", "id": "w-stolz", "tr": "fier"}
+{"ex_tr": "J'adore l'Allemagne, c'est pourquoi j'apprends l'allemand.", "id": "w-deshalb", "tr": "c'est pourquoi"}
+{"ex_tr": "Je n'ai pas assez de temps.", "id": "w-genug", "tr": "assez"}
+{"ex_tr": "Je peux me présenter ? Je m'appelle Lena.", "id": "w-vorstellen", "tr": "présenter (sich vorstellen : se présenter)"}
+{"ex_tr": "J'aimerais voir aussi d'autres pays.", "id": "w-andere", "tr": "autre"}
+{"ex_tr": "Pour finir, nous buvons encore un café.", "id": "w-schluss-der", "tr": "la fin (zum Schluss : pour finir)"}
+{"ex_tr": "Mon compagnon vient d'Autriche.", "id": "w-partner-der", "tr": "le partenaire, le compagnon"}
+{"ex_tr": "Ma partenaire de tandem s'appelle Emma.", "id": "w-partnerin-die", "tr": "la partenaire, la compagne"}

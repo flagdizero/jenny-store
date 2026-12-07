@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diario</title>
+  <link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+  <script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+  <style>
+    /* Il cerchio dell'umore: il numero, e sotto la parola che gli corrisponde. Una
+       giornata storta non diventa rossa: il colore è sempre quello del tema. */
+    .orbwrap { display: grid; justify-items: center; padding: 14px 0 6px; }
+    .orb { width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--accent); color: var(--on-accent);
+      box-shadow: 0 0 0 10px var(--accent-subtle); }
+    .orb b { font: var(--num-weight) 42px/1 var(--font-num); }
+    .orbword { margin-top: 20px; font-size: 16px; font-weight: 650; color: var(--heading); }
+
+    .field { margin-top: 10px; }
+    .field:first-child { margin-top: 2px; }
+    .field label { display: flex; justify-content: space-between; margin: 0; font-size: 13px; }
+    .field label b { color: var(--heading); font-weight: 650; }
+    input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px;
+      margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+    input[type=range]:focus { box-shadow: none; }
+    input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent) var(--v, 50%), var(--border2) var(--v, 50%)); }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px;
+      border-radius: 50%; background: var(--bg-solid); border: 2px solid var(--accent); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+    .pair { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-top: 8px; }
+    .pair label { margin: 0 0 6px; font-size: 13px; }
+    .stepper { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+    .stepper button { width: 36px; height: 36px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+      background: none; color: var(--text2); font-size: 16px; }
+    .pair input { height: 44px; margin: 0; padding: 0; border: 0; border-bottom: 1.5px solid var(--border2); border-radius: 0;
+      background: none; box-shadow: none; font-size: 16px; font-weight: 600; color: var(--heading); }
+    .pair input:focus { border-color: var(--accent); box-shadow: none; }
+    .save { margin-top: 14px; }
+    .msg { min-height: 1.4em; margin-top: 8px; color: var(--text2); font-size: 13px; text-align: center; }
+
+    /* Due settimane in fila: un cerchio per giorno, più grande e più pieno quando è andata meglio. */
+    .ribbon { display: grid; grid-template-columns: repeat(14, 1fr); align-items: end; justify-items: center; min-height: 54px; }
+    .ribbon span { display: grid; justify-items: center; gap: 6px; font-size: 9.5px; font-weight: 600; color: var(--text3); }
+    .ribbon span::before { content: ''; width: calc(6px + var(--m) * 1.5px); height: calc(6px + var(--m) * 1.5px);
+      border-radius: 50%; background: var(--accent); opacity: calc(.25 + var(--m) * .075); }
+    .ribbon span.none::before { width: 8px; height: 8px; background: none; opacity: 1; box-shadow: inset 0 0 0 1.5px var(--border2); }
+    .chart { display: block; width: 100%; height: 86px; color: var(--accent); }
+    .trio { margin-top: 6px; }
+    .words { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; font-weight: 600; color: var(--heading); }
+    .words span:nth-child(even) { color: var(--text2); }
+
+    .test { padding: 12px 0; }
+    .test:first-child { padding-top: 2px; }
+    .test:last-child { padding-bottom: 4px; }
+    .test + .test { border-top: 1px solid var(--border); }
+    .test .th { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .test .th b { font-size: 15px; font-weight: 650; color: var(--heading); }
+    .test .th small { flex: none; color: var(--text3); }
+    .test p { margin: 2px 0 9px; font-size: 16px; font-weight: 650; color: var(--heading); }
+    .test p small { font-weight: 400; font-size: 13px; }
+    .scale { display: flex; gap: 4px; }
+    .scale span { flex: 1; height: 6px; border-radius: 3px; background: var(--border2); }
+    .scale span.on { background: var(--accent); }
+    .scale.warm span.on { background: var(--warning); }
+    .after { margin: 16px 4px 12px; color: var(--text2); font-size: 13px; line-height: 1.5; }
+  </style>
+</head>
+<body class="house has-tabbar">
+  <main id="app"><div class="empty">…</div></main>
+  <nav class="tabbar" id="tabs" hidden></nav>
+  <script>
+    const STRINGS = {
+      it: {
+        today: 'Oggi', trend: 'Andamento', tests: 'Questionari',
+        ask: 'Com\'è andata oggi?', mood: 'Umore', energy: 'Energia', sleep: 'Sonno', hours: 'h',
+        word: 'Una parola', wordPh: 'es. serena', save: 'Salva la giornata', saved: 'Salvato. A domani.',
+        failed: 'Non ci sono riuscita.',
+        moods: ['molto giù', 'molto giù', 'giù', 'giù', 'così così', 'così così', 'abbastanza bene', 'bene', 'bene',
+                'molto bene', 'molto bene'],
+        weeks: 'Due settimane', lately: 'Gli ultimi quattordici giorni', both: 'Umore ed energia',
+        yourWords: 'Le tue parole', noCheckins: 'Ancora nessun check-in.',
+        every: 'Con Jenny', noTests: 'Ancora nessun questionario.', of: 'su',
+        after: 'Uno screening dice dove guardare, non cosa hai. Se vuoi parlarne, Jenny è qui.',
+        talk: 'Parlane con Jenny', talkText: 'Vorrei parlare dei miei questionari.',
+        outside: 'Apri il diario dalla bacheca del quaderno «Come sto».', noEvent: 'nessun evento',
+        names: { phq8: 'Umore', gad7: 'Ansia', asrs6: 'Attenzione', pcptsd5: 'Trauma' },
+        bands: { 'none': 'assente', 'minimal': 'minima', 'mild': 'lieve', 'moderate': 'moderata',
+                 'moderately severe': 'moderatamente grave', 'severe': 'grave',
+                 'positive screen': 'screening positivo', 'negative': 'nella norma' },
+      },
+      en: {
+        today: 'Today', trend: 'Trend', tests: 'Questionnaires',
+        ask: 'How did today go?', mood: 'Mood', energy: 'Energy', sleep: 'Sleep', hours: 'h',
+        word: 'One word', wordPh: 'e.g. calm', save: 'Save the day', saved: 'Saved. See you tomorrow.',
+        failed: 'That did not work.',
+        moods: ['very low', 'very low', 'low', 'low', 'so-so', 'so-so', 'fairly good', 'good', 'good',
+                'very good', 'very good'],
+        weeks: 'Two weeks', lately: 'The last fourteen days', both: 'Mood and energy',
+        yourWords: 'Your words', noCheckins: 'No check-ins yet.',
+        every: 'With Jenny', noTests: 'No questionnaires yet.', of: 'of',
+        after: 'A screening says where to look, not what you have. If you want to talk about it, Jenny is here.',
+        talk: 'Talk to Jenny about it', talkText: 'I would like to talk about my questionnaires.',
+        outside: 'Open the diary from the board of the «Come sto» notebook.', noEvent: 'no event',
+        names: { phq8: 'Mood', gad7: 'Anxiety', asrs6: 'Attention', pcptsd5: 'Trauma' },
+        bands: { 'positive screen': 'positive screen', 'negative': 'in the norm' },
+      },
+    };
+    const LANG = STRINGS[jenny.lang] ? jenny.lang : 'en';
+    const T = STRINGS[LANG];
+    document.documentElement.lang = LANG;
+    const app = document.getElementById('app');
+    const tabs = document.getElementById('tabs');
+
+    // Solo per mostrare lo storico: le stesse regole di run.py. La fonte vera è `readings`.
+    const NAMES = { phq8: 'PHQ-8', gad7: 'GAD-7', asrs6: 'ASRS-6', pcptsd5: 'PC-PTSD-5' };
+    const TOP = { phq8: 24, gad7: 21, asrs6: 6, pcptsd5: 5 };
+    const BANDS = {
+      phq8: [[4, 'none'], [9, 'mild'], [14, 'moderate'], [19, 'moderately severe'], [24, 'severe']],
+      gad7: [[4, 'minimal'], [9, 'mild'], [14, 'moderate'], [21, 'severe']],
+    };
+    function score(test, row) {
+      const ans = row.answers || [];
+      if (test === 'phq8' || test === 'gad7') return ans.reduce((s, a) => s + (Number(a) || 0), 0);
+      if (test === 'asrs6') return ans.slice(0, 6).filter((a, i) => a >= (i < 3 ? 2 : 3)).length;
+      if (row.event !== true) return 0;
+      return ans.slice(0, 5).filter((a) => a === true).length;
+    }
+    function band(test, value) {
+      if (BANDS[test]) return BANDS[test].find(([top]) => value <= top)[1];
+      return value >= (test === 'asrs6' ? 4 : 3) ? 'positive screen' : 'negative';
+    }
+    const bandText = (b) => T.bands[b] || b;
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+    function icon(name) { return el('i', 'ti ti-' + name); }
+    const num = (value, digits = 1) => new Intl.NumberFormat(LANG, { maximumFractionDigits: digits }).format(value);
+    const longDay = (date) => new Intl.DateTimeFormat(LANG, { weekday: 'long', day: 'numeric', month: 'long' }).format(date);
+    const shortDay = (ts) => new Intl.DateTimeFormat(LANG, { day: 'numeric', month: 'long' }).format(new Date(ts));
+    const dayKey = (date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+    function hours(value) {
+      const h = Math.floor(value);
+      const m = Math.round((value - h) * 60);
+      return m ? `${h} ${T.hours} ${String(m).padStart(2, '0')}` : `${h} ${T.hours}`;
+    }
+
+    function head(eyebrow, title) {
+      const box = el('div', 'head');
+      box.append(el('div', 'eyebrow', eyebrow), el('h1', null, title));
+      return box;
+    }
+    function sheet(...kids) {
+      const box = el('div', 'sheet');
+      box.append(...kids);
+      return box;
+    }
+
+    /* Le tre pagine. `oggi` e `questionari` sono anche i nomi che le schedine della
+       bacheca aprono (`jenny.page`). */
+    const PAGES = [['oggi', 'circle', T.today], ['andamento', 'wave-sine', T.trend],
+                   ['questionari', 'clipboard-text', T.tests]];
+    let page = PAGES.some(([id]) => id === jenny.page) ? jenny.page : 'oggi';
+    let data = null;
+    let panel = null;
+    let justSaved = false;
+
+    function paintTabs() {
+      tabs.replaceChildren(...PAGES.map(([id, glyph, label]) => {
+        const b = el('button', id === page ? 'on' : '');
+        b.type = 'button';
+        b.append(icon(glyph), el('span', null, label));
+        b.addEventListener('click', () => { page = id; justSaved = false; paint(); window.scrollTo(0, 0); });
+        return b;
+      }));
+      tabs.hidden = false;
+    }
+
+    function slider(id, label, value, onInput) {
+      const wrap = el('div', 'field');
+      const lab = el('label'); lab.htmlFor = id;
+      const shown = el('b', null, String(value));
+      lab.append(el('span', null, label), shown);
+      const input = el('input'); input.type = 'range'; input.id = id;
+      input.min = '0'; input.max = '10'; input.step = '1'; input.value = String(value);
+      const sync = () => {
+        input.style.setProperty('--v', (Number(input.value) * 10) + '%');
+        shown.textContent = input.value;
+        if (onInput) onInput(Number(input.value));
+      };
+      input.addEventListener('input', sync);
+      wrap.append(lab, input);
+      sync();
+      return wrap;
+    }
+
+    // Il pannello del check-in nasce una volta: un ridisegno non cancella quel che si sta scrivendo.
+    function checkinPanel(reading, lastSleep) {
+      const box = el('div');
+      const orb = el('div', 'orb'); const big = el('b'); orb.append(big);
+      const word = el('div', 'orbword');
+      const wrap = el('div', 'orbwrap'); wrap.append(orb, word);
+      const mood = slider('mood', T.mood, reading ? reading.mood : 5, (v) => {
+        big.textContent = String(v);
+        word.textContent = T.moods[v];
+      });
+      const energy = slider('energy', T.energy, reading ? reading.energy : 5);
+
+      // Il sonno a mezz'ore, coi tasti: vuoto finché non lo tocchi.
+      let slept = null;
+      const sl = el('div'); sl.append(el('label', null, T.sleep));
+      const stepper = el('div', 'stepper');
+      const less = el('button'); less.type = 'button'; less.append(icon('minus'));
+      const more = el('button'); more.type = 'button'; more.append(icon('plus'));
+      const shown = el('b', 'num', '–');
+      const step = (by) => {
+        slept = slept == null ? (lastSleep != null ? lastSleep : 7) : Math.min(24, Math.max(0, slept + by));
+        shown.textContent = hours(slept);
+      };
+      less.addEventListener('click', () => step(-0.5));
+      more.addEventListener('click', () => step(0.5));
+      stepper.append(less, shown, more);
+      sl.append(stepper);
+
+      const wd = el('div'); const wl = el('label', null, T.word); wl.htmlFor = 'word';
+      const text = el('input'); text.id = 'word'; text.maxLength = 40; text.placeholder = T.wordPh;
+      wd.append(wl, text);
+      const pair = el('div', 'pair'); pair.append(sl, wd);
+
+      const btn = el('button', 'cta save', T.save); btn.type = 'button';
+      const msg = el('div', 'msg');
+      async function save() {
+        const params = { mood: Number(mood.querySelector('input').value),
+                         energy: Number(energy.querySelector('input').value) };
+        if (slept != null) params.sleep = slept;
+        const said = text.value.trim();
+        if (said) params.word = said.slice(0, 40);
+        btn.disabled = true;
+        try {
+          await jenny.action('checkin', params);
+          msg.textContent = T.saved;
+          justSaved = true;
+          // Il lettore gira dopo la scrittura: poi si guarda com'è andata.
+          setTimeout(() => { page = 'andamento'; load(); }, 1200);
+        } catch (err) {
+          msg.textContent = T.failed;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+      btn.addEventListener('click', save);
+      text.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
+      box.append(wrap, sheet(mood, energy, pair), btn, msg);
+      return box;
+    }
+
+    function todayPage() {
+      if (!panel) panel = checkinPanel(data.reading, data.lastSleep);
+      return [head(longDay(new Date()), T.ask), panel];
+    }
+
+    // L'ultimo check-in di ognuno degli ultimi 14 giorni, dal più vecchio.
+    function lastDays() {
+      const byDay = {};
+      for (const c of data.checkins) byDay[dayKey(new Date(c.ts))] = c;
+      const out = [];
+      for (let i = 13; i >= 0; i -= 1) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        out.push({ date: d, row: byDay[dayKey(d)] || null });
+      }
+      return out;
+    }
+
+    function curve(points, extra) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      let d = '';
+      points.forEach(([x, y], i) => {
+        if (!i) { d = `M${x} ${y}`; return; }
+        const [px, py] = points[i - 1];
+        const mid = (px + x) / 2;
+        d += ` C${mid} ${py}, ${mid} ${y}, ${x} ${y}`;
+      });
+      path.setAttribute('d', d);
+      path.setAttribute('stroke', 'currentColor');
+      for (const [k, v] of Object.entries(extra)) path.setAttribute(k, v);
+      return path;
+    }
+
+    function chart(days) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'chart');
+      // Larga quanto il foglio: un disegno a proporzioni fisse resterebbe stretto in mezzo.
+      const wide = Math.max(240, Math.min(app.clientWidth, 640) - 34);
+      svg.setAttribute('viewBox', `0 0 ${wide} 86`);
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke-linecap', 'round');
+      const at = (field) => days.map((d, i) => d.row && d.row[field] != null
+        ? [4 + i * ((wide - 8) / 13), 78 - Number(d.row[field]) * 7] : null).filter(Boolean);
+      const mood = at('mood');
+      const energy = at('energy');
+      if (energy.length > 1) svg.append(curve(energy, { 'stroke-width': '1.5', 'stroke-dasharray': '2 5', opacity: '.6' }));
+      if (mood.length > 1) svg.append(curve(mood, { 'stroke-width': '2.2' }));
+      if (mood.length) {
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        const [x, y] = mood[mood.length - 1];
+        dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('r', '4');
+        dot.setAttribute('fill', 'currentColor');
+        svg.append(dot);
+      }
+      return svg;
+    }
+
+    function trendPage() {
+      const parts = [head(justSaved ? T.saved : T.lately, T.weeks)];
+      const days = lastDays();
+      const rows = days.map((d) => d.row).filter(Boolean);
+      if (!rows.length) { parts.push(el('div', 'empty', T.noCheckins)); return parts; }
+      const ribbon = el('div', 'ribbon');
+      for (const d of days) {
+        const letter = new Intl.DateTimeFormat(LANG, { weekday: 'narrow' }).format(d.date);
+        const dot = el('span', d.row ? '' : 'none', letter);
+        if (d.row) dot.style.setProperty('--m', String(d.row.mood));
+        ribbon.append(dot);
+      }
+      parts.push(sheet(ribbon));
+
+      const mean = (field) => {
+        const values = rows.map((r) => r[field]).filter((v) => v != null).map(Number);
+        return values.length ? values.reduce((s, v) => s + v, 0) / values.length : null;
+      };
+      const trio = el('div', 'trio');
+      const sleep = mean('sleep');
+      for (const [value, label] of [[num(mean('mood')), T.mood.toLowerCase()],
+                                    [num(mean('energy')), T.energy.toLowerCase()],
+                                    [sleep == null ? '–' : hours(Math.round(sleep * 6) / 6), T.sleep.toLowerCase()]]) {
+        const cell = el('div'); cell.append(el('b', null, value), el('small', null, label));
+        trio.append(cell);
+      }
+      parts.push(el('div', 'lab', T.both), sheet(chart(days), trio));
+
+      const words = [];
+      for (const r of [...rows].reverse()) if (r.word && !words.includes(r.word)) words.push(r.word);
+      if (words.length) {
+        const box = el('div', 'sheet words');
+        for (const w of words.slice(0, 12)) box.append(el('span', null, w));
+        parts.push(el('div', 'lab', T.yourWords), box);
+      }
+      return parts;
+    }
+
+    function testsPage() {
+      const parts = [head(T.every, T.tests)];
+      if (!data.tests.length) { parts.push(el('div', 'empty', T.noTests)); return parts; }
+      const box = el('div', 'sheet');
+      for (const { test, row } of data.tests) {
+        const value = score(test, row);
+        const b = band(test, value);
+        const item = el('div', 'test');
+        const th = el('div', 'th');
+        th.append(el('b', null, `${T.names[test]} · ${NAMES[test]}`), el('small', null, shortDay(row.ts)));
+        const line = el('p', null, bandText(b) + ' ');
+        line.append(el('small', null, `· ${value} ${T.of} ${TOP[test]}`));
+        // Una tacca per fascia (o per risposta, negli screening): piene fino a dove sei.
+        const steps = BANDS[test] ? BANDS[test].length : TOP[test];
+        const upto = BANDS[test] ? BANDS[test].findIndex(([top]) => value <= top) + 1 : value;
+        const warm = b === 'positive screen' || (BANDS[test] && value >= 10);
+        const scale = el('div', warm ? 'scale warm' : 'scale');
+        for (let i = 1; i <= steps; i += 1) scale.append(el('span', i <= upto ? 'on' : ''));
+        item.append(th, line, scale);
+        if (test === 'pcptsd5' && row.event !== true) item.append(el('small', null, T.noEvent));
+        box.append(item);
+      }
+      const talk = el('button', 'cta ghost'); talk.type = 'button';
+      talk.append(icon('message-circle'), el('span', null, T.talk));
+      talk.addEventListener('click', () => jenny.discuss(T.talkText));
+      parts.push(box, el('p', 'after', T.after), talk);
+      return parts;
+    }
+
+    function paint() {
+      paintTabs();
+      const parts = page === 'andamento' ? trendPage() : page === 'questionari' ? testsPage() : todayPage();
+      app.replaceChildren(...parts);
+    }
+
+    async function load() {
+      if (!jenny.notebook) { app.replaceChildren(el('div', 'empty', T.outside)); return; }
+      let readings, checkins, tests = [];
+      try {
+        ({ records: readings } = await jenny.action('state.query'));
+        ({ records: checkins } = await jenny.action('checkins.query'));
+        for (const test of Object.keys(NAMES)) {
+          const { records } = await jenny.action(test + '.query');
+          tests.push(...records.map((row) => ({ test, row })));
+        }
+      } catch (err) {
+        app.replaceChildren(el('div', 'empty', T.failed));
+        return;
+      }
+      // Il sonno non è fra le letture (dal diario 1.5 il posto serve alla seduta): l'ultimo
+      // check-in che lo dice.
+      const slept = [...checkins].reverse().find((c) => c.sleep !== undefined && c.sleep !== null);
+      tests.sort((a, b) => String(b.row.ts).localeCompare(String(a.row.ts)));
+      data = { reading: readings[readings.length - 1] || null, checkins, tests,
+               lastSleep: slept ? Number(slept.sleep) : null };
+      paint();
+    }
+
+    window.addEventListener('jenny:data-changed', load);
+    load();
+  </script>
+</body>
+</html>

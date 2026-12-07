@@ -1,0 +1,1462 @@
+[
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 1 of 10: Planning.",
+    "Phase instruction: Ask one question at a time, in the chat. You write down the answers and the notes. Remember them for the whole trip.",
+    "Data from earlier phases: (none)",
+    "Object to work on now: \"Travellers\". It is a form. Shape: { \"Where are you going?\": list of places*, \"How many of you?\": number*, \"Who are you?\": text*, \"How many nights?\": number*, \"When?\": text*, \"What do you like to do on a trip?\": list of texts*, \"What budget per person?\": number* }  (* = required)\nCurrent content: {\"fields\": {}, \"note\": \"\"}\nStill missing: Where are you going?, How many of you?, Who are you?, How many nights?, When?, What do you like to do on a trip?, What budget per person?.\nNext: ask the user for \"Where are you going?\". Ask only that, one question.",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {
+    "Check-in": {
+     "fields": {},
+     "note": ""
+    },
+    "Costs": {
+     "fields": {},
+     "note": ""
+    },
+    "Days": {
+     "items": []
+    },
+    "Hotels": {
+     "items": []
+    },
+    "Outbound": {
+     "fields": {},
+     "note": ""
+    },
+    "Return": {
+     "fields": {},
+     "note": ""
+    },
+    "To decide": {
+     "items": []
+    },
+    "To sort out": {
+     "items": []
+    },
+    "Transfers": {
+     "items": []
+    },
+    "Travellers": {
+     "fields": {},
+     "note": ""
+    }
+   },
+   "phase": "x62",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "activate",
+  "ok": null,
+  "text": null,
+  "with": null
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x62",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Travellers: field \"How many of you?\" must be a number, not a string",
+  "with": [
+   {
+    "fields": {
+     "How many nights?": 5,
+     "How many of you?": "3",
+     "What budget per person?": 2800,
+     "What do you like to do on a trip?": [
+      "gardens",
+      "manga"
+     ],
+     "When?": "October",
+     "Where are you going?": [
+      "Tokyo",
+      "Kyoto"
+     ],
+     "Who are you?": "three friends"
+    },
+    "object": "Travellers"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 2800
+     },
+     "note": ""
+    },
+    "Travellers": {
+     "fields": {
+      "How many nights?": 5,
+      "How many of you?": 3,
+      "What budget per person?": 2800,
+      "What do you like to do on a trip?": [
+       "gardens",
+       "manga"
+      ],
+      "When?": "October",
+      "Where are you going?": [
+       "Tokyo",
+       "Kyoto"
+      ],
+      "Who are you?": "three friends"
+     },
+     "note": ""
+    }
+   },
+   "phase": "x63",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nThat closed the phase: the flow is now in phase \"Itinerary\". Phase instruction: If the user has already bought the outbound and return tickets, ask for their times before anything else and write Outbound and Return now: the first day starts at the arrival, the last one ends at the departure. Propose an itinerary yourself: write the object Days right away, then correct it with the user in the chat. It can change later, depending on the outbound and return trips.\nObject to work on now: \"Days\". It is a list that YOU create from «Planning › Travellers». Rule: One item for each night spent there: the arrival day is the first item. In each item: the town visited, where the user sleeps that night, and the things to see. On a day trip the user visits another town but sleeps in the same one. You do not write the day of leaving: the app adds its item when the return trip is known, and then you fill it with what fits before leaving. You do not write the date either: the app sets it when the outbound trip is known. The things to see are places that are on a map, by their name (a museum, a square, a district): no activities, times or notes, which go in the note.\nEach item has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nThe list does not exist yet. Next: create it now and write the whole list with \"items\" (fill only the fields you can know now).\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.",
+  "with": [
+   {
+    "fields": {
+     "How many nights?": 5,
+     "How many of you?": 3,
+     "What budget per person?": 2800,
+     "What do you like to do on a trip?": [
+      "gardens",
+      "manga"
+     ],
+     "When?": "October",
+     "Where are you going?": [
+      "Tokyo",
+      "Kyoto"
+     ],
+     "Who are you?": "three friends"
+    },
+    "object": "Travellers"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x63",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Days item 1: field \"Things to see\" must be an array of non-empty strings",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": "Senso-ji",
+       "Town": "Tokyo"
+      }
+     }
+    ],
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Days": {
+     "items": [
+      {
+       "fields": {
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Senso-ji"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 1
+      },
+      {
+       "fields": {
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Shibuya Crossing"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 2
+      },
+      {
+       "fields": {
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Ghibli Museum"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 3
+      },
+      {
+       "fields": {
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Fushimi Inari"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 4
+      },
+      {
+       "fields": {
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Nishiki Market"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 5
+      },
+      {
+       "fields": {
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Philosopher's Path"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 6
+      }
+     ]
+    }
+   },
+   "phase": "x63",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Days\". It is a list that YOU create from «Planning › Travellers». Rule: One item for each night spent there: the arrival day is the first item. In each item: the town visited, where the user sleeps that night, and the things to see. On a day trip the user visits another town but sleeps in the same one. You do not write the day of leaving: the app adds its item when the return trip is known, and then you fill it with what fits before leaving. You do not write the date either: the app sets it when the outbound trip is known. The things to see are places that are on a map, by their name (a museum, a square, a district): no activities, times or notes, which go in the note.\nEach item has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\"]}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Shibuya Crossing\"]}}, {\"n\": 3, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"]}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"]}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"]}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"]}}]}\nThe list closes when the user presses the Confirm button (not by saying ok). Next: apply the user's corrections, if any, by writing the whole list again.\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Senso-ji"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Shibuya Crossing"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Ghibli Museum"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Fushimi Inari"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Nishiki Market"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Philosopher's Path"
+       ],
+       "Town": "Kyoto"
+      }
+     }
+    ],
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x63",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Hotels: must have exactly 2 items, one for each run of consecutive items with the same «Sleep in» in «Days» = ['tokyo', 'kyoto']. You wrote 1.",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Address": "Ueno 4-1"
+      }
+     }
+    ],
+    "object": "Hotels"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 3 of 10: Bookings.",
+    "Phase instruction: First the outbound and return trips, then the hotels, then the transfers. You propose the options, the user buys, you write down the data. Say the price of every option. Prices are written as numbers, in the user's currency: the app does the sums.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\"]}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Shibuya Crossing\"]}}, {\"n\": 3, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"]}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"]}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"]}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"]}}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "Object to work on now: \"Outbound\". It is a form. Shape: { \"By\": one of \"plane\" | \"train\" | \"car\" | \"bus\" | \"ferry\"*, \"From\": place*, \"To\": place*, \"Departure\": date and time, the local time at \"From\"*, \"Arrival\": date and time, the local time at \"To\"*, \"Flight or train number\": text, \"Price per person\": number* }  (* = required)\nCurrent content: {\"fields\": {}, \"note\": \"\"}\nStill missing: By, From, To, Departure, Arrival, Price per person.\nNext: ask the user for \"By\". Ask only that, one question.",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "confirm",
+  "ok": null,
+  "text": null,
+  "with": "x13"
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Outbound: field \"By\" must be exactly one of ['plane', 'train', 'car', 'bus', 'ferry']",
+  "with": [
+   {
+    "fields": {
+     "Arrival": "2027-10-08T11:00",
+     "By": "rocket",
+     "Departure": "2027-10-07T15:00",
+     "Flight or train number": "AZ792",
+     "From": "Rome Fiumicino",
+     "Price per person": 700,
+     "To": "Tokyo Narita"
+    },
+    "object": "Outbound"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Outbound: field \"Departure\" wrong format, expected string \"YYYY-MM-DDTHH:MM\", local time of that place",
+  "with": [
+   {
+    "fields": {
+     "Arrival": "2027-10-08T11:00",
+     "By": "plane",
+     "Departure": "7 October",
+     "Flight or train number": "AZ792",
+     "From": "Rome Fiumicino",
+     "Price per person": 700,
+     "To": "Tokyo Narita"
+    },
+    "object": "Outbound"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 2100,
+      "Per person": 700,
+      "Total": 2100
+     },
+     "note": ""
+    },
+    "Days": {
+     "items": [
+      {
+       "fields": {
+        "Date": "2027-10-08",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Senso-ji"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 1
+      },
+      {
+       "fields": {
+        "Date": "2027-10-09",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Shibuya Crossing"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 2
+      },
+      {
+       "fields": {
+        "Date": "2027-10-10",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Ghibli Museum"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 3
+      },
+      {
+       "fields": {
+        "Date": "2027-10-11",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Fushimi Inari"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 4
+      },
+      {
+       "fields": {
+        "Date": "2027-10-12",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Nishiki Market"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 5
+      },
+      {
+       "fields": {
+        "Date": "2027-10-13",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Philosopher's Path"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 6
+      }
+     ]
+    },
+    "Outbound": {
+     "fields": {
+      "Arrival": "2027-10-08T11:00",
+      "By": "plane",
+      "Departure": "2027-10-07T15:00",
+      "Flight or train number": "AZ792",
+      "From": "Rome Fiumicino",
+      "Price per person": 700,
+      "To": "Tokyo Narita"
+     },
+     "note": ""
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 2100 so far (not counted yet: «Return» › Price per person, «Hotels»)\n- «Costs» › Per person = 700 so far (not counted yet: «Return» › Price per person, «Hotels»)\n- «Costs» › Left of the budget per person = 2100 so far (not counted yet: «Return» › Price per person, «Hotels»)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Return\". It is a form. Shape: { \"By\": one of \"plane\" | \"train\" | \"car\" | \"bus\" | \"ferry\"*, \"From\": place*, \"To\": place*, \"Departure\": date and time, the local time at \"From\"*, \"Arrival\": date and time, the local time at \"To\"*, \"Flight or train number\": text, \"Price per person\": number* }  (* = required)\nCurrent content: {\"fields\": {}, \"note\": \"\"}\nStill missing: By, From, To, Departure, Arrival, Price per person.\nNext: ask the user for \"By\". Ask only that, one question.\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.\nThe app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic):\n- «Costs» › Total = 2100 so far (not counted yet: «Return» › Price per person, «Hotels»)\n- «Costs» › Per person = 700 so far (not counted yet: «Return» › Price per person, «Hotels»)\n- «Costs» › Left of the budget per person = 2100 so far (not counted yet: «Return» › Price per person, «Hotels»)",
+  "with": [
+   {
+    "fields": {
+     "Arrival": "2027-10-08T11:00",
+     "By": "plane",
+     "Departure": "2027-10-07T15:00",
+     "Flight or train number": "AZ792",
+     "From": "Rome Fiumicino",
+     "Price per person": 700,
+     "To": "Tokyo Narita"
+    },
+    "object": "Outbound"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 1410,
+      "Per person": 1390,
+      "Total": 4170
+     },
+     "note": ""
+    },
+    "Hotels": {
+     "items": [
+      {
+       "fields": {
+        "From day": "2027-10-08",
+        "To day": "2027-10-11",
+        "Town": "Tokyo"
+       },
+       "n": 1,
+       "state": "open"
+      },
+      {
+       "fields": {
+        "From day": "2027-10-11",
+        "To day": "2027-10-14",
+        "Town": "Kyoto"
+       },
+       "n": 2,
+       "state": "open"
+      }
+     ]
+    },
+    "Return": {
+     "fields": {
+      "Arrival": "2027-10-13T19:40",
+      "By": "plane",
+      "Departure": "2027-10-13T12:00",
+      "Flight or train number": "AZ793",
+      "From": "Osaka Kansai",
+      "Price per person": 690,
+      "To": "Rome Fiumicino"
+     },
+     "note": ""
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "merge",
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nInternal step: the dates are known now. Dated facts:\n- «Outbound»: {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}\n- «Return»: {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}\n- «Hotels» item 1: {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-11\"}\n- «Hotels» item 2: {\"Town\": \"Kyoto\", \"From day\": \"2027-10-11\", \"To day\": \"2027-10-14\"}\nEach item of \"Days\" has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nThe list \"Days\" has 6 items, but from 2027-10-08 to the day before 2027-10-13 there are only 5 days.\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Shibuya Crossing\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-13\"}}]}\nNext: write the whole list again with \"items\" and exactly 5 items: merge the extra day(s) into the others. Never delete a place: every place that is in the list now must still be in the list after (the app checks it).\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.\nThe app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic):\n- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)",
+  "with": [
+   {
+    "fields": {
+     "Arrival": "2027-10-13T19:40",
+     "By": "plane",
+     "Departure": "2027-10-13T12:00",
+     "Flight or train number": "AZ793",
+     "From": "Osaka Kansai",
+     "Price per person": 690,
+     "To": "Rome Fiumicino"
+    },
+    "object": "Return"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "merge",
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- the list must have exactly 5 items, it has 6",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Senso-ji"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Shibuya Crossing"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Ghibli Museum"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Fushimi Inari"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Nishiki Market"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Philosopher's Path"
+       ],
+       "Town": "Kyoto"
+      }
+     }
+    ],
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "merge",
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- you deleted these places: [\"philosopher's path\"]. Move them to another day instead",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Senso-ji",
+        "Shibuya Crossing"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Ghibli Museum"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Fushimi Inari"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Nishiki Market"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Nishiki Market"
+       ],
+       "Town": "Kyoto"
+      }
+     }
+    ],
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Days": {
+     "items": [
+      {
+       "fields": {
+        "Date": "2027-10-08",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Senso-ji",
+         "Shibuya Crossing"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 1
+      },
+      {
+       "fields": {
+        "Date": "2027-10-09",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Ghibli Museum"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 2
+      },
+      {
+       "fields": {
+        "Date": "2027-10-10",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Fushimi Inari"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 3
+      },
+      {
+       "fields": {
+        "Date": "2027-10-11",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Nishiki Market"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 4
+      },
+      {
+       "fields": {
+        "Date": "2027-10-12",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Philosopher's Path"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 5
+      },
+      {
+       "added by the app": true,
+       "fields": {
+        "Date": "2027-10-13"
+       },
+       "n": 6
+      }
+     ]
+    },
+    "Hotels": {
+     "items": [
+      {
+       "fields": {
+        "From day": "2027-10-08",
+        "To day": "2027-10-10",
+        "Town": "Tokyo"
+       },
+       "n": 1,
+       "state": "open"
+      },
+      {
+       "fields": {
+        "From day": "2027-10-10",
+        "To day": "2027-10-13",
+        "Town": "Kyoto"
+       },
+       "n": 2,
+       "state": "open"
+      }
+     ]
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "fill",
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nInternal step: the dates are known now. Dated facts:\n- «Outbound»: {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}\n- «Return»: {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}\n- «Hotels» item 1: {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\"}\n- «Hotels» item 2: {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\"}\nEach item of \"Days\" has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nThe app added item 6 at the end of \"Days\": it is 2027-10-13, the day the user leaves. \nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Date\": \"2027-10-13\"}, \"added by the app\": true}]}\nNext: fill item 6 with \"item\": 6: only what fits before the user leaves that day (leave the list of places out if there is no time); \"Sleep in\" stays empty in that item. Do not change the other items.\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Senso-ji",
+        "Shibuya Crossing"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Ghibli Museum"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Fushimi Inari"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Nishiki Market"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Philosopher's Path"
+       ],
+       "Town": "Kyoto"
+      }
+     }
+    ],
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "fill",
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Days item 6: \"Sleep in\" must stay empty in the item the app added",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Senso-ji",
+        "Shibuya Crossing"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Ghibli Museum"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Fushimi Inari"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Nishiki Market"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Philosopher's Path"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [],
+       "Town": "Kyoto"
+      }
+     }
+    ],
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "fill",
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- item 6 is still empty: write it with \"item\": 6, at least the place where the user is that day",
+  "with": [
+   {
+    "fields": {},
+    "item": 6,
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "fill",
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Days item 6: \"Sleep in\" must stay empty in the item the app added",
+  "with": [
+   {
+    "fields": {
+     "Sleep in": "Kyoto",
+     "Town": "Kyoto"
+    },
+    "item": 6,
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Days": {
+     "items": [
+      {
+       "fields": {
+        "Date": "2027-10-08",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Senso-ji",
+         "Shibuya Crossing"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 1
+      },
+      {
+       "fields": {
+        "Date": "2027-10-09",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Ghibli Museum"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 2
+      },
+      {
+       "fields": {
+        "Date": "2027-10-10",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Fushimi Inari"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 3
+      },
+      {
+       "fields": {
+        "Date": "2027-10-11",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Nishiki Market"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 4
+      },
+      {
+       "fields": {
+        "Date": "2027-10-12",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Philosopher's Path"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 5
+      },
+      {
+       "added by the app": true,
+       "fields": {
+        "Date": "2027-10-13",
+        "Things to see": [
+         "Kyoto Tower"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 6
+      }
+     ]
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Hotels\". It is a list that YOU create from «Itinerary › Days». Rule: One for each stay: the consecutive nights with the same «Sleep in». The app writes the items, the town and the dates from the itinerary: what is left to you is the address and the total price of the stay (all rooms, all nights). What the user has already said, write it at once, without asking for confirmation. If you know the hotel's name, look the address up yourself on the phone's map: ask for it only if you cannot find it.\nEach item has this shape: { \"Town\": filled by the app, never write it, \"From day\": filled by the app, never write it, \"To day\": filled by the app, never write it, \"Address\": place*, \"Total price of the stay\": number* }  (* = required)\nNumber of items (checked by the app): exactly 2, one for each run of consecutive items with the same «Sleep in» in «Days» = ['tokyo', 'kyoto'].\nThe app created the items itself and wrote ['From day', 'To day', 'Town'] from the data it has: never change those, ask only for the rest.\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\"}, \"state\": \"open\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\"}, \"state\": \"open\"}]}\nOpen items: [1, 2]. Postponed items: []. Next: work on item 1 only (missing: Address, Total price of the stay). Ask only about that item. When the user gives the data or says it is done, write it with \"item\": 1 and \"state\": \"done\"; if the user wants to do it later, write \"state\": \"later\".\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
+  "with": [
+   {
+    "fields": {
+     "Things to see": [
+      "Kyoto Tower"
+     ],
+     "Town": "Kyoto"
+    },
+    "item": 6,
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Hotels\". It is a list that YOU create from «Itinerary › Days». Rule: One for each stay: the consecutive nights with the same «Sleep in». The app writes the items, the town and the dates from the itinerary: what is left to you is the address and the total price of the stay (all rooms, all nights). What the user has already said, write it at once, without asking for confirmation. If you know the hotel's name, look the address up yourself on the phone's map: ask for it only if you cannot find it.\nEach item has this shape: { \"Town\": filled by the app, never write it, \"From day\": filled by the app, never write it, \"To day\": filled by the app, never write it, \"Address\": place*, \"Total price of the stay\": number* }  (* = required)\nNumber of items (checked by the app): exactly 2, one for each run of consecutive items with the same «Sleep in» in «Days» = ['tokyo', 'kyoto'].\nThe app created the items itself and wrote ['From day', 'To day', 'Town'] from the data it has: never change those, ask only for the rest.\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\"}, \"state\": \"open\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\"}, \"state\": \"open\"}]}\nOpen items: [1, 2]. Postponed items: []. Next: work on item 1 only (missing: Address, Total price of the stay). Ask only about that item. When the user gives the data or says it is done, write it with \"item\": 1 and \"state\": \"done\"; if the user wants to do it later, write \"state\": \"later\".\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
+  "with": [
+   {
+    "fields": {
+     "From day": "2027-10-09"
+    },
+    "item": 1,
+    "object": "Hotels"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Hotels: must have exactly 2 items, one for each run of consecutive items with the same «Sleep in» in «Days» = ['tokyo', 'kyoto']. You wrote 1.",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Address": "Ueno 4-1"
+      }
+     }
+    ],
+    "object": "Hotels"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Hotels item 1: cannot be \"done\", still missing: Address, Total price of the stay",
+  "with": [
+   {
+    "item": 1,
+    "object": "Hotels",
+    "state": "done"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Hotels: \"item\" must be an item number between 1 and 2",
+  "with": [
+   {
+    "fields": {
+     "Address": "Ueno 4-1"
+    },
+    "item": 3,
+    "object": "Hotels",
+    "state": "done"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 1260,
+      "Per person": 1540,
+      "Total": 4620
+     },
+     "note": ""
+    },
+    "Hotels": {
+     "items": [
+      {
+       "fields": {
+        "Address": "Ueno 4-1",
+        "From day": "2027-10-08",
+        "To day": "2027-10-10",
+        "Total price of the stay": 450,
+        "Town": "Tokyo"
+       },
+       "n": 1,
+       "state": "done"
+      },
+      {
+       "fields": {
+        "From day": "2027-10-10",
+        "To day": "2027-10-13",
+        "Town": "Kyoto"
+       },
+       "n": 2,
+       "state": "open"
+      }
+     ]
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 4620 so far (not counted yet: «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1540 so far (not counted yet: «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1260 so far (not counted yet: «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Hotels\". It is a list that YOU create from «Itinerary › Days». Rule: One for each stay: the consecutive nights with the same «Sleep in». The app writes the items, the town and the dates from the itinerary: what is left to you is the address and the total price of the stay (all rooms, all nights). What the user has already said, write it at once, without asking for confirmation. If you know the hotel's name, look the address up yourself on the phone's map: ask for it only if you cannot find it.\nEach item has this shape: { \"Town\": filled by the app, never write it, \"From day\": filled by the app, never write it, \"To day\": filled by the app, never write it, \"Address\": place*, \"Total price of the stay\": number* }  (* = required)\nNumber of items (checked by the app): exactly 2, one for each run of consecutive items with the same «Sleep in» in «Days» = ['tokyo', 'kyoto'].\nThe app created the items itself and wrote ['From day', 'To day', 'Town'] from the data it has: never change those, ask only for the rest.\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\"}, \"state\": \"open\"}]}\nOpen items: [2]. Postponed items: []. Next: work on item 2 only (missing: Address, Total price of the stay). Ask only about that item. When the user gives the data or says it is done, write it with \"item\": 2 and \"state\": \"done\"; if the user wants to do it later, write \"state\": \"later\".\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.\nThe app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic):\n- «Costs» › Total = 4620 so far (not counted yet: «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1540 so far (not counted yet: «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1260 so far (not counted yet: «Hotels» item 2 › Total price of the stay)",
+  "with": [
+   {
+    "fields": {
+     "Address": "Ueno 4-1",
+     "Total price of the stay": 450
+    },
+    "item": 1,
+    "object": "Hotels",
+    "state": "done"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 1050,
+      "Per person": 1750,
+      "Total": 5250
+     },
+     "note": ""
+    },
+    "Hotels": {
+     "items": [
+      {
+       "fields": {
+        "Address": "Ueno 4-1",
+        "From day": "2027-10-08",
+        "To day": "2027-10-10",
+        "Total price of the stay": 450,
+        "Town": "Tokyo"
+       },
+       "n": 1,
+       "state": "done"
+      },
+      {
+       "fields": {
+        "Address": "Karasuma 12",
+        "From day": "2027-10-10",
+        "To day": "2027-10-13",
+        "Total price of the stay": 630,
+        "Town": "Kyoto"
+       },
+       "n": 2,
+       "state": "done"
+      }
+     ]
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5250\n- «Costs» › Per person = 1750\n- «Costs» › Left of the budget per person = 1050"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Transfers\". It is a list that YOU create from «Itinerary › Days». Rule: One for each change of the place where the user sleeps, by any means. Not all of them need booking.\nEach item has this shape: { \"By\": one of \"plane\" | \"train\" | \"car\" | \"bus\" | \"ferry\"*, \"From\": place*, \"To\": place*, \"Departure\": date and time, the local time at \"From\"*, \"Arrival\": date and time, the local time at \"To\"*, \"Flight or train number\": text, \"Seats\": text, \"Price per person\": number }  (* = required)\nNumber of items (checked by the app): exactly 1, one for each change of «Sleep in» in «Days» = ['tokyo', 'kyoto'].\nThe list does not exist yet. Next: create it now and write the whole list with \"items\" (fill only the fields you can know now).\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.\nThe app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic):\n- «Costs» › Total = 5250\n- «Costs» › Per person = 1750\n- «Costs» › Left of the budget per person = 1050",
+  "with": [
+   {
+    "fields": {
+     "Address": "Karasuma 12",
+     "Total price of the stay": 630
+    },
+    "item": 2,
+    "object": "Hotels",
+    "state": "done"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5250\n- «Costs» › Per person = 1750\n- «Costs» › Left of the budget per person = 1050"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- Transfers: must have exactly 1 items, one for each change of «Sleep in» in «Days» = ['tokyo', 'kyoto']. You wrote 2.",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Arrival": "2027-10-10T10:45",
+       "By": "train",
+       "Departure": "2027-10-10T08:30",
+       "From": "Tokyo Station",
+       "Price per person": 95,
+       "To": "Kyoto Station"
+      },
+      "state": "done"
+     },
+     {
+      "fields": {
+       "Arrival": "2027-10-10T10:45",
+       "By": "train",
+       "Departure": "2027-10-10T08:30",
+       "From": "Tokyo Station",
+       "Price per person": 95,
+       "To": "Kyoto Station"
+      },
+      "state": "done"
+     }
+    ],
+    "object": "Transfers"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5250\n- «Costs» › Per person = 1750\n- «Costs» › Left of the budget per person = 1050"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Transfers\". It is a list that YOU create from «Itinerary › Days». Rule: One for each change of the place where the user sleeps, by any means. Not all of them need booking.\nEach item has this shape: { \"By\": one of \"plane\" | \"train\" | \"car\" | \"bus\" | \"ferry\"*, \"From\": place*, \"To\": place*, \"Departure\": date and time, the local time at \"From\"*, \"Arrival\": date and time, the local time at \"To\"*, \"Flight or train number\": text, \"Seats\": text, \"Price per person\": number }  (* = required)\nNumber of items (checked by the app): exactly 1, one for each change of «Sleep in» in «Days» = ['tokyo', 'kyoto'].\nThe list does not exist yet. Next: create it now and write the whole list with \"items\" (fill only the fields you can know now).\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.",
+  "with": [
+   {
+    "fields": {
+     "Total": 1
+    },
+    "object": "Costs"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5250\n- «Costs» › Per person = 1750\n- «Costs» › Left of the budget per person = 1050"
+  },
+  "do": "write",
+  "ok": false,
+  "text": "REJECTED, nothing was saved. Fix it and call the tool again:\n- unknown object \"Nothing\" (objects are: \"Travellers\", \"To decide\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\", \"Costs\", \"To sort out\", \"Check-in\")",
+  "with": [
+   {
+    "fields": {},
+    "object": "Nothing"
+   }
+  ]
+ }
+]

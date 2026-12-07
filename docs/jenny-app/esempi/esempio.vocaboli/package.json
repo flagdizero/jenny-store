@@ -1,0 +1,18 @@
+{
+  "id": "esempio.vocaboli",
+  "kind": "app",
+  "version": "1.0",
+  "group": {"it": "Per esercitarti", "en": "To practise"},
+  "title": {"it": "Vocaboli di tedesco", "en": "German words"},
+  "summary": {
+    "it": "Venti parole di tedesco da ripassare in un quaderno, una carta alla volta.",
+    "en": "Twenty German words to review in a notebook, one card at a time."
+  },
+  "languages": [{"code": "it", "name": "Italiano"}, {"code": "en", "name": "English"}],
+  "notebook": {"it": "Vocaboli", "en": "Words"},
+  "say": {"it": "quante parole so?", "en": "how many words do I know?"},
+  "preview": [
+    {"who": "user", "text": {"it": "Quante parole so?", "en": "How many words do I know?"}},
+    {"who": "jenny", "text": {"it": "12 su 20. Ti mancano «Bahnhof» e altre 7.", "en": "12 of 20. Bahnhof and 7 more to go."}}
+  ]
+}

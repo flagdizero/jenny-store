@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acqua</title>
+  <link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+  <script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+  <style>
+    main { padding: 24px 16px; display: grid; gap: 20px; justify-items: center; }
+    .row { display: flex; gap: 24px; align-items: center; }
+    .row button { width: 64px; height: 64px; border-radius: 50%; font-size: 28px; }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <div class="stat"><b id="count">…</b><small id="label"></small></div>
+    <div class="row">
+      <button type="button" id="less">−</button>
+      <button type="button" id="more" class="btn-primary">+</button>
+    </div>
+  </main>
+  <script>
+    const T = ({ it: { label: 'bicchieri oggi' }, en: { label: 'glasses today' } })[jenny.lang]
+      || { label: 'glasses today' };
+    document.getElementById('label').textContent = T.label;
+    // Ogni funzione torna lo stato nuovo: il numero si aggiorna subito.
+    function show(out) {
+      document.getElementById('count').textContent = (out && out.state) ? out.state.today : 0;
+    }
+    async function render() { show(await jenny.call('count')); }
+    async function tap(name) {
+      try { show(await jenny.call(name)); } catch (err) { render(); }
+    }
+    document.getElementById('more').addEventListener('click', () => tap('one_more'));
+    document.getElementById('less').addEventListener('click', () => tap('one_less'));
+    window.addEventListener('jenny:data-changed', render);
+    render();
+  </script>
+</body>
+</html>

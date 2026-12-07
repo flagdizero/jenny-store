@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#efe6da"/>
+  <circle cx="320" cy="120" r="140" fill="#f3c98b" opacity=".25"/>
+  <rect x="0" y="286" width="640" height="74" fill="#3c5a57" opacity=".14"/>
+  <g transform="translate(150 150)">
+    <rect x="0" y="40" width="110" height="70" rx="18" fill="#5b8a84"/>
+    <rect x="0" y="0" width="34" height="110" rx="14" fill="#4b7570"/>
+    <rect x="10" y="108" width="10" height="34" rx="4" fill="#3c5a57"/>
+    <rect x="92" y="108" width="10" height="34" rx="4" fill="#3c5a57"/>
+  </g>
+  <g transform="translate(380 150)">
+    <rect x="0" y="40" width="110" height="70" rx="18" fill="#d9714a"/>
+    <rect x="76" y="0" width="34" height="110" rx="14" fill="#c4613d"/>
+    <rect x="8" y="108" width="10" height="34" rx="4" fill="#8f4a31"/>
+    <rect x="90" y="108" width="10" height="34" rx="4" fill="#8f4a31"/>
+  </g>
+  <g transform="translate(292 210)">
+    <rect x="0" y="0" width="56" height="14" rx="7" fill="#b9ab98"/>
+    <rect x="22" y="14" width="12" height="62" fill="#b9ab98"/>
+    <path d="M28 -6 C10 -30 18 -54 28 -64 C38 -54 46 -30 28 -6 Z" fill="#5b8a84"/>
+  </g>
+</svg>

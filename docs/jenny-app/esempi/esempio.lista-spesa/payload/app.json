@@ -1,0 +1,72 @@
+{
+  "format": 3,
+  "name": "Lista della spesa",
+  "description": "The household shopping list: what to buy, ticked off as you shop",
+  "icon": "ti-shopping-cart",
+  "data": {
+    "items": {
+      "fields": {
+        "what": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What to buy, in the user's words"
+        },
+        "qty": {
+          "type": "string",
+          "description": "How much, free text (e.g. 2 kg, 3)"
+        },
+        "done": {
+          "type": "boolean",
+          "description": "Always false for a new item"
+        }
+      },
+      "required": [
+        "what",
+        "done"
+      ],
+      "ops": {
+        "add": "Add one thing to buy",
+        "update": "Tick an item as bought, or untick it",
+        "delete": "Remove one item from the list",
+        "query": "Everything on the list, bought or not"
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "lista",
+      "name": {
+        "it": "Da comprare",
+        "en": "To buy"
+      },
+      "collection": "items",
+      "where": {
+        "done": false
+      },
+      "meta": {
+        "count": true,
+        "where": {
+          "done": false
+        },
+        "label": {
+          "it": "da comprare",
+          "en": "to buy"
+        }
+      },
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": {
+            "what": {
+              "label": ""
+            },
+            "qty": {
+              "label": ""
+            }
+          },
+          "max": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "esempio.meteo-casa",
+  "kind": "app",
+  "version": "1.0",
+  "group": {"it": "In casa", "en": "At home"},
+  "title": {"it": "Meteo di casa", "en": "Home weather"},
+  "summary": {
+    "it": "Temperatura, pioggia e vento dove abiti, ogni mezz'ora.",
+    "en": "Temperature, rain and wind where you live, every half hour."
+  },
+  "hosts": ["api.open-meteo.com"],
+  "say": {"it": "che tempo fa a casa?", "en": "what's the weather at home?"},
+  "preview": [
+    {"who": "user", "text": {"it": "Devo prendere l'ombrello?", "en": "Do I need an umbrella?"}},
+    {"who": "jenny", "text": {"it": "A casa 14 °C e piove piano, 0,4 mm: sì, prendilo.", "en": "At home it is 14 °C with light rain, 0.4 mm: yes, take it."}}
+  ]
+}

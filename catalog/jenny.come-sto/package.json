@@ -1,0 +1,66 @@
+{
+  "id": "jenny.come-sto",
+  "kind": "app",
+  "version": "2.3",
+  "tileInk": "#ffffff",
+  "minJenny": 21,
+  "private": true,
+  "includes": [
+    "jenny.prima-porta",
+    "jenny.seduta"
+  ],
+  "notebook": {
+    "it": "Come-sto",
+    "en": "How-I-feel"
+  },
+  "group": {
+    "it": "Stare bene",
+    "en": "Wellbeing"
+  },
+  "title": {
+    "it": "Come sto",
+    "en": "How I feel"
+  },
+  "summary": {
+    "it": "Un posto per capire come stai: Jenny ascolta, ti dice cosa si sa e ti aiuta a capire se ti servirebbe qualcuno.",
+    "en": "A place to understand how you are: Jenny listens, tells you what is known and helps you see whether someone could help."
+  },
+  "description": {
+    "it": "Nasce un quaderno tutto tuo per come stai. Jenny ascolta senza etichettarti e ti racconta cosa si sa di quello che vivi: umore, ansia, sonno, relazioni, sesso, soldi, lavoro, lutti, e le parole che girano sui social. Poi ti aiuta a capire se vale la pena parlarne con qualcuno, e con chi. Se vuoi c'è un diario di ogni giorno, con alcuni questionari che usano anche i medici: i punteggi li calcola l'app. Quel che dici qui resta nel quaderno. Non è una terapia e non sostituisce un professionista: è una prima porta. Per maggiorenni. Questionari: PHQ-8 e GAD-7 (Spitzer, Williams, Kroenke e colleghi, Pfizer), ASRS-v1.1 (© OMS), PC-PTSD-5 (National Center for PTSD).",
+    "en": "A notebook of your own for how you are is born. Jenny listens without labelling you and tells you what is known about what you are going through: mood, anxiety, sleep, relationships, sex, money, work, grief, and the words going round on social media. Then she helps you see whether it is worth talking to someone, and to whom. If you like there is a daily diary, with a few questionnaires that doctors use too: the app works out the scores. What you say here stays in the notebook. It is not a treatment and does not replace a professional: it is a first door. Adults only. Questionnaires: PHQ-8 and GAD-7 (Spitzer, Williams, Kroenke and colleagues, Pfizer), ASRS-v1.1 (© WHO), PC-PTSD-5 (National Center for PTSD)."
+  },
+  "say": {
+    "it": "vorrei capire come sto",
+    "en": "I'd like to understand how I am"
+  },
+  "preview": [
+    {
+      "who": "user",
+      "text": {
+        "it": "non mi va più niente, tipo niente",
+        "en": "I don't feel like doing anything any more"
+      }
+    },
+    {
+      "who": "jenny",
+      "text": {
+        "it": "Ti sento. Da quando è così, più o meno?",
+        "en": "I hear you. Since when has it been like this, roughly?"
+      }
+    },
+    {
+      "who": "user",
+      "text": {
+        "it": "da quando ho cambiato città, quattro mesi",
+        "en": "since I moved, four months ago"
+      }
+    },
+    {
+      "who": "jenny",
+      "text": {
+        "it": "Quattro mesi sono tanti. Come dormi, in questo periodo?",
+        "en": "Four months is a long time. How are you sleeping these days?"
+      }
+    }
+  ]
+}

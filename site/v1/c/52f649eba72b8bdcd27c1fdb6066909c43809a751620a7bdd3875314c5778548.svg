@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7efe4"/>
+      <stop offset="1" stop-color="#ecdfcd"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="470" cy="150" r="150" fill="#f3c98b" opacity=".28"/>
+  <path d="M0 300 C140 270 260 320 400 292 C500 272 580 286 640 278 L640 360 L0 360 Z" fill="#5b8a84" opacity=".18"/>
+  <g transform="rotate(-4 250 190)">
+    <rect x="118" y="68" width="250" height="224" rx="14" fill="#3c5a57" opacity=".12"/>
+    <rect x="110" y="58" width="250" height="224" rx="14" fill="#fffdf8"/>
+    <rect x="110" y="58" width="20" height="224" rx="10" fill="#5b8a84"/>
+    <g stroke="#e9dfd1" stroke-width="2">
+      <line x1="152" y1="128" x2="336" y2="128"/><line x1="152" y1="164" x2="336" y2="164"/>
+      <line x1="152" y1="200" x2="336" y2="200"/><line x1="152" y1="236" x2="336" y2="236"/>
+    </g>
+    <rect x="152" y="84" width="120" height="14" rx="7" fill="#5b8a84" opacity=".55"/>
+    <path d="M154 150 C190 128 214 176 250 152 S310 132 330 146" fill="none" stroke="#d9714a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(450 120)">
+    <path d="M0 64 C0 20 30 0 64 0 C98 0 128 20 128 64 L128 176 L0 176 Z" fill="#fffdf8" stroke="#3c5a57" stroke-width="6"/>
+    <path d="M18 70 C18 36 40 20 64 20 C88 20 110 36 110 70 L110 176 L18 176 Z" fill="#f0b765" opacity=".9"/>
+    <circle cx="94" cy="108" r="6" fill="#3c5a57"/>
+  </g>
+</svg>

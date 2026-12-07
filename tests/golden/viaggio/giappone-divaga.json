@@ -1,0 +1,1988 @@
+[
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 1 of 10: Planning.",
+    "Phase instruction: Ask one question at a time, in the chat. You write down the answers and the notes. Remember them for the whole trip.",
+    "Data from earlier phases: (none)",
+    "Object to work on now: \"Travellers\". It is a form. Shape: { \"Where are you going?\": list of places*, \"How many of you?\": number*, \"Who are you?\": text*, \"How many nights?\": number*, \"When?\": text*, \"What do you like to do on a trip?\": list of texts*, \"What budget per person?\": number* }  (* = required)\nCurrent content: {\"fields\": {}, \"note\": \"\"}\nStill missing: Where are you going?, How many of you?, Who are you?, How many nights?, When?, What do you like to do on a trip?, What budget per person?.\nNext: ask the user for \"Where are you going?\". Ask only that, one question.",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {
+    "Check-in": {
+     "fields": {},
+     "note": ""
+    },
+    "Costs": {
+     "fields": {},
+     "note": ""
+    },
+    "Days": {
+     "items": []
+    },
+    "Hotels": {
+     "items": []
+    },
+    "Outbound": {
+     "fields": {},
+     "note": ""
+    },
+    "Return": {
+     "fields": {},
+     "note": ""
+    },
+    "To decide": {
+     "items": []
+    },
+    "To sort out": {
+     "items": []
+    },
+    "Transfers": {
+     "items": []
+    },
+    "Travellers": {
+     "fields": {},
+     "note": ""
+    }
+   },
+   "phase": "x62",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "activate",
+  "ok": null,
+  "text": null,
+  "with": null
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 2800
+     },
+     "note": ""
+    },
+    "Travellers": {
+     "fields": {
+      "How many nights?": 5,
+      "How many of you?": 3,
+      "What budget per person?": 2800,
+      "What do you like to do on a trip?": [
+       "gardens",
+       "manga"
+      ],
+      "When?": "October",
+      "Where are you going?": [
+       "Tokyo",
+       "Kyoto"
+      ],
+      "Who are you?": "three friends"
+     },
+     "note": ""
+    }
+   },
+   "phase": "x63",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nThat closed the phase: the flow is now in phase \"Itinerary\". Phase instruction: If the user has already bought the outbound and return tickets, ask for their times before anything else and write Outbound and Return now: the first day starts at the arrival, the last one ends at the departure. Propose an itinerary yourself: write the object Days right away, then correct it with the user in the chat. It can change later, depending on the outbound and return trips.\nObject to work on now: \"Days\". It is a list that YOU create from «Planning › Travellers». Rule: One item for each night spent there: the arrival day is the first item. In each item: the town visited, where the user sleeps that night, and the things to see. On a day trip the user visits another town but sleeps in the same one. You do not write the day of leaving: the app adds its item when the return trip is known, and then you fill it with what fits before leaving. You do not write the date either: the app sets it when the outbound trip is known. The things to see are places that are on a map, by their name (a museum, a square, a district): no activities, times or notes, which go in the note.\nEach item has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nThe list does not exist yet. Next: create it now and write the whole list with \"items\" (fill only the fields you can know now).\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.",
+  "with": [
+   {
+    "fields": {
+     "How many nights?": 5,
+     "How many of you?": 3,
+     "What budget per person?": 2800,
+     "What do you like to do on a trip?": [
+      "gardens",
+      "manga"
+     ],
+     "When?": "October",
+     "Where are you going?": [
+      "Tokyo",
+      "Kyoto"
+     ],
+     "Who are you?": "three friends"
+    },
+    "object": "Travellers"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {},
+   "objects": {
+    "Days": {
+     "items": [
+      {
+       "fields": {
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Senso-ji"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 1
+      },
+      {
+       "fields": {
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Shibuya Crossing"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 2
+      },
+      {
+       "fields": {
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Ghibli Museum"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 3
+      },
+      {
+       "fields": {
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Fushimi Inari"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 4
+      },
+      {
+       "fields": {
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Nishiki Market"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 5
+      },
+      {
+       "fields": {
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Philosopher's Path"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 6
+      }
+     ]
+    }
+   },
+   "phase": "x63",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Days\". It is a list that YOU create from «Planning › Travellers». Rule: One item for each night spent there: the arrival day is the first item. In each item: the town visited, where the user sleeps that night, and the things to see. On a day trip the user visits another town but sleeps in the same one. You do not write the day of leaving: the app adds its item when the return trip is known, and then you fill it with what fits before leaving. You do not write the date either: the app sets it when the outbound trip is known. The things to see are places that are on a map, by their name (a museum, a square, a district): no activities, times or notes, which go in the note.\nEach item has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\"]}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Shibuya Crossing\"]}}, {\"n\": 3, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"]}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"]}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"]}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"]}}]}\nThe list closes when the user presses the Confirm button (not by saying ok). Next: apply the user's corrections, if any, by writing the whole list again.\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Senso-ji"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Shibuya Crossing"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Ghibli Museum"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Fushimi Inari"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Nishiki Market"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Philosopher's Path"
+       ],
+       "Town": "Kyoto"
+      }
+     }
+    ],
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "objects": {
+    "To decide": {
+     "items": [
+      {
+       "fields": {
+        "By": "2027-10-10",
+        "What": "Dinner on the last evening"
+       },
+       "n": 1,
+       "state": "open"
+      }
+     ]
+    }
+   },
+   "phase": "x63",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Days\". It is a list that YOU create from «Planning › Travellers». Rule: One item for each night spent there: the arrival day is the first item. In each item: the town visited, where the user sleeps that night, and the things to see. On a day trip the user visits another town but sleeps in the same one. You do not write the day of leaving: the app adds its item when the return trip is known, and then you fill it with what fits before leaving. You do not write the date either: the app sets it when the outbound trip is known. The things to see are places that are on a map, by their name (a museum, a square, a district): no activities, times or notes, which go in the note.\nEach item has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\"]}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Shibuya Crossing\"]}}, {\"n\": 3, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"]}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"]}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"]}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"]}}]}\nThe list closes when the user presses the Confirm button (not by saying ok). Next: apply the user's corrections, if any, by writing the whole list again.\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
+  "with": [
+   {
+    "add": {
+     "fields": {
+      "By": "2027-10-10",
+      "What": "Dinner on the last evening"
+     }
+    },
+    "object": "To decide"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 3 of 10: Bookings.",
+    "Phase instruction: First the outbound and return trips, then the hotels, then the transfers. You propose the options, the user buys, you write down the data. Say the price of every option. Prices are written as numbers, in the user's currency: the app does the sums.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\"]}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Shibuya Crossing\"]}}, {\"n\": 3, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"]}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"]}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"]}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"]}}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "Object to work on now: \"Outbound\". It is a form. Shape: { \"By\": one of \"plane\" | \"train\" | \"car\" | \"bus\" | \"ferry\"*, \"From\": place*, \"To\": place*, \"Departure\": date and time, the local time at \"From\"*, \"Arrival\": date and time, the local time at \"To\"*, \"Flight or train number\": text, \"Price per person\": number* }  (* = required)\nCurrent content: {\"fields\": {}, \"note\": \"\"}\nStill missing: By, From, To, Departure, Arrival, Price per person.\nNext: ask the user for \"By\". Ask only that, one question.",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due in 251 day(s)\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": ""
+  },
+  "do": "confirm",
+  "ok": null,
+  "text": null,
+  "with": "x13"
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 2100,
+      "Per person": 700,
+      "Total": 2100
+     },
+     "note": ""
+    },
+    "Days": {
+     "items": [
+      {
+       "fields": {
+        "Date": "2027-10-08",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Senso-ji"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 1
+      },
+      {
+       "fields": {
+        "Date": "2027-10-09",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Shibuya Crossing"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 2
+      },
+      {
+       "fields": {
+        "Date": "2027-10-10",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Ghibli Museum"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 3
+      },
+      {
+       "fields": {
+        "Date": "2027-10-11",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Fushimi Inari"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 4
+      },
+      {
+       "fields": {
+        "Date": "2027-10-12",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Nishiki Market"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 5
+      },
+      {
+       "fields": {
+        "Date": "2027-10-13",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Philosopher's Path"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 6
+      }
+     ]
+    },
+    "Outbound": {
+     "fields": {
+      "Arrival": "2027-10-08T11:00",
+      "By": "plane",
+      "Departure": "2027-10-07T15:00",
+      "Flight or train number": "AZ792",
+      "From": "Rome Fiumicino",
+      "Price per person": 700,
+      "To": "Tokyo Narita"
+     },
+     "note": ""
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 2100 so far (not counted yet: «Return» › Price per person, «Hotels»)\n- «Costs» › Per person = 700 so far (not counted yet: «Return» › Price per person, «Hotels»)\n- «Costs» › Left of the budget per person = 2100 so far (not counted yet: «Return» › Price per person, «Hotels»)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Return\". It is a form. Shape: { \"By\": one of \"plane\" | \"train\" | \"car\" | \"bus\" | \"ferry\"*, \"From\": place*, \"To\": place*, \"Departure\": date and time, the local time at \"From\"*, \"Arrival\": date and time, the local time at \"To\"*, \"Flight or train number\": text, \"Price per person\": number* }  (* = required)\nCurrent content: {\"fields\": {}, \"note\": \"\"}\nStill missing: By, From, To, Departure, Arrival, Price per person.\nNext: ask the user for \"By\". Ask only that, one question.\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.\nThe app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic):\n- «Costs» › Total = 2100 so far (not counted yet: «Return» › Price per person, «Hotels»)\n- «Costs» › Per person = 700 so far (not counted yet: «Return» › Price per person, «Hotels»)\n- «Costs» › Left of the budget per person = 2100 so far (not counted yet: «Return» › Price per person, «Hotels»)",
+  "with": [
+   {
+    "fields": {
+     "Arrival": "2027-10-08T11:00",
+     "By": "plane",
+     "Departure": "2027-10-07T15:00",
+     "Flight or train number": "AZ792",
+     "From": "Rome Fiumicino",
+     "Price per person": 700,
+     "To": "Tokyo Narita"
+    },
+    "object": "Outbound"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 1410,
+      "Per person": 1390,
+      "Total": 4170
+     },
+     "note": ""
+    },
+    "Hotels": {
+     "items": [
+      {
+       "fields": {
+        "From day": "2027-10-08",
+        "To day": "2027-10-11",
+        "Town": "Tokyo"
+       },
+       "n": 1,
+       "state": "open"
+      },
+      {
+       "fields": {
+        "From day": "2027-10-11",
+        "To day": "2027-10-14",
+        "Town": "Kyoto"
+       },
+       "n": 2,
+       "state": "open"
+      }
+     ]
+    },
+    "Return": {
+     "fields": {
+      "Arrival": "2027-10-13T19:40",
+      "By": "plane",
+      "Departure": "2027-10-13T12:00",
+      "Flight or train number": "AZ793",
+      "From": "Osaka Kansai",
+      "Price per person": 690,
+      "To": "Rome Fiumicino"
+     },
+     "note": ""
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "merge",
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nInternal step: the dates are known now. Dated facts:\n- «Outbound»: {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}\n- «Return»: {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}\n- «Hotels» item 1: {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-11\"}\n- «Hotels» item 2: {\"Town\": \"Kyoto\", \"From day\": \"2027-10-11\", \"To day\": \"2027-10-14\"}\nEach item of \"Days\" has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nThe list \"Days\" has 6 items, but from 2027-10-08 to the day before 2027-10-13 there are only 5 days.\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Shibuya Crossing\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-13\"}}]}\nNext: write the whole list again with \"items\" and exactly 5 items: merge the extra day(s) into the others. Never delete a place: every place that is in the list now must still be in the list after (the app checks it).\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.\nThe app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic):\n- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)",
+  "with": [
+   {
+    "fields": {
+     "Arrival": "2027-10-13T19:40",
+     "By": "plane",
+     "Departure": "2027-10-13T12:00",
+     "Flight or train number": "AZ793",
+     "From": "Osaka Kansai",
+     "Price per person": 690,
+     "To": "Rome Fiumicino"
+    },
+    "object": "Return"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "objects": {
+    "Days": {
+     "items": [
+      {
+       "fields": {
+        "Date": "2027-10-08",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Senso-ji",
+         "Shibuya Crossing"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 1
+      },
+      {
+       "fields": {
+        "Date": "2027-10-09",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Ghibli Museum"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 2
+      },
+      {
+       "fields": {
+        "Date": "2027-10-10",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Fushimi Inari"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 3
+      },
+      {
+       "fields": {
+        "Date": "2027-10-11",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Nishiki Market"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 4
+      },
+      {
+       "fields": {
+        "Date": "2027-10-12",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Philosopher's Path"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 5
+      },
+      {
+       "added by the app": true,
+       "fields": {
+        "Date": "2027-10-13"
+       },
+       "n": 6
+      }
+     ]
+    },
+    "Hotels": {
+     "items": [
+      {
+       "fields": {
+        "From day": "2027-10-08",
+        "To day": "2027-10-10",
+        "Town": "Tokyo"
+       },
+       "n": 1,
+       "state": "open"
+      },
+      {
+       "fields": {
+        "From day": "2027-10-10",
+        "To day": "2027-10-13",
+        "Town": "Kyoto"
+       },
+       "n": 2,
+       "state": "open"
+      }
+     ]
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "fill",
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nInternal step: the dates are known now. Dated facts:\n- «Outbound»: {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}\n- «Return»: {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}\n- «Hotels» item 1: {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\"}\n- «Hotels» item 2: {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\"}\nEach item of \"Days\" has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nThe app added item 6 at the end of \"Days\": it is 2027-10-13, the day the user leaves. \nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Date\": \"2027-10-13\"}, \"added by the app\": true}]}\nNext: fill item 6 with \"item\": 6: only what fits before the user leaves that day (leave the list of places out if there is no time); \"Sleep in\" stays empty in that item. Do not change the other items.\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Senso-ji",
+        "Shibuya Crossing"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Tokyo",
+       "Things to see": [
+        "Ghibli Museum"
+       ],
+       "Town": "Tokyo"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Fushimi Inari"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Nishiki Market"
+       ],
+       "Town": "Kyoto"
+      }
+     },
+     {
+      "fields": {
+       "Sleep in": "Kyoto",
+       "Things to see": [
+        "Philosopher's Path"
+       ],
+       "Town": "Kyoto"
+      }
+     }
+    ],
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "objects": {
+    "Days": {
+     "items": [
+      {
+       "fields": {
+        "Date": "2027-10-08",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Senso-ji",
+         "Shibuya Crossing"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 1
+      },
+      {
+       "fields": {
+        "Date": "2027-10-09",
+        "Sleep in": "Tokyo",
+        "Things to see": [
+         "Ghibli Museum"
+        ],
+        "Town": "Tokyo"
+       },
+       "n": 2
+      },
+      {
+       "fields": {
+        "Date": "2027-10-10",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Fushimi Inari"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 3
+      },
+      {
+       "fields": {
+        "Date": "2027-10-11",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Nishiki Market"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 4
+      },
+      {
+       "fields": {
+        "Date": "2027-10-12",
+        "Sleep in": "Kyoto",
+        "Things to see": [
+         "Philosopher's Path"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 5
+      },
+      {
+       "added by the app": true,
+       "fields": {
+        "Date": "2027-10-13",
+        "Things to see": [
+         "Kyoto Tower"
+        ],
+        "Town": "Kyoto"
+       },
+       "n": 6
+      }
+     ]
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 4170 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1390 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1410 so far (not counted yet: «Hotels» item 1 › Total price of the stay, «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Hotels\". It is a list that YOU create from «Itinerary › Days». Rule: One for each stay: the consecutive nights with the same «Sleep in». The app writes the items, the town and the dates from the itinerary: what is left to you is the address and the total price of the stay (all rooms, all nights). What the user has already said, write it at once, without asking for confirmation. If you know the hotel's name, look the address up yourself on the phone's map: ask for it only if you cannot find it.\nEach item has this shape: { \"Town\": filled by the app, never write it, \"From day\": filled by the app, never write it, \"To day\": filled by the app, never write it, \"Address\": place*, \"Total price of the stay\": number* }  (* = required)\nNumber of items (checked by the app): exactly 2, one for each run of consecutive items with the same «Sleep in» in «Days» = ['tokyo', 'kyoto'].\nThe app created the items itself and wrote ['From day', 'To day', 'Town'] from the data it has: never change those, ask only for the rest.\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\"}, \"state\": \"open\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\"}, \"state\": \"open\"}]}\nOpen items: [1, 2]. Postponed items: []. Next: work on item 1 only (missing: Address, Total price of the stay). Ask only about that item. When the user gives the data or says it is done, write it with \"item\": 1 and \"state\": \"done\"; if the user wants to do it later, write \"state\": \"later\".\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
+  "with": [
+   {
+    "fields": {
+     "Things to see": [
+      "Kyoto Tower"
+     ],
+     "Town": "Kyoto"
+    },
+    "item": 6,
+    "object": "Days"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 1260,
+      "Per person": 1540,
+      "Total": 4620
+     },
+     "note": ""
+    },
+    "Hotels": {
+     "items": [
+      {
+       "fields": {
+        "Address": "Ueno 4-1",
+        "From day": "2027-10-08",
+        "To day": "2027-10-10",
+        "Total price of the stay": 450,
+        "Town": "Tokyo"
+       },
+       "n": 1,
+       "state": "done"
+      },
+      {
+       "fields": {
+        "From day": "2027-10-10",
+        "To day": "2027-10-13",
+        "Town": "Kyoto"
+       },
+       "n": 2,
+       "state": "open"
+      }
+     ]
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 4620 so far (not counted yet: «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1540 so far (not counted yet: «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1260 so far (not counted yet: «Hotels» item 2 › Total price of the stay)"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Hotels\". It is a list that YOU create from «Itinerary › Days». Rule: One for each stay: the consecutive nights with the same «Sleep in». The app writes the items, the town and the dates from the itinerary: what is left to you is the address and the total price of the stay (all rooms, all nights). What the user has already said, write it at once, without asking for confirmation. If you know the hotel's name, look the address up yourself on the phone's map: ask for it only if you cannot find it.\nEach item has this shape: { \"Town\": filled by the app, never write it, \"From day\": filled by the app, never write it, \"To day\": filled by the app, never write it, \"Address\": place*, \"Total price of the stay\": number* }  (* = required)\nNumber of items (checked by the app): exactly 2, one for each run of consecutive items with the same «Sleep in» in «Days» = ['tokyo', 'kyoto'].\nThe app created the items itself and wrote ['From day', 'To day', 'Town'] from the data it has: never change those, ask only for the rest.\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\"}, \"state\": \"open\"}]}\nOpen items: [2]. Postponed items: []. Next: work on item 2 only (missing: Address, Total price of the stay). Ask only about that item. When the user gives the data or says it is done, write it with \"item\": 2 and \"state\": \"done\"; if the user wants to do it later, write \"state\": \"later\".\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.\nThe app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic):\n- «Costs» › Total = 4620 so far (not counted yet: «Hotels» item 2 › Total price of the stay)\n- «Costs» › Per person = 1540 so far (not counted yet: «Hotels» item 2 › Total price of the stay)\n- «Costs» › Left of the budget per person = 1260 so far (not counted yet: «Hotels» item 2 › Total price of the stay)",
+  "with": [
+   {
+    "fields": {
+     "Address": "Ueno 4-1",
+     "Total price of the stay": 450
+    },
+    "item": 1,
+    "object": "Hotels",
+    "state": "done"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 1050,
+      "Per person": 1750,
+      "Total": 5250
+     },
+     "note": ""
+    },
+    "Hotels": {
+     "items": [
+      {
+       "fields": {
+        "Address": "Ueno 4-1",
+        "From day": "2027-10-08",
+        "To day": "2027-10-10",
+        "Total price of the stay": 450,
+        "Town": "Tokyo"
+       },
+       "n": 1,
+       "state": "done"
+      },
+      {
+       "fields": {
+        "Address": "Karasuma 12",
+        "From day": "2027-10-10",
+        "To day": "2027-10-13",
+        "Total price of the stay": 630,
+        "Town": "Kyoto"
+       },
+       "n": 2,
+       "state": "done"
+      }
+     ]
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5250\n- «Costs» › Per person = 1750\n- «Costs» › Left of the budget per person = 1050"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"Transfers\". It is a list that YOU create from «Itinerary › Days». Rule: One for each change of the place where the user sleeps, by any means. Not all of them need booking.\nEach item has this shape: { \"By\": one of \"plane\" | \"train\" | \"car\" | \"bus\" | \"ferry\"*, \"From\": place*, \"To\": place*, \"Departure\": date and time, the local time at \"From\"*, \"Arrival\": date and time, the local time at \"To\"*, \"Flight or train number\": text, \"Seats\": text, \"Price per person\": number }  (* = required)\nNumber of items (checked by the app): exactly 1, one for each change of «Sleep in» in «Days» = ['tokyo', 'kyoto'].\nThe list does not exist yet. Next: create it now and write the whole list with \"items\" (fill only the fields you can know now).\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.\nThe app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic):\n- «Costs» › Total = 5250\n- «Costs» › Per person = 1750\n- «Costs» › Left of the budget per person = 1050",
+  "with": [
+   {
+    "fields": {
+     "Address": "Karasuma 12",
+     "Total price of the stay": 630
+    },
+    "item": 2,
+    "object": "Hotels",
+    "state": "done"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "objects": {
+    "Costs": {
+     "fields": {
+      "Left of the budget per person": 955,
+      "Per person": 1845,
+      "Total": 5535
+     },
+     "note": ""
+    },
+    "Transfers": {
+     "items": [
+      {
+       "fields": {
+        "Arrival": "2027-10-10T10:45",
+        "By": "train",
+        "Departure": "2027-10-10T08:30",
+        "From": "Tokyo Station",
+        "Price per person": 95,
+        "To": "Kyoto Station"
+       },
+       "n": 1,
+       "state": "done"
+      }
+     ]
+    }
+   },
+   "phase": "x64",
+   "plans": {},
+   "status": "active",
+   "step": "refit",
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nInternal step: the bookings are complete. These days of \"Days\" contain a move with a real time:\n- item 1 (2027-10-08): «Outbound» Arrival = 2027-10-08T11:00  ({\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700})\n- item 3 (2027-10-10): «Transfers item 1» Departure = 2027-10-10T08:30  ({\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}); «Transfers item 1» Arrival = 2027-10-10T10:45  ({\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95})\nEach item has this shape: { \"Town\": place*, \"Sleep in\": place*, \"Things to see\": list of places*, \"Date\": filled by the app, never write it }  (* = required)\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}\nNext: on those days keep only what fits (after an arrival, before a departure) and MOVE the rest to another day in the same place. Only ['Things to see'] may change. Never delete a place: everything that is in the list now must still be somewhere in the list after (the app checks it). If you move something, write the whole list again with \"items\", same number of items; if everything already fits, call the tool with an empty list of writes.\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.\nThe app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "Arrival": "2027-10-10T10:45",
+       "By": "train",
+       "Departure": "2027-10-10T08:30",
+       "From": "Tokyo Station",
+       "Price per person": 95,
+       "To": "Kyoto Station"
+      },
+      "state": "done"
+     }
+    ],
+    "object": "Transfers"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "exit:x66:1": {
+     "at_ms": 1822687200000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x66:x65": {
+     "expr": "0 19 * * *",
+     "kind": "cron",
+     "mode": "reminder",
+     "tz": "Europe/Rome"
+    }
+   },
+   "objects": {},
+   "phase": "x66",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Nothing to save.\nThat closed the phase: the flow is now in phase \"Getting ready\". Phase instruction: One thing at a time, with no invented deadlines.\nObject to work on now: \"To sort out\". It is a list that YOU create from «Planning › Travellers › Where are you going?». Rule: Passport check, tourist visa check, insurance, cash and cards, power bank, and the other things of this kind that country requires.\nEach item has this shape: { \"What\": text*, \"Note\": text }  (* = required)\nThe list does not exist yet. Next: create it now and write the whole list with \"items\" (fill only the fields you can know now).\nThat is an internal step: do it now, in this same turn, by calling the tool again. The user is not needed for it.",
+  "with": []
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "exit:x66:1": {
+     "at_ms": 1822687200000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x66:x65": {
+     "expr": "0 19 * * *",
+     "kind": "cron",
+     "mode": "reminder",
+     "tz": "Europe/Rome"
+    }
+   },
+   "objects": {
+    "To sort out": {
+     "items": [
+      {
+       "fields": {
+        "What": "Passport"
+       },
+       "n": 1,
+       "state": "open"
+      }
+     ]
+    }
+   },
+   "phase": "x66",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nObject to work on now: \"To sort out\". It is a list that YOU create from «Planning › Travellers › Where are you going?». Rule: Passport check, tourist visa check, insurance, cash and cards, power bank, and the other things of this kind that country requires.\nEach item has this shape: { \"What\": text*, \"Note\": text }  (* = required)\nCurrent content: {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"open\"}]}\nOpen items: [1]. Postponed items: []. Next: work on item 1 only. Ask only about that item. When the user gives the data or says it is done, write it with \"item\": 1 and \"state\": \"done\", or \"skipped\" if the user says it is not needed; if the user wants to do it later, write \"state\": \"later\".\nNow reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
+  "with": [
+   {
+    "items": [
+     {
+      "fields": {
+       "What": "Passport"
+      }
+     }
+    ],
+    "object": "To sort out"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "exit:x68:1": {
+     "at_ms": 1822849200000,
+     "fixed": true,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "objects": {
+    "To sort out": {
+     "items": [
+      {
+       "fields": {
+        "What": "Passport"
+       },
+       "n": 1,
+       "state": "done"
+      }
+     ]
+    }
+   },
+   "phase": "x68",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "write",
+  "ok": true,
+  "text": "Saved.\nThat closed the phase: the flow is now in phase \"Check-in\". Phase instruction: (none)\nThis phase asks nothing before 2027-10-05: until then do not ask for its data and do not bring it up; its tasks fire by themselves at their moments. Talk normally, and save with the tool only what the user tells you of their own accord. Reply to the user in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
+  "with": [
+   {
+    "item": 1,
+    "object": "To sort out",
+    "state": "done"
+   }
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "exit:x68:1": {
+     "at_ms": 1822860302000,
+     "fixed": true,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 5 of 10: Check-in.",
+    "Phase instruction: (none)",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "Object to work on now: \"Check-in\". It is a form. Shape: { \"Done\": yes/no*, \"Seats\": text }  (* = required)\nCurrent content: {\"fields\": {}, \"note\": \"\"}\nStill missing: Done.\nNext: ask the user for \"Done\". Ask only that, one question.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due in 3 day(s)\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nEvery moment you choose must be later than now and before 2027-10-06T21:00, when this phase ends.\nTasks to plan:\n- id=x67: \"Remind the user to check in online and ask for the seats.\" When: you choose the moment, based on «Bookings › Outbound › Departure» = \"2027-10-07T15:00\". Criterion: as soon as the carrier opens online check-in: usually between 24 and 48 hours before departure, count the hours from the departure.\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x68",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "clock",
+  "ok": null,
+  "text": null,
+  "with": "2027-10-07T00:05"
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "exit:x73:0": {
+     "fixed": true,
+     "kind": "zone",
+     "lat": 37.47212,
+     "lng": 13.12333,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1822989600000,
+     "zone_name": "Tokyo Narita"
+    },
+    "exit:x73:1": {
+     "at_ms": 1822989600000,
+     "fixed": true,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x73:x71": {
+     "at_ms": 1822903200000,
+     "fixed": true,
+     "kind": "at",
+     "mode": "monitor"
+    },
+    "task:x73:x72": {
+     "fixed": true,
+     "kind": "zone",
+     "lat": 41.1269,
+     "lng": 17.12047,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1822989600000,
+     "zone_name": "Rome Fiumicino"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 7 of 10: The day of leaving.",
+    "Phase instruction: (none)",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due in 3 day(s)\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nEvery moment you choose must be later than now and before 2027-10-08T12:00, when this phase ends.\nTasks to plan:\n- id=x54: \"Wake-up, with some excitement.\" When: you choose the moment, based on «Bookings › Outbound › Departure» = \"2027-10-07T15:00\". Criterion: in time to get ready and reach the departure with the margin that means of transport needs. Limits the app checks: not later than 2027-10-07T12:00 (at least 180 minutes before «Outbound › Departure» = 2027-10-07T15:00).\n- id=x55: \"Guide the user to the departure: how to get there and what to do before boarding.\" When: you choose the moment, based on «Bookings › Outbound › Departure» = \"2027-10-07T15:00\". Criterion: when it is time to leave home. Limits the app checks: not later than 2027-10-07T13:00 (at least 120 minutes before «Outbound › Departure» = 2027-10-07T15:00); later than task id=x54.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Look up the flight's gate and delays. Speak only if the gate or the time changes.\": a watch every 30 minutes until «Bookings › Outbound › Departure» = \"2027-10-07T15:00\"\n- \"Explain how to keep jet lag down: when to sleep on the flight.\": when the user arrives at «Bookings › Outbound › From» = \"Rome Fiumicino\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "This phase ends by itself when the app sees the user arrive at \"Tokyo Narita\" (the app has not found it on the map, so it cannot see the arrival). On arrival at these places of the phase the app has something to tell the user: \"Rome Fiumicino\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x73",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "set_phase",
+  "ok": null,
+  "text": null,
+  "with": [
+   "x73",
+   null
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "exit:x77:0": {
+     "kind": "zone",
+     "lat": 42.23788,
+     "lng": 13.70933,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1822946400000,
+     "zone_name": "Ueno 4-1"
+    },
+    "exit:x77:1": {
+     "at_ms": 1822946400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x77:x76": {
+     "kind": "zone",
+     "lat": 42.23788,
+     "lng": 13.70933,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1822946400000,
+     "zone_name": "Ueno 4-1"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 8 of 10: Just arrived.",
+    "Phase instruction: (none)",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due in 3 day(s)\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Do these now, in this same message, because they are due at the start of the phase:\n- Greet the user in the local language.\n- Guide the user to the hotel.",
+    "This phase ends by itself when the app sees the user arrive at \"Ueno 4-1\" (the app has not found it on the map, so it cannot see the arrival). On arrival at these places of the phase the app has something to tell the user: \"Ueno 4-1\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x77",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "set_phase",
+  "ok": null,
+  "text": null,
+  "with": [
+   "x77",
+   null
+  ]
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "exit:x77:0": {
+     "kind": "zone",
+     "lat": 42.23788,
+     "lng": 13.70933,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823032800000,
+     "zone_name": "Ueno 4-1"
+    },
+    "exit:x77:1": {
+     "at_ms": 1823011202000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x77:x76": {
+     "kind": "zone",
+     "lat": 42.23788,
+     "lng": 13.70933,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823032800000,
+     "zone_name": "Ueno 4-1"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 8 of 10: Just arrived.",
+    "Phase instruction: (none)",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due in 2 day(s)\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Do these now, in this same message, because they are due at the start of the phase:\n- Greet the user in the local language.\n- Guide the user to the hotel.",
+    "This phase ends by itself when the app sees the user arrive at \"Ueno 4-1\" (the app has not found it on the map, so it cannot see the arrival). On arrival at these places of the phase the app has something to tell the user: \"Ueno 4-1\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x77",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "clock",
+  "ok": null,
+  "text": null,
+  "with": "2027-10-08T18:00"
+ },
+ {
+  "after": {
+   "copy": 0,
+   "jobs": {
+    "exit:x79#0:0": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#0:1": {
+     "at_ms": 1823032800000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#0:x78:0": {
+     "kind": "zone",
+     "lat": 36.05941,
+     "lng": -6.99239,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823032800000,
+     "zone_name": "Senso-ji"
+    },
+    "task:x79#0:x78:1": {
+     "kind": "zone",
+     "lat": 39.47651,
+     "lng": 11.47616,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823032800000,
+     "zone_name": "Shibuya Crossing"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 9 of 10: A day of the trip — copy 1 of 6: {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}.",
+    "Phase instruction: One for each day of the itinerary, from the arrival day to the eve of leaving. The arrival day starts after the arrival.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due in 2 day(s)\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nThis is the copy of the phase for item 1 of «Days»: {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}\nFixed facts of this day, from the other lists (the app found them by date): \n- «Outbound»: {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}\n- «Hotels» item 1: {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}\nThe tasks must fit around those facts.\nEvery moment you choose must be later than now and before 2027-10-09T00:00, when this phase ends.\nTasks to plan:\n- id=x56: \"Wake-up: a recap of what there is to do today, strikes, weather, trouble. If something is still to decide today, say it.\" When: you choose the moment, based on «this day › Things to see» = [\"Senso-ji\", \"Shibuya Crossing\"]. Criterion: in time for the first thing to see.\n- id=x57: \"Say how to get there: go here.\" REPEATED: once for each item of «this day › Things to see» = [\"Senso-ji\", \"Shibuya Crossing\"]. When: you choose the moment, based on «that item» = \"that item\". Criterion: when it is time to move towards that place. Limits the app checks: later than task id=x56; the times follow the order of the list.\n- id=x58: \"End of the evening: ask for the diary and the photos.\" When: you choose the moment, based on «this day» = {\"x9\": \"Tokyo\", \"x10\": \"Tokyo\", \"x11\": [\"Senso-ji\", \"Shibuya Crossing\"], \"x12\": \"2027-10-08\"}. Criterion: when the day is over. Limits the app checks: later than task id=x56; later than task id=x57.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Explain the place.\": when the user arrives at «that item» = \"that item\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "On arrival at these places of the phase the app has something to tell the user: \"Senso-ji\", \"Shibuya Crossing\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "set_phase",
+  "ok": null,
+  "text": null,
+  "with": [
+   "x79",
+   0
+  ]
+ },
+ {
+  "after": {
+   "copy": 0,
+   "jobs": {
+    "exit:x79#0:0": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#0:1": {
+     "at_ms": 1823033102000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#0:x78:0": {
+     "kind": "zone",
+     "lat": 36.05941,
+     "lng": -6.99239,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823032800000,
+     "zone_name": "Senso-ji"
+    },
+    "task:x79#0:x78:1": {
+     "kind": "zone",
+     "lat": 39.47651,
+     "lng": 11.47616,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823032800000,
+     "zone_name": "Shibuya Crossing"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 9 of 10: A day of the trip — copy 1 of 6: {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}.",
+    "Phase instruction: One for each day of the itinerary, from the arrival day to the eve of leaving. The arrival day starts after the arrival.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due in 1 day(s)\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nThis is the copy of the phase for item 1 of «Days»: {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}\nFixed facts of this day, from the other lists (the app found them by date): \n- «Outbound»: {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}\n- «Hotels» item 1: {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}\nThe tasks must fit around those facts.\nEvery moment you choose must be later than now and before 2027-10-09T00:00, when this phase ends.\nTasks to plan:\n- id=x56: \"Wake-up: a recap of what there is to do today, strikes, weather, trouble. If something is still to decide today, say it.\" When: you choose the moment, based on «this day › Things to see» = [\"Senso-ji\", \"Shibuya Crossing\"]. Criterion: in time for the first thing to see.\n- id=x57: \"Say how to get there: go here.\" REPEATED: once for each item of «this day › Things to see» = [\"Senso-ji\", \"Shibuya Crossing\"]. When: you choose the moment, based on «that item» = \"that item\". Criterion: when it is time to move towards that place. Limits the app checks: later than task id=x56; the times follow the order of the list.\n- id=x58: \"End of the evening: ask for the diary and the photos.\" When: you choose the moment, based on «this day» = {\"x9\": \"Tokyo\", \"x10\": \"Tokyo\", \"x11\": [\"Senso-ji\", \"Shibuya Crossing\"], \"x12\": \"2027-10-08\"}. Criterion: when the day is over. Limits the app checks: later than task id=x56; later than task id=x57.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Explain the place.\": when the user arrives at «that item» = \"that item\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "On arrival at these places of the phase the app has something to tell the user: \"Senso-ji\", \"Shibuya Crossing\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "clock",
+  "ok": null,
+  "text": null,
+  "with": "2027-10-09T00:05"
+ },
+ {
+  "after": {
+   "copy": 1,
+   "jobs": {
+    "exit:x79#1:0": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#1:1": {
+     "at_ms": 1823119200000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823068800000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#1:x78:0": {
+     "kind": "zone",
+     "lat": 40.88957,
+     "lng": 10.77416,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823119200000,
+     "zone_name": "Ghibli Museum"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 9 of 10: A day of the trip — copy 2 of 6: {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}.",
+    "Phase instruction: One for each day of the itinerary, from the arrival day to the eve of leaving. The arrival day starts after the arrival.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due in 1 day(s)\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nThis is the copy of the phase for item 2 of «Days»: {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}\nFixed facts of this day, from the other lists (the app found them by date): none\nThe tasks must fit around those facts.\nEvery moment you choose must be later than now and before 2027-10-10T00:00, when this phase ends.\nTasks to plan:\n- id=x56: \"Wake-up: a recap of what there is to do today, strikes, weather, trouble. If something is still to decide today, say it.\" When: you choose the moment, based on «this day › Things to see» = [\"Ghibli Museum\"]. Criterion: in time for the first thing to see.\n- id=x57: \"Say how to get there: go here.\" REPEATED: once for each item of «this day › Things to see» = [\"Ghibli Museum\"]. When: you choose the moment, based on «that item» = \"that item\". Criterion: when it is time to move towards that place. Limits the app checks: later than task id=x56; the times follow the order of the list.\n- id=x58: \"End of the evening: ask for the diary and the photos.\" When: you choose the moment, based on «this day» = {\"x9\": \"Tokyo\", \"x10\": \"Tokyo\", \"x11\": [\"Ghibli Museum\"], \"x12\": \"2027-10-09\"}. Criterion: when the day is over. Limits the app checks: later than task id=x56; later than task id=x57.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Explain the place.\": when the user arrives at «that item» = \"that item\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "On arrival at these places of the phase the app has something to tell the user: \"Ghibli Museum\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "set_phase",
+  "ok": null,
+  "text": null,
+  "with": [
+   "x79",
+   1
+  ]
+ },
+ {
+  "after": {
+   "copy": 1,
+   "jobs": {
+    "exit:x79#1:0": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#1:1": {
+     "at_ms": 1823119502000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823155200000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#1:x78:0": {
+     "kind": "zone",
+     "lat": 40.88957,
+     "lng": 10.77416,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823119200000,
+     "zone_name": "Ghibli Museum"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 9 of 10: A day of the trip — copy 2 of 6: {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}.",
+    "Phase instruction: One for each day of the itinerary, from the arrival day to the eve of leaving. The arrival day starts after the arrival.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due today\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nThis is the copy of the phase for item 2 of «Days»: {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}\nFixed facts of this day, from the other lists (the app found them by date): none\nThe tasks must fit around those facts.\nEvery moment you choose must be later than now and before 2027-10-10T00:00, when this phase ends.\nTasks to plan:\n- id=x56: \"Wake-up: a recap of what there is to do today, strikes, weather, trouble. If something is still to decide today, say it.\" When: you choose the moment, based on «this day › Things to see» = [\"Ghibli Museum\"]. Criterion: in time for the first thing to see.\n- id=x57: \"Say how to get there: go here.\" REPEATED: once for each item of «this day › Things to see» = [\"Ghibli Museum\"]. When: you choose the moment, based on «that item» = \"that item\". Criterion: when it is time to move towards that place. Limits the app checks: later than task id=x56; the times follow the order of the list.\n- id=x58: \"End of the evening: ask for the diary and the photos.\" When: you choose the moment, based on «this day» = {\"x9\": \"Tokyo\", \"x10\": \"Tokyo\", \"x11\": [\"Ghibli Museum\"], \"x12\": \"2027-10-09\"}. Criterion: when the day is over. Limits the app checks: later than task id=x56; later than task id=x57.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Explain the place.\": when the user arrives at «that item» = \"that item\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "On arrival at these places of the phase the app has something to tell the user: \"Ghibli Museum\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "clock",
+  "ok": null,
+  "text": null,
+  "with": "2027-10-10T00:05"
+ },
+ {
+  "after": {
+   "copy": 2,
+   "jobs": {
+    "exit:x79#2:0": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#2:1": {
+     "at_ms": 1823205600000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "point:@x88:0:2027-10-10": {
+     "at_ms": 1823155200000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#2:x78:0": {
+     "kind": "zone",
+     "lat": 39.24357,
+     "lng": 17.70678,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823205600000,
+     "zone_name": "Fushimi Inari"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 9 of 10: A day of the trip — copy 3 of 6: {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}.",
+    "Phase instruction: One for each day of the itinerary, from the arrival day to the eve of leaving. The arrival day starts after the arrival.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — due today\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nThis is the copy of the phase for item 3 of «Days»: {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}\nFixed facts of this day, from the other lists (the app found them by date): \n- «Hotels» item 1: {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}\n- «Hotels» item 2: {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}\n- «Transfers» item 1: {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}\nThe tasks must fit around those facts.\nEvery moment you choose must be later than now and before 2027-10-11T00:00, when this phase ends.\nTasks to plan:\n- id=x56: \"Wake-up: a recap of what there is to do today, strikes, weather, trouble. If something is still to decide today, say it.\" When: you choose the moment, based on «this day › Things to see» = [\"Fushimi Inari\"]. Criterion: in time for the first thing to see. Limits the app checks: not later than 2027-10-10T07:45 (at least 45 minutes before «Transfers item 1 › Departure» = 2027-10-10T08:30).\n- id=x57: \"Say how to get there: go here.\" REPEATED: once for each item of «this day › Things to see» = [\"Fushimi Inari\"]. When: you choose the moment, based on «that item» = \"that item\". Criterion: when it is time to move towards that place. Limits the app checks: not earlier than 2027-10-10T10:45 (not before «Transfers item 1 › Arrival» = 2027-10-10T10:45); later than task id=x56; the times follow the order of the list.\n- id=x58: \"End of the evening: ask for the diary and the photos.\" When: you choose the moment, based on «this day» = {\"x9\": \"Kyoto\", \"x10\": \"Kyoto\", \"x11\": [\"Fushimi Inari\"], \"x12\": \"2027-10-10\"}. Criterion: when the day is over. Limits the app checks: later than task id=x56; later than task id=x57.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Explain the place.\": when the user arrives at «that item» = \"that item\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "On arrival at these places of the phase the app has something to tell the user: \"Fushimi Inari\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "set_phase",
+  "ok": null,
+  "text": null,
+  "with": [
+   "x79",
+   2
+  ]
+ },
+ {
+  "after": {
+   "copy": 2,
+   "jobs": {
+    "exit:x79#2:0": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#2:1": {
+     "at_ms": 1823205902000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#2:x78:0": {
+     "kind": "zone",
+     "lat": 39.24357,
+     "lng": 17.70678,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823205600000,
+     "zone_name": "Fushimi Inari"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 9 of 10: A day of the trip — copy 3 of 6: {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}.",
+    "Phase instruction: One for each day of the itinerary, from the arrival day to the eve of leaving. The arrival day starts after the arrival.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — overdue\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nThis is the copy of the phase for item 3 of «Days»: {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}\nFixed facts of this day, from the other lists (the app found them by date): \n- «Hotels» item 1: {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}\n- «Hotels» item 2: {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}\n- «Transfers» item 1: {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}\nThe tasks must fit around those facts.\nEvery moment you choose must be later than now and before 2027-10-11T00:00, when this phase ends.\nTasks to plan:\n- id=x56: \"Wake-up: a recap of what there is to do today, strikes, weather, trouble. If something is still to decide today, say it.\" When: you choose the moment, based on «this day › Things to see» = [\"Fushimi Inari\"]. Criterion: in time for the first thing to see. Limits the app checks: not later than 2027-10-10T07:45 (at least 45 minutes before «Transfers item 1 › Departure» = 2027-10-10T08:30).\n- id=x57: \"Say how to get there: go here.\" REPEATED: once for each item of «this day › Things to see» = [\"Fushimi Inari\"]. When: you choose the moment, based on «that item» = \"that item\". Criterion: when it is time to move towards that place. Limits the app checks: not earlier than 2027-10-10T10:45 (not before «Transfers item 1 › Arrival» = 2027-10-10T10:45); later than task id=x56; the times follow the order of the list.\n- id=x58: \"End of the evening: ask for the diary and the photos.\" When: you choose the moment, based on «this day» = {\"x9\": \"Kyoto\", \"x10\": \"Kyoto\", \"x11\": [\"Fushimi Inari\"], \"x12\": \"2027-10-10\"}. Criterion: when the day is over. Limits the app checks: later than task id=x56; later than task id=x57.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Explain the place.\": when the user arrives at «that item» = \"that item\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "On arrival at these places of the phase the app has something to tell the user: \"Fushimi Inari\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "clock",
+  "ok": null,
+  "text": null,
+  "with": "2027-10-11T00:05"
+ },
+ {
+  "after": {
+   "copy": 3,
+   "jobs": {
+    "exit:x79#3:0": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#3:1": {
+     "at_ms": 1823292000000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#3:x78:0": {
+     "kind": "zone",
+     "lat": 38.29961,
+     "lng": 11.35957,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823292000000,
+     "zone_name": "Nishiki Market"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 9 of 10: A day of the trip — copy 4 of 6: {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}.",
+    "Phase instruction: One for each day of the itinerary, from the arrival day to the eve of leaving. The arrival day starts after the arrival.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — overdue\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nThis is the copy of the phase for item 4 of «Days»: {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}\nFixed facts of this day, from the other lists (the app found them by date): none\nThe tasks must fit around those facts.\nEvery moment you choose must be later than now and before 2027-10-12T00:00, when this phase ends.\nTasks to plan:\n- id=x56: \"Wake-up: a recap of what there is to do today, strikes, weather, trouble. If something is still to decide today, say it.\" When: you choose the moment, based on «this day › Things to see» = [\"Nishiki Market\"]. Criterion: in time for the first thing to see.\n- id=x57: \"Say how to get there: go here.\" REPEATED: once for each item of «this day › Things to see» = [\"Nishiki Market\"]. When: you choose the moment, based on «that item» = \"that item\". Criterion: when it is time to move towards that place. Limits the app checks: later than task id=x56; the times follow the order of the list.\n- id=x58: \"End of the evening: ask for the diary and the photos.\" When: you choose the moment, based on «this day» = {\"x9\": \"Kyoto\", \"x10\": \"Kyoto\", \"x11\": [\"Nishiki Market\"], \"x12\": \"2027-10-11\"}. Criterion: when the day is over. Limits the app checks: later than task id=x56; later than task id=x57.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Explain the place.\": when the user arrives at «that item» = \"that item\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "On arrival at these places of the phase the app has something to tell the user: \"Nishiki Market\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "set_phase",
+  "ok": null,
+  "text": null,
+  "with": [
+   "x79",
+   3
+  ]
+ },
+ {
+  "after": {
+   "copy": 3,
+   "jobs": {
+    "exit:x79#3:0": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#3:1": {
+     "at_ms": 1823292302000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#3:x78:0": {
+     "kind": "zone",
+     "lat": 38.29961,
+     "lng": 11.35957,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823292000000,
+     "zone_name": "Nishiki Market"
+    }
+   },
+   "lines": "same",
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "clock",
+  "ok": null,
+  "text": null,
+  "with": "2027-10-12T00:05"
+ },
+ {
+  "after": {
+   "copy": 4,
+   "jobs": {
+    "exit:x79#4:0": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#4:1": {
+     "at_ms": 1823378400000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#4:x78:0": {
+     "kind": "zone",
+     "lat": 37.11784,
+     "lng": 11.71404,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823378400000,
+     "zone_name": "Philosopher's Path"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 9 of 10: A day of the trip — copy 5 of 6: {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}.",
+    "Phase instruction: One for each day of the itinerary, from the arrival day to the eve of leaving. The arrival day starts after the arrival.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — overdue\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nThis is the copy of the phase for item 5 of «Days»: {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}\nFixed facts of this day, from the other lists (the app found them by date): none\nThe tasks must fit around those facts.\nEvery moment you choose must be later than now and before 2027-10-13T00:00, when this phase ends.\nTasks to plan:\n- id=x56: \"Wake-up: a recap of what there is to do today, strikes, weather, trouble. If something is still to decide today, say it.\" When: you choose the moment, based on «this day › Things to see» = [\"Philosopher's Path\"]. Criterion: in time for the first thing to see.\n- id=x57: \"Say how to get there: go here.\" REPEATED: once for each item of «this day › Things to see» = [\"Philosopher's Path\"]. When: you choose the moment, based on «that item» = \"that item\". Criterion: when it is time to move towards that place. Limits the app checks: later than task id=x56; the times follow the order of the list.\n- id=x58: \"End of the evening: ask for the diary and the photos.\" When: you choose the moment, based on «this day» = {\"x9\": \"Kyoto\", \"x10\": \"Kyoto\", \"x11\": [\"Philosopher's Path\"], \"x12\": \"2027-10-12\"}. Criterion: when the day is over. Limits the app checks: later than task id=x56; later than task id=x57.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Explain the place.\": when the user arrives at «that item» = \"that item\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "On arrival at these places of the phase the app has something to tell the user: \"Philosopher's Path\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "set_phase",
+  "ok": null,
+  "text": null,
+  "with": [
+   "x79",
+   4
+  ]
+ },
+ {
+  "after": {
+   "copy": 4,
+   "jobs": {
+    "exit:x79#4:0": {
+     "at_ms": 1823378702000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "exit:x79#4:1": {
+     "at_ms": 1823378702000,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x79#4:x78:0": {
+     "kind": "zone",
+     "lat": 37.11784,
+     "lng": 11.71404,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823378400000,
+     "zone_name": "Philosopher's Path"
+    }
+   },
+   "lines": "same",
+   "objects": {},
+   "phase": "x79",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "clock",
+  "ok": null,
+  "text": null,
+  "with": "2027-10-13T00:05"
+ },
+ {
+  "after": {
+   "copy": null,
+   "jobs": {
+    "exit:x83:0": {
+     "fixed": true,
+     "kind": "zone",
+     "lat": 41.1269,
+     "lng": 17.12047,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823452800000,
+     "zone_name": "Rome Fiumicino"
+    },
+    "exit:x83:1": {
+     "at_ms": 1823452800000,
+     "fixed": true,
+     "kind": "at",
+     "mode": "reminder"
+    },
+    "task:x83:x80:0": {
+     "fixed": true,
+     "kind": "zone",
+     "lat": 44.59008,
+     "lng": 4.30239,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823452800000,
+     "zone_name": "Kyoto Tower"
+    },
+    "task:x83:x81": {
+     "at_ms": 1823410800000,
+     "fixed": true,
+     "kind": "at",
+     "mode": "monitor"
+    },
+    "task:x83:x82": {
+     "fixed": true,
+     "kind": "zone",
+     "lat": 41.1269,
+     "lng": 17.12047,
+     "mode": "reminder",
+     "radius_m": 200.0,
+     "until_ms": 1823452800000,
+     "zone_name": "Rome Fiumicino"
+    }
+   },
+   "lines": [
+    "[FLOW DRIVER: context from the app, not written by the user.]",
+    "Flow \"Trip\", phase 10 of 10: The day of the return.",
+    "Phase instruction: The last day: what there is to see before leaving, then the way back. Like the outbound trip, in reverse.",
+    "Data from earlier phases: {\"Planning › Travellers\": {\"fields\": {\"Where are you going?\": [\"Tokyo\", \"Kyoto\"], \"How many of you?\": 3, \"Who are you?\": \"three friends\", \"How many nights?\": 5, \"When?\": \"October\", \"What do you like to do on a trip?\": [\"gardens\", \"manga\"], \"What budget per person?\": 2800}, \"note\": \"\"}, \"Planning › To decide\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"}, \"state\": \"open\"}]}, \"Itinerary › Days\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Senso-ji\", \"Shibuya Crossing\"], \"Date\": \"2027-10-08\"}}, {\"n\": 2, \"fields\": {\"Town\": \"Tokyo\", \"Sleep in\": \"Tokyo\", \"Things to see\": [\"Ghibli Museum\"], \"Date\": \"2027-10-09\"}}, {\"n\": 3, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Fushimi Inari\"], \"Date\": \"2027-10-10\"}}, {\"n\": 4, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Nishiki Market\"], \"Date\": \"2027-10-11\"}}, {\"n\": 5, \"fields\": {\"Town\": \"Kyoto\", \"Sleep in\": \"Kyoto\", \"Things to see\": [\"Philosopher's Path\"], \"Date\": \"2027-10-12\"}}, {\"n\": 6, \"fields\": {\"Town\": \"Kyoto\", \"Things to see\": [\"Kyoto Tower\"], \"Date\": \"2027-10-13\"}, \"added by the app\": true}]}, \"Bookings › Outbound\": {\"fields\": {\"By\": \"plane\", \"From\": \"Rome Fiumicino\", \"To\": \"Tokyo Narita\", \"Departure\": \"2027-10-07T15:00\", \"Arrival\": \"2027-10-08T11:00\", \"Flight or train number\": \"AZ792\", \"Price per person\": 700}, \"note\": \"\"}, \"Bookings › Return\": {\"fields\": {\"By\": \"plane\", \"From\": \"Osaka Kansai\", \"To\": \"Rome Fiumicino\", \"Departure\": \"2027-10-13T12:00\", \"Arrival\": \"2027-10-13T19:40\", \"Flight or train number\": \"AZ793\", \"Price per person\": 690}, \"note\": \"\"}, \"Bookings › Hotels\": {\"items\": [{\"n\": 1, \"fields\": {\"Town\": \"Tokyo\", \"From day\": \"2027-10-08\", \"To day\": \"2027-10-10\", \"Address\": \"Ueno 4-1\", \"Total price of the stay\": 450}, \"state\": \"done\"}, {\"n\": 2, \"fields\": {\"Town\": \"Kyoto\", \"From day\": \"2027-10-10\", \"To day\": \"2027-10-13\", \"Address\": \"Karasuma 12\", \"Total price of the stay\": 630}, \"state\": \"done\"}]}, \"Bookings › Transfers\": {\"items\": [{\"n\": 1, \"fields\": {\"By\": \"train\", \"From\": \"Tokyo Station\", \"To\": \"Kyoto Station\", \"Departure\": \"2027-10-10T08:30\", \"Arrival\": \"2027-10-10T10:45\", \"Price per person\": 95}, \"state\": \"done\"}]}, \"Bookings › Costs\": {\"fields\": {\"Total\": 5535, \"Per person\": 1845, \"Left of the budget per person\": 955}, \"note\": \"\"}, \"Getting ready › To sort out\": {\"items\": [{\"n\": 1, \"fields\": {\"What\": \"Passport\"}, \"state\": \"done\"}]}}",
+    "If the user says one of these changed, correct it with the tool as usual, they stay open: [\"Travellers\", \"Days\", \"Outbound\", \"Return\", \"Hotels\", \"Transfers\"]. The app then re-checks what depends on it. The other earlier objects are closed.",
+    "There is nothing to ask in this phase now: talk normally, and save with the tool only if the user changes a datum.",
+    "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them):\n- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955",
+    "\"To decide\" is a list that stays open for the whole flow. Each item: { \"What\": text*, \"By\": date, \"Decided\": text }  (* = required)\nWhen the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with {\"object\": \"To decide\", \"add\": {\"fields\": {…}}}. When they settle one, close it: {\"object\": \"To decide\", \"item\": <number>, \"fields\": {…}, \"state\": \"done\"} (\"skipped\" if it is no longer needed).\nRule: When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.\nStill open:\n- 1. {\"What\": \"Dinner on the last evening\", \"By\": \"2027-10-10\"} — overdue\nBring one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them.",
+    "Internal step: the phase starts now. The app will run the tasks below for you; you only decide when each one fires.\nEvery moment you choose must be later than now and before 2027-10-13T20:40, when this phase ends.\nTasks to plan:\n- id=x59: \"Wake-up: a recap of today and of the way back, strikes, weather, trouble. If something is still to decide today, say it.\" When: you choose the moment, based on «Bookings › Return › Departure» = \"2027-10-13T12:00\". Criterion: in time for what there is to do before leaving. Limits the app checks: not later than 2027-10-13T09:00 (at least 180 minutes before «Return › Departure» = 2027-10-13T12:00).\n- id=x60: \"Say how to get there: go here.\" REPEATED: once for each item of «Itinerary › Days › last item › Things to see» = [\"Kyoto Tower\"]. When: you choose the moment, based on «that item» = \"that item\". Criterion: when it is time to move towards that place, leaving time to depart. Limits the app checks: later than task id=x59; the times follow the order of the list.\n- id=x61: \"Guide the user to the return departure: how to get there and what to do before boarding.\" When: you choose the moment, based on «Bookings › Return › Departure» = \"2027-10-13T12:00\". Criterion: when it is time to go, with the margin that means of transport needs. Limits the app checks: not later than 2027-10-13T10:00 (at least 120 minutes before «Return › Departure» = 2027-10-13T12:00); later than task id=x59; later than task id=x60.\nOther tasks of this phase, which the app runs by itself (do not plan them):\n- \"Explain the place.\": when the user arrives at «that item» = \"that item\"\n- \"Look up the flight's gate and delays. Speak only if the gate or the time changes.\": a watch every 30 minutes until «Bookings › Return › Departure» = \"2027-10-13T12:00\"\n- \"Welcome back: ask for the final diary and the best photos of the trip.\": when the user arrives at «Bookings › Return › To» = \"Rome Fiumicino\"\nAnswer by calling the flow tool with action \"plan\" and one entry per task (one per item for a repeated task): {\"task\": \"<task id>\", \"item\": null, \"at\": \"YYYY-MM-DDTHH:MM\"}, in the local time of the clock above. For a repeated task set \"item\" to the item it is for, copied exactly. Do not create reminders yourself: the app schedules from this plan.",
+    "This phase ends by itself when the app sees the user arrive at \"Rome Fiumicino\" (the app has not found it on the map, so it cannot see the arrival). On arrival at these places of the phase the app has something to tell the user: \"Kyoto Tower\", \"Rome Fiumicino\". The app sees an arrival from the phone's position, and a map gives one point for a whole place, so it can miss one. If the user tells you they ARE at one of these places now (their words: not a plan, not a guess of yours), call the tool \"flow\" with action \"arrived\" and \"place\": the app does what the arrival asks, answers with what to do there, and will not say it again later. Never call it for a place the user is only heading to.",
+    "How to save: call the tool \"flow\" with action \"write\" in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only that tool for flow data: no files, no notes, no reminders. What the user tells you that has no field in the flow — how something went, what they liked, a decision — is not flow data and must not be lost either: keep it with \"note\" in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this context is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this context.",
+    "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a flow field with it."
+   ],
+   "objects": {},
+   "phase": "x83",
+   "plans": {},
+   "status": "active",
+   "step": null,
+   "sums": "- «Costs» › Total = 5535\n- «Costs» › Per person = 1845\n- «Costs» › Left of the budget per person = 955"
+  },
+  "do": "set_phase",
+  "ok": null,
+  "text": null,
+  "with": [
+   "x83",
+   null
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+dist/
+.env
+*.private.pem
+!keys/test.private.pem
+__pycache__/
+.pytest_cache/
+.venv/
+server/data/
+server/secrets/

@@ -1,0 +1,53 @@
+[project]
+name = "jenny-store"
+version = "0.1.0"
+description = "Jenny's shop: the pieces, the CLI that signs them, the server that serves them"
+requires-python = ">=3.12"
+dependencies = [
+    "cryptography>=44",
+]
+
+[project.optional-dependencies]
+# La CLI importa il codice di Jenny (JENNY_SRC), che legge le app con le sue dipendenze.
+cli = [
+    # Le stesse di Jenny (requirements-android.txt): il check importa i suoi validatori.
+    "loguru>=0.7",
+    "httpx>=0.28",
+    "websockets>=16.0",
+    "json-repair>=0.57",
+    "jinja2>=3.1",
+    "markdown>=3.5",
+    "pyyaml>=6.0",
+    "pypdf>=5.0",
+    "typing-extensions>=4.0",
+    "tzdata>=2025.1",
+]
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.28",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "B", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S603", "S607"]
+
+[tool.uv]
+package = false
+
+[tool.ruff.lint.isort]
+known-first-party = ["store_server", "tools"]

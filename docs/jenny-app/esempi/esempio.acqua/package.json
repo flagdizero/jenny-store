@@ -1,0 +1,12 @@
+{
+  "id": "esempio.acqua",
+  "kind": "app",
+  "version": "1.0",
+  "group": {"it": "Abitudini", "en": "Habits"},
+  "title": {"it": "Acqua", "en": "Water"},
+  "summary": {
+    "it": "I bicchieri d'acqua di oggi, con un tocco sulla bacheca.",
+    "en": "Today's glasses of water, one tap on the board."
+  },
+  "say": {"it": "ho bevuto un bicchiere d'acqua", "en": "I drank a glass of water"}
+}

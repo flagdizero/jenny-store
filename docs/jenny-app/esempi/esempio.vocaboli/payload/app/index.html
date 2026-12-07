@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocaboli</title>
+  <link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+  <script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+  <style>
+    main { padding: 16px; display: grid; gap: 16px; }
+    .word { min-height: 180px; display: grid; place-items: center; text-align: center; gap: 8px; }
+    .word b { font-size: 34px; color: var(--heading); }
+    .word .meaning { font-size: 20px; color: var(--text2); }
+    .keys { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+    .keys button { min-height: 52px; }
+  </style>
+</head>
+<body>
+  <main id="app"><div class="empty" id="loading">…</div></main>
+  <script>
+    // I testi dell'interfaccia nella lingua scelta per il quaderno (collezione `language`),
+    // o in quella della casa: la stessa che sceglie il set del significato delle parole.
+    const STRINGS = {
+      it: { show: 'Mostra', know: 'La so', again: 'Ancora no', done: 'Hai ripassato tutte le parole.',
+            restart: 'Ricomincia', score: (k, t) => `${k} su ${t}`, failed: 'Non ci sono riuscita.',
+            outside: 'Apri questa app dalla bacheca di un quaderno.' },
+      en: { show: 'Show', know: 'I know it', again: 'Not yet', done: 'You reviewed every word.',
+            restart: 'Start again', score: (k, t) => `${k} of ${t}`, failed: 'That did not work.',
+            outside: 'Open this app from a notebook\'s board.' },
+    };
+    let T = STRINGS[jenny.lang] || STRINGS.en;
+    const app = document.getElementById('app');
+    let deck = [];
+    let known = new Map();
+    let index = 0;
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    async function load() {
+      if (!jenny.notebook) {
+        // Un'app di quaderno usata da fuori: ogni azione sarebbe rifiutata.
+        app.replaceChildren(el('div', 'empty', T.outside));
+        return;
+      }
+      try {
+        const { records: lang } = await jenny.call('language.query');
+        const code = lang.find((r) => r.id === 'language')?.code;
+        if (STRINGS[code]) T = STRINGS[code];
+        ({ records: deck } = await jenny.call('words.query'));
+        const { records: answers } = await jenny.call('answers.query');
+        known = new Map(answers.map((a) => [a.word, a.known])); // l'ultima risposta vince
+      } catch (err) {
+        app.replaceChildren(el('div', 'empty', T.failed));
+        return;
+      }
+      index = deck.findIndex((w) => !known.get(w.id));
+      paint(false);
+    }
+
+    function paint(open) {
+      if (index < 0 || index >= deck.length) {
+        const again = el('button', null, T.restart); again.type = 'button';
+        again.addEventListener('click', () => { index = 0; paint(false); });
+        app.replaceChildren(el('div', 'empty', T.done), again);
+        return;
+      }
+      const word = deck[index];
+      const card = el('div', 'card word');
+      card.append(el('b', null, word.de));
+      if (open) card.append(el('div', 'meaning', word.meaning));
+      const score = [...known.values()].filter(Boolean).length;
+      const head = el('div', 'badge', T.score(score, deck.length));
+      const keys = el('div', 'keys');
+      if (!open) {
+        const show = el('button', 'btn-primary', T.show); show.type = 'button';
+        show.addEventListener('click', () => paint(true));
+        keys.append(show);
+      } else {
+        const no = el('button', null, T.again); no.type = 'button';
+        const yes = el('button', 'btn-primary', T.know); yes.type = 'button';
+        no.addEventListener('click', () => answer(word, false));
+        yes.addEventListener('click', () => answer(word, true));
+        keys.append(no, yes);
+      }
+      app.replaceChildren(head, card, keys);
+    }
+
+    async function answer(word, isKnown) {
+      try {
+        await jenny.call('answers.add', { word: word.id, known: isKnown });
+      } catch (err) {
+        app.prepend(el('div', 'badge badge-err', T.failed));
+        return;
+      }
+      known.set(word.id, isKnown);
+      index += 1;
+      paint(false);
+    }
+
+    window.addEventListener('jenny:data-changed', load);
+    load();
+  </script>
+</body>
+</html>
