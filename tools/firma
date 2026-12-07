@@ -50,8 +50,12 @@ git push -q && echo "Push fatto: l'indice $want arriva in vetrina quando la CI Ã
 
 if curl -s -o /dev/null -m 8 "$HPS_ADMIN/"; then
   step "Carico anche su hps (per i telefoni di prova di prima)"
-  [ -f "$TOKEN" ] || scp -q hps:docker-srv/jenny-store/server/secrets/admin_token "$TOKEN" \
-    || die "Manca il token admin di hps e non riesco a copiarlo."
+  # Un clone nuovo non ha server/secrets/ (sta fuori dal repo): la cartella si crea qui.
+  if [ ! -f "$TOKEN" ]; then
+    mkdir -p "$(dirname "$TOKEN")" && chmod 700 "$(dirname "$TOKEN")"
+    scp -q hps:docker-srv/jenny-store/server/secrets/admin_token "$TOKEN" && chmod 600 "$TOKEN" \
+      || die "Manca il token admin di hps e non riesco a copiarlo."
+  fi
   "$PY" -m tools.bottega publish --url "$HPS_ADMIN" \
     || die "Caricamento su hps non riuscito. L'indice Ã¨ firmato e spinto: rilancia solo publish."
 fi
