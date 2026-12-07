@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study together</title>
+  <link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+  <script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+  <style>
+    .chips { display: flex; gap: 8px; margin: 14px 0 12px; overflow-x: auto; }
+    .chip { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      border: var(--bw) solid var(--border2); background: var(--bg2); color: var(--text2); }
+    .house .sheet.rows { padding: 2px 14px; }
+    .item { display: flex; align-items: center; gap: 13px; min-height: 60px; padding: 8px 0; cursor: pointer; }
+    .item + .item { border-top: 1px solid var(--border); }
+    .item > i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--accent-subtle); color: var(--accent); font-size: 19px; }
+    .item > div { flex: 1; min-width: 0; }
+    .item b { display: block; font-size: 15.5px; font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+    .item small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      font-size: 13px; color: var(--text2); }
+    .item.done b { color: var(--text3); }
+    .item.done > i { background: var(--bg2); color: var(--text3); }
+    .mark { flex: none; min-width: 40px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text3); }
+    .mark.due { color: var(--error); }
+    .quiz .q { margin: 12px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--text3); }
+    .quiz h2 { margin: 2px 0 6px; font-family: var(--font-display); font-weight: var(--display-weight);
+      font-size: 23px; color: var(--heading); }
+    .quiz .back { margin: 10px 0 4px; padding: 12px 14px; border-radius: 12px; background: var(--accent-subtle);
+      font-size: 16px; line-height: 1.45; color: var(--heading); }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .answers button { min-height: 48px; }
+    .blank { display: grid; justify-items: center; gap: 6px; padding: 36px 20px; text-align: center; }
+    .blank i { width: 84px; height: 84px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--accent-subtle); color: var(--accent); font-size: 40px; margin-bottom: 8px; }
+    .blank small { font-size: 13.5px; max-width: 260px; }
+    dialog.editor { width: min(100vw - 24px, 460px); max-height: calc(100vh - 24px); overflow-y: auto;
+      padding: 16px 16px 0; }
+    .editor label { display: block; margin: 12px 0 5px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--text3); }
+    .editor label:first-child { margin-top: 0; }
+    .editor input, .editor textarea { width: 100%; box-sizing: border-box; margin: 0; font-size: 16px; }
+    .editor textarea { min-height: 72px; resize: vertical; }
+    .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+    .seg button { min-height: 40px; padding: 0 4px; font-size: 13px; font-weight: 600; background: var(--bg2);
+      border: var(--bw) solid var(--border2); color: var(--text2); }
+    .seg button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .tog { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; align-items: stretch; }
+    .note { margin: 10px 2px 0; font-size: 13px; color: var(--warning); }
+    .acts { position: sticky; bottom: 0; display: flex; gap: 8px; margin-top: 8px; padding: 10px 0 16px;
+      background: var(--bg-solid); }
+    .acts button { flex: 1; min-height: 46px; }
+    .acts .del { flex: none; width: 46px; padding: 0; color: var(--error); }
+    .house .cta { margin-top: 16px; }
+    .quiet { display: block; margin: 4px auto 0; border: 0; background: none; color: var(--text2);
+      font-size: 13.5px; min-height: 44px; }
+  </style>
+</head>
+<body class="house has-tabbar">
+  <main id="app"></main>
+  <nav class="tabbar" id="tabs"></nav>
+  <dialog class="editor" id="editor"></dialog>
+  <script>
+    const STRINGS = {
+      it: {
+        tabs: { load: 'Carica', study: 'Studia', review: 'Ripassa' },
+        kinds: { pdf: 'PDF', notes: 'Appunti', photo: 'Foto', text: 'Testo' },
+        loadEyebrow: 'Quello che hai portato', loadNone: 'Ancora niente.',
+        loadCount: (n) => n === 1 ? 'Un materiale' : `${n} materiali`,
+        loadBlank: 'Porta a Jenny in chat un PDF, degli appunti o una foto: lo mette qui.',
+        addMaterial: 'Aggiungi materiale', title: 'Titolo', kind: 'Cos\'è',
+        summary: 'Riassunto', summaryHint: 'Qualche riga, con parole tue',
+        topics: 'Argomenti', topicsHint: 'Uno per riga (al massimo 10)',
+        topicsMore: 'Argomenti da aggiungere, uno per riga',
+        studyEyebrow: 'Un argomento alla volta', studyNone: 'Ancora nessun argomento.',
+        studyCount: (done, n) => n === 1 ? 'Un argomento' : `${done} di ${n} studiati`,
+        studyBlank: 'Prima carica qualcosa: Jenny lo divide in argomenti.',
+        markStudied: 'Segna come studiato', studied: 'studiato', toStudy: 'da studiare',
+        addQuestion: 'Aggiungi una domanda', front: 'Domanda', back: 'Risposta attesa',
+        questions: (n) => n === 1 ? 'Una domanda' : `${n} domande`,
+        quizMe: 'Interrogami con Jenny', quizText: (t) => `Interrogami su ${t}: `,
+        reviewEyebrow: 'Il ripasso di oggi', reviewNone: 'Niente da ripassare.',
+        reviewCount: (n) => n === 1 ? 'Una domanda da ripassare' : `${n} domande da ripassare`,
+        reviewBlank: 'Niente da ripassare oggi: studia un argomento o carica qualcosa di nuovo.',
+        showAnswer: 'Mostra la risposta', gotIt: 'La sapevo', missed: 'Non la sapevo',
+        subject: 'Materia', exam: 'Data dell\'esame', examHint: 'AAAA-MM-GG, vuota per toglierla',
+        daily: 'Promemoria del ripasso', on: 'Sì', off: 'No', hour: 'Ora', save: 'Salva',
+        edit: 'Impostazioni', remove: 'Togli', failed: 'Non è andata.', next: 'Un\'altra',
+        due: (n) => n === 1 ? '1 da ripassare' : `${n} da ripassare`, app: 'Studiamo insieme',
+      },
+      en: {
+        tabs: { load: 'Load', study: 'Study', review: 'Review' },
+        kinds: { pdf: 'PDF', notes: 'Notes', photo: 'Photo', text: 'Text' },
+        loadEyebrow: 'What you brought', loadNone: 'Nothing loaded yet.',
+        loadCount: (n) => n === 1 ? 'One material filed' : `${n} materials filed`,
+        loadBlank: 'Bring a PDF, notes or a photo to Jenny in chat: she files it here.',
+        addMaterial: 'Add material', title: 'Title', kind: 'What it is',
+        summary: 'Summary', summaryHint: 'A few lines, in your own words',
+        topics: 'Topics', topicsHint: 'One per line (up to 10)',
+        topicsMore: 'Topics to add, one per line',
+        studyEyebrow: 'One topic at a time', studyNone: 'No topics yet.',
+        studyCount: (done, n) => n === 1 ? 'One topic' : `${done} of ${n} studied`,
+        studyBlank: 'Load something first: Jenny splits it into topics.',
+        markStudied: 'Mark as studied', studied: 'studied', toStudy: 'to study',
+        addQuestion: 'Add a question', front: 'Question', back: 'Expected answer',
+        questions: (n) => n === 1 ? 'One question' : `${n} questions`,
+        quizMe: 'Quiz me with Jenny', quizText: (t) => `Quiz me on ${t}: `,
+        reviewEyebrow: "Today's review", reviewNone: 'Nothing due.',
+        reviewCount: (n) => n === 1 ? 'One card due' : `${n} cards due`,
+        reviewBlank: 'No cards due: study a topic or load something new.',
+        showAnswer: 'Show the answer', gotIt: 'I knew it', missed: 'I missed it',
+        subject: 'Subject', exam: 'Exam date', examHint: 'YYYY-MM-DD, empty clears it',
+        daily: 'Daily reminder', on: 'On', off: 'Off', hour: 'Hour', save: 'Save',
+        edit: 'Settings', remove: 'Remove', failed: 'That did not work.', next: 'Another one',
+        due: (n) => `${n} due`, app: 'Study together',
+      },
+    };
+    const T = STRINGS[jenny.lang] || STRINGS.en;
+    document.documentElement.lang = STRINGS[jenny.lang] ? jenny.lang : 'en';
+    const PAGES = { load: 'ti-folder', study: 'ti-book', review: 'ti-cards' };
+    const KINDS = ['pdf', 'notes', 'photo', 'text'];
+    const app = document.getElementById('app');
+    const tabs = document.getElementById('tabs');
+    const editor = document.getElementById('editor');
+    let page = PAGES[jenny.page] ? jenny.page : 'study';
+    let materials = [];
+    let topics = [];
+    let cards = [];
+    let card = {};
+    let showBack = false;
+    let skip = 0;  // how many due cards were passed over with «Another one»
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function button(cls, text, onClick) {
+      const b = el('button', cls, text);
+      b.type = 'button';
+      b.addEventListener('click', onClick);
+      return b;
+    }
+
+    function trash(onClick) {
+      const del = button('del', null, onClick);
+      del.setAttribute('aria-label', T.remove);
+      del.append(el('i', 'ti ti-trash'));
+      return del;
+    }
+
+    const said = (err) => String((err && err.message) || T.failed).replace(/^Refused:\s*/, '');
+    const dueFirst = (a, b) => String(a.due || '').localeCompare(String(b.due || '')) ||
+      String(a.ts).localeCompare(String(b.ts));
+    const sameTopic = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+
+    function today() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    const dueCards = () => {
+      const now = today();
+      return cards.filter((c) => (c.due || '') <= now).sort(dueFirst);
+    };
+
+    async function load() {
+      try {
+        const [mats, tops, crds, curd] = await Promise.all([
+          jenny.call('materials.query', { limit: 1000 }),
+          jenny.call('topics.query', { limit: 1000 }),
+          jenny.call('cards.query', { limit: 1000 }),
+          jenny.call('card.query', { limit: 10 }),
+        ]);
+        materials = mats.records;
+        topics = tops.records;
+        cards = crds.records;
+        card = (curd.records[0] || {});
+      } catch (err) {
+        app.replaceChildren(el('div', 'empty', T.failed));
+        return;
+      }
+      paint();
+    }
+
+    function head(eyebrow, title, sub) {
+      const h = el('div', 'head');
+      h.append(el('div', 'eyebrow', eyebrow), el('h1', null, title));
+      if (sub) h.append(el('div', 'sub', sub));
+      return h;
+    }
+
+    function blank(icon, text) {
+      const b = el('div', 'blank');
+      b.append(el('i', 'ti ' + icon), el('small', null, text));
+      return b;
+    }
+
+    function topLine() {
+      const bits = [];
+      if (card.subject) bits.push(card.subject);
+      if (card.exam) bits.push(card.exam);
+      bits.push(T.due(dueCards().length));
+      const h = el('div', 'head');
+      h.append(el('div', 'eyebrow', bits.join(' · ') || T.app));
+      const row = el('div');
+      row.append(button('quiet', T.edit, settings));
+      h.append(row);
+      return h;
+    }
+
+    // ── Load ──
+
+    function loadPage() {
+      const parts = [topLine(), head(T.loadEyebrow,
+        materials.length ? T.loadCount(materials.length) : T.loadNone)];
+      if (!materials.length) parts.push(blank('ti-folder', T.loadBlank));
+      else {
+        const s = el('div', 'sheet rows');
+        materials.forEach((m) => {
+          const r = el('div', 'item');
+          const body = el('div');
+          body.append(el('b', null, m.title), el('small', null, m.summary || ''));
+          r.append(el('i', 'ti ti-file-text'), body,
+            el('span', 'mark', T.kinds[m.kind] || m.kind || ''));
+          r.addEventListener('click', () => editMaterial(m));
+          s.append(r);
+        });
+        parts.push(s);
+      }
+      parts.push(button('cta', T.addMaterial, () => editMaterial(null)));
+      return parts;
+    }
+
+    function editMaterial(m) {
+      const draft = { title: (m && m.title) || '', kind: (m && m.kind) || 'notes',
+        summary: (m && m.summary) || '', topics: '' };
+      let note = '';
+
+      function draw() {
+        const title = el('input');
+        title.value = draft.title; title.maxLength = 200; title.autocomplete = 'off';
+        title.addEventListener('input', () => { draft.title = title.value; });
+        const summary = el('textarea');
+        summary.value = draft.summary; summary.maxLength = 4000; summary.placeholder = T.summaryHint;
+        summary.addEventListener('input', () => { draft.summary = summary.value; });
+        const seg = el('div', 'seg');
+        KINDS.forEach((k) => seg.append(button(draft.kind === k ? 'on' : '', T.kinds[k],
+          () => { draft.kind = k; draw(); })));
+        const lines = el('textarea');
+        lines.value = draft.topics; lines.placeholder = T.topicsHint;
+        lines.addEventListener('input', () => { draft.topics = lines.value; });
+        const parts = [el('label', null, T.title), title, el('label', null, T.kind), seg,
+          el('label', null, T.summary), summary, el('label', null, m ? T.topicsMore : T.topics), lines];
+        if (note) parts.push(el('div', 'note', note));
+        const acts = el('div', 'acts');
+        if (m) {
+          acts.append(trash(async () => {
+            try { await jenny.call('remove_material', { record: m.id }); }
+            catch (err) { note = said(err); draw(); return; }
+            editor.close(); load();
+          }));
+        }
+        acts.append(button('btn-primary', T.save, save));
+        parts.push(acts);
+        editor.replaceChildren(...parts);
+      }
+
+      async function save() {
+        const params = { title: draft.title, kind: draft.kind, summary: draft.summary,
+          topics: draft.topics.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 10) };
+        if (m) params.record = m.id;
+        try { await jenny.call('add_material', params); }
+        catch (err) { note = said(err); draw(); return; }
+        editor.close(); load();
+      }
+
+      draw();
+      editor.showModal();
+      if (m && document.activeElement) document.activeElement.blur();
+    }
+
+    // ── Study ──
+
+    function studyPage() {
+      const done = topics.filter((t) => t.status === 'studied').length;
+      const parts = [topLine(), head(T.studyEyebrow,
+        topics.length ? T.studyCount(done, topics.length) : T.studyNone)];
+      if (!topics.length) parts.push(blank('ti-book', T.studyBlank));
+      else {
+        const s = el('div', 'sheet rows');
+        topics.forEach((t) => {
+          const isDone = t.status === 'studied';
+          const r = el('div', 'item' + (isDone ? ' done' : ''));
+          const body = el('div');
+          body.append(el('b', null, t.name), el('small', null, t.summary || t.material || ''));
+          r.append(el('i', 'ti ' + (isDone ? 'ti-check' : 'ti-book')), body,
+            el('span', 'mark', isDone ? T.studied : T.toStudy));
+          r.addEventListener('click', () => editTopic(t));
+          s.append(r);
+        });
+        parts.push(s);
+      }
+      return parts;
+    }
+
+    function editTopic(t) {
+      const isDone = t.status === 'studied';
+      let note = '';
+      let front = '';
+      let back = '';
+
+      function draw() {
+        const asked = cards.filter((c) => sameTopic(c.topic, t.name)).length;
+        const sub = [t.summary, T.questions(asked)].filter(Boolean).join(' · ');
+        const parts = [head(t.material || T.studyEyebrow, t.name, sub)];
+        const f = el('input');
+        f.maxLength = 500; f.autocomplete = 'off'; f.placeholder = T.front; f.value = front;
+        f.addEventListener('input', () => { front = f.value; });
+        const b = el('textarea');
+        b.maxLength = 1000; b.placeholder = T.back; b.value = back;
+        b.addEventListener('input', () => { back = b.value; });
+        parts.push(el('label', null, T.addQuestion), f, b);
+        parts.push(button('cta', T.addQuestion, async () => {
+          try { await jenny.call('add_card', { topic: t.name, front, back }); }
+          catch (err) { note = said(err); draw(); return; }
+          front = ''; back = ''; note = '';
+          await load(); draw();
+        }));
+        if (!isDone) {
+          parts.push(button('cta ghost', T.markStudied, async () => {
+            try { await jenny.call('mark_studied', { topic: t.name }); }
+            catch (err) { note = said(err); draw(); return; }
+            editor.close(); load();
+          }));
+        }
+        parts.push(button('quiet', `${T.quizMe}: ${t.name}`,
+          () => { editor.close(); jenny.discuss(T.quizText(t.name)); }));
+        if (note) parts.push(el('div', 'note', note));
+        const acts = el('div', 'acts');
+        acts.append(trash(async () => {
+          try { await jenny.call('remove_topic', { topic: t.name }); }
+          catch (err) { note = said(err); draw(); return; }
+          editor.close(); load();
+        }));
+        acts.append(button('btn-primary', T.save, async () => { editor.close(); load(); }));
+        parts.push(acts);
+        editor.replaceChildren(...parts);
+      }
+
+      draw();
+      editor.showModal();
+      if (document.activeElement) document.activeElement.blur();
+    }
+
+    function settings() {
+      const was = { subject: card.subject || '', exam: card.exam || '',
+        daily: card.daily !== false, time: card.time || '18:30' };
+      const draft = { ...was };
+      let note = '';
+
+      function draw() {
+        const subject = el('input');
+        subject.value = draft.subject; subject.maxLength = 120; subject.autocomplete = 'off';
+        subject.addEventListener('input', () => { draft.subject = subject.value; });
+        const exam = el('input');
+        exam.value = draft.exam; exam.placeholder = T.examHint; exam.autocomplete = 'off';
+        exam.addEventListener('input', () => { draft.exam = exam.value; });
+        const time = el('input');
+        time.value = draft.time; time.type = 'time';
+        time.addEventListener('input', () => { draft.time = time.value; });
+        const seg = el('div', 'seg');
+        [true, false].forEach((v) => seg.append(button(draft.daily === v ? 'on' : '', v ? T.on : T.off,
+          () => { draft.daily = v; draw(); })));
+        const parts = [el('label', null, T.subject), subject, el('label', null, T.exam), exam,
+          el('label', null, T.daily), seg, el('label', null, T.hour), time];
+        if (note) parts.push(el('div', 'note', note));
+        const acts = el('div', 'acts');
+        acts.append(button('btn-primary', T.save, save));
+        parts.push(acts);
+        editor.replaceChildren(...parts);
+      }
+
+      // Only what changed, and the date first: it is the one that can be refused.
+      async function save() {
+        try {
+          if (draft.exam.trim() !== was.exam) await jenny.call('set_exam', { exam: draft.exam.trim() });
+          if (draft.daily !== was.daily || draft.time !== was.time) {
+            await jenny.call('set_time', { daily: draft.daily, time: draft.time });
+          }
+          if (draft.subject.trim() && draft.subject.trim() !== was.subject) {
+            await jenny.call('set_subject', { subject: draft.subject });
+          }
+        } catch (err) { note = said(err); draw(); return; }
+        editor.close(); load();
+      }
+
+      draw();
+      editor.showModal();
+    }
+
+    // ── Review ──
+
+    function reviewPage() {
+      const due = dueCards();
+      const parts = [topLine(), head(T.reviewEyebrow,
+        due.length ? T.reviewCount(due.length) : T.reviewNone)];
+      if (!due.length) {
+        parts.push(blank('ti-cards', T.reviewBlank));
+        return parts;
+      }
+      const c = due[skip % due.length];
+      const box = el('div', 'sheet quiz');
+      box.append(el('div', 'q', c.topic || ''));
+      box.append(el('h2', null, c.front || ''));
+      if (showBack) {
+        box.append(el('div', 'back', c.back || ''));
+        const answers = el('div', 'answers');
+        answers.append(button('btn-primary', T.gotIt, () => answer(c.id, true)),
+          button(null, T.missed, () => answer(c.id, false)));
+        box.append(answers);
+      } else {
+        box.append(button('cta', T.showAnswer, () => { showBack = true; paint(); }));
+      }
+      if (due.length > 1) {
+        box.append(button('quiet', `${T.next} (${due.length - 1})`,
+          () => { skip += 1; showBack = false; paint(); }));
+      }
+      parts.push(box);
+      parts.push(button('cta ghost', T.quizMe, () => jenny.discuss(T.quizText(c.topic || ''))));
+      return parts;
+    }
+
+    async function answer(id, ok) {
+      try { await jenny.call('answer_card', { card: id, ok }); }
+      catch (err) { app.replaceChildren(el('div', 'empty', said(err))); return; }
+      showBack = false;
+      load();
+    }
+
+    function paint() {
+      app.replaceChildren(...(page === 'load' ? loadPage() : page === 'review' ? reviewPage() : studyPage()));
+      tabs.replaceChildren(...Object.keys(PAGES).map((key) => {
+        const b = button(key === page ? 'on' : '', null,
+          () => { page = key; showBack = false; skip = 0; paint(); window.scrollTo(0, 0); });
+        b.append(el('i', 'ti ' + PAGES[key]), T.tabs[key]);
+        return b;
+      }));
+    }
+
+    window.addEventListener('jenny:data-changed', () => { if (!editor.open) load(); });
+    load();
+  </script>
+</body>
+</html>

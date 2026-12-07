@@ -1,0 +1,610 @@
+{
+  "components": [
+    {
+      "id": "due",
+      "name": {
+        "it": "Ripasso di oggi",
+        "en": "Review today"
+      },
+      "opens": "review",
+      "blocks": [
+        {
+          "kind": "numbers",
+          "items": [
+            {
+              "field": "due",
+              "label": {
+                "it": "da ripassare",
+                "en": "due today"
+              }
+            },
+            {
+              "field": "streak",
+              "label": {
+                "it": "giorni di fila",
+                "en": "day streak"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "field": "next",
+          "lines": 2
+        }
+      ]
+    },
+    {
+      "id": "topics",
+      "name": {
+        "it": "Argomenti",
+        "en": "Topics"
+      },
+      "opens": "study",
+      "collection": "topics",
+      "blocks": [
+        {
+          "kind": "numbers",
+          "items": [
+            {
+              "collection": "topics",
+              "count": true,
+              "label": {
+                "it": "studiati",
+                "en": "studied"
+              },
+              "where": {
+                "status": "studied"
+              }
+            },
+            {
+              "collection": "topics",
+              "count": true,
+              "label": {
+                "it": "argomenti",
+                "en": "topics"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "columns": {
+            "name": {
+              "label": ""
+            },
+            "status": {
+              "label": ""
+            }
+          },
+          "max": 4
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "name": {
+        "it": "Caricati",
+        "en": "Loaded"
+      },
+      "opens": "load",
+      "collection": "materials",
+      "meta": {
+        "count": true,
+        "label": {
+          "it": "caricati",
+          "en": "loaded"
+        }
+      },
+      "blocks": [
+        {
+          "kind": "table",
+          "columns": {
+            "title": {
+              "label": ""
+            },
+            "kind": {
+              "label": ""
+            }
+          },
+          "max": 4
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "name": {
+        "it": "Esame",
+        "en": "Exam"
+      },
+      "opens": "study",
+      "blocks": [
+        {
+          "kind": "note",
+          "field": "exam",
+          "lines": 2
+        }
+      ]
+    }
+  ],
+  "conducts": true,
+  "data": {
+    "answers": {
+      "fields": {
+        "at": {
+          "description": "The day it was answered, YYYY-MM-DD",
+          "type": "string"
+        },
+        "card": {
+          "description": "The id of the answered card",
+          "type": "string"
+        },
+        "ok": {
+          "description": "Whether they knew it",
+          "type": "boolean"
+        }
+      },
+      "ops": {
+        "query": "Every answer given, oldest first"
+      },
+      "required": [
+        "card",
+        "ok"
+      ]
+    },
+    "card": {
+      "fields": {
+        "daily": {
+          "description": "Whether the daily review reminder is on",
+          "type": "boolean"
+        },
+        "exam": {
+          "description": "The exam date, YYYY-MM-DD, empty when none",
+          "type": "string"
+        },
+        "stage": {
+          "description": "The step last opened: load, study or review",
+          "type": "string"
+        },
+        "subject": {
+          "description": "The subject of this notebook, in the user's words",
+          "type": "string"
+        },
+        "time": {
+          "description": "The hour of the daily review, HH:MM",
+          "type": "string"
+        }
+      },
+      "ops": {
+        "query": "(screen) The card of the notebook: subject, exam date, review hour, last opened step."
+      }
+    },
+    "cards": {
+      "fields": {
+        "back": {
+          "description": "The expected answer, in a few words",
+          "maxLength": 1000,
+          "type": "string"
+        },
+        "due": {
+          "description": "The next review day, YYYY-MM-DD",
+          "type": "string"
+        },
+        "front": {
+          "description": "The question, in one or two lines",
+          "maxLength": 500,
+          "type": "string"
+        },
+        "level": {
+          "description": "How many times in a row it was known, 0 to 5",
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "topic": {
+          "description": "The topic it belongs to",
+          "type": "string"
+        }
+      },
+      "ops": {
+        "query": "The question cards, oldest first. Filter by `topic`"
+      },
+      "required": [
+        "topic",
+        "front",
+        "back"
+      ]
+    },
+    "materials": {
+      "fields": {
+        "added": {
+          "description": "The day it was loaded, YYYY-MM-DD",
+          "type": "string"
+        },
+        "kind": {
+          "description": "What was brought: pdf, notes, photo or pasted text",
+          "enum": [
+            "pdf",
+            "notes",
+            "photo",
+            "text"
+          ],
+          "type": "string"
+        },
+        "summary": {
+          "description": "The summary you wrote of it, in your own words",
+          "maxLength": 4000,
+          "type": "string"
+        },
+        "title": {
+          "description": "The title of the material, as the user calls it",
+          "maxLength": 200,
+          "type": "string"
+        }
+      },
+      "ops": {
+        "query": "Everything loaded, oldest first"
+      },
+      "required": [
+        "title",
+        "kind",
+        "summary"
+      ]
+    },
+    "topics": {
+      "fields": {
+        "material": {
+          "description": "The material it came from",
+          "type": "string"
+        },
+        "name": {
+          "description": "The topic, as you named it when loading",
+          "maxLength": 120,
+          "type": "string"
+        },
+        "status": {
+          "description": "to-study: open; studied: done",
+          "enum": [
+            "to-study",
+            "studied"
+          ],
+          "type": "string"
+        },
+        "summary": {
+          "description": "The short summary of the topic, in your own words",
+          "maxLength": 2000,
+          "type": "string"
+        }
+      },
+      "ops": {
+        "query": "Every topic with its status, oldest first"
+      },
+      "required": [
+        "name",
+        "status"
+      ]
+    }
+  },
+  "description": "Runs the notebook of one subject or exam: load material, study it topic by topic, review the questions on schedule.",
+  "format": 3,
+  "functions": {
+    "set_subject": {
+      "description": "Saves the subject of this notebook, in the user's words.",
+      "params": {
+        "subject": {
+          "description": "The subject, e.g. Biology",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "writes": [
+        "card"
+      ]
+    },
+    "set_exam": {
+      "description": "Saves the exam date, or clears it when empty. Pass the date the user said, as YYYY-MM-DD.",
+      "params": {
+        "exam": {
+          "description": "The exam date, YYYY-MM-DD; empty clears it",
+          "type": "string"
+        }
+      },
+      "writes": [
+        "card"
+      ]
+    },
+    "set_time": {
+      "description": "Sets the daily review reminder on or off, and its hour. Pass only the fields that change.",
+      "params": {
+        "daily": {
+          "description": "Whether the daily review reminder is on",
+          "type": "boolean"
+        },
+        "time": {
+          "description": "Its hour, HH:MM",
+          "type": "string"
+        }
+      },
+      "writes": [
+        "card"
+      ]
+    },
+    "add_material": {
+      "description": "Files what the user just brought in chat: a PDF, notes, a photo or pasted text. Pass the title, what it is, the summary you wrote and the topics it splits into (at most 10). Called again with the same title and kind it changes that material and adds only the new topics. Files stay in the notebook chat: only this text is kept.",
+      "params": {
+        "kind": {
+          "description": "What was brought",
+          "enum": [
+            "pdf",
+            "notes",
+            "photo",
+            "text"
+          ],
+          "type": "string"
+        },
+        "summary": {
+          "description": "Your summary of it, in your own words",
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "description": "The title, as the user calls it",
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "topics": {
+          "description": "The topics it splits into, at most 10",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "record": {
+          "description": "The id of the material to change (the screen passes it); leave it out to file or change by title and kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "kind",
+        "summary"
+      ],
+      "writes": [
+        "materials",
+        "topics",
+        "card"
+      ]
+    },
+    "remove_material": {
+      "description": "Takes a material off the list, only when the user asks. Its topics not studied yet and without questions go too.",
+      "params": {
+        "record": {
+          "description": "The id of the material",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record"
+      ],
+      "writes": [
+        "materials",
+        "topics"
+      ]
+    },
+    "set_topic_summary": {
+      "description": "Fills or fixes the short summary of one topic, in your own words.",
+      "params": {
+        "summary": {
+          "description": "The summary of the topic",
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "topic": {
+          "description": "The topic, as named in the list",
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic",
+        "summary"
+      ],
+      "writes": [
+        "topics"
+      ]
+    },
+    "remove_topic": {
+      "description": "Takes a topic off the list with its questions, only when the user asks.",
+      "params": {
+        "topic": {
+          "description": "The topic, as named in the list",
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic"
+      ],
+      "writes": [
+        "topics",
+        "cards"
+      ]
+    },
+    "add_card": {
+      "description": "Writes one question card for a studied topic: pass the topic and the question with its expected answer. Call it once per question. Refuses a question already written for that topic.",
+      "params": {
+        "back": {
+          "description": "The expected answer, in a few words",
+          "maxLength": 1000,
+          "type": "string"
+        },
+        "front": {
+          "description": "The question, in one or two lines",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "topic": {
+          "description": "The topic it belongs to, as named in the list",
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic",
+        "front",
+        "back"
+      ],
+      "writes": [
+        "cards"
+      ]
+    },
+    "mark_studied": {
+      "description": "Closes a topic once it is studied and its questions are written.",
+      "params": {
+        "topic": {
+          "description": "The topic, as named in the list",
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic"
+      ],
+      "writes": [
+        "topics",
+        "card"
+      ]
+    },
+    "answer_card": {
+      "description": "Records how the user answered one card: judge their words against its `back` yourself and pass only whether they knew it. A missed card comes back tomorrow; a card known before its day keeps its day.",
+      "params": {
+        "card": {
+          "description": "The id of the answered card",
+          "type": "string"
+        },
+        "ok": {
+          "description": "Whether they knew it",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "card",
+        "ok"
+      ],
+      "writes": [
+        "answers",
+        "cards",
+        "card"
+      ]
+    },
+    "where_are_we": {
+      "description": "Says again which step the notebook is in and what to do now."
+    },
+    "go_to": {
+      "description": "The notebook's path sheet calls it when the user picks a step. Not for you to call.",
+      "params": {
+        "copy": {
+          "type": "string"
+        },
+        "phase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "phase"
+      ],
+      "writes": [
+        "card"
+      ]
+    },
+    "start": {
+      "description": "The app was just placed on the notebook.",
+      "on": [
+        "start"
+      ]
+    },
+    "update": {
+      "description": "A new version was installed.",
+      "on": [
+        "update"
+      ]
+    },
+    "refresh": {
+      "description": "The data changed: counts again where the notebook is.",
+      "on": [
+        "write",
+        "turn"
+      ]
+    },
+    "wake": {
+      "description": "The time of the daily review.",
+      "on": [
+        "wake"
+      ],
+      "writes": [
+        "card"
+      ]
+    }
+  },
+  "icon": "ti-book",
+  "lives": "notebook",
+  "name": {
+    "it": "Studiamo insieme",
+    "en": "Study together"
+  },
+  "says": {
+    "exam_off": "No exam date: the countdown is off. Set one with fn \"set_exam\" whenever there is a date.",
+    "exam_set": "Exam on {exam}: {n} days left.",
+    "hello": "This notebook is your study room for one subject. Tell me in one line what it is, then bring the first material whenever you like.",
+    "load": "Load step. Ask what they brought, read it here in chat, then file it with fn \"add_material\" in the same turn: a summary and the topics it splits into.",
+    "logged": "Filed: {what}.",
+    "moved_by_hand": "The notebook was moved by hand to {to}: say it in one line and go on from what that step needs.",
+    "no_cards": "Review step, nothing due today: study the next topic or load something new.",
+    "progress": "Studied {done} of {total} topics. {due} cards due today. Streak: {streak} days. {exam}",
+    "reminder": "Time for today's review: {due} cards due. {titles} Studied {done} of {total}. {exam}",
+    "review": "Review step. Ask the due cards oldest first, one at a time. Judge each answer against its `back` yourself and record only `ok` with fn \"answer_card\".",
+    "rules": "You run this notebook: one subject, three steps that stay open. - Load: the user brings PDFs, notes or photos here in chat. Read them and file each with fn \"add_material\": title, kind, a summary in your own words, and the topics it splits into. Files stay in the notebook chat: the app keeps text only. - Study: one topic at a time. Explain it in short messages with one example, answer doubts, ask them to retell it in their own words, then write its questions with fn \"add_card\" and close the topic with fn \"mark_studied\". - Review: ask due cards oldest first. Judge open answers yourself against `back` and record only the verdict with fn \"answer_card\". Missed cards come back tomorrow. - The app moves the step by itself when the data says so, and opens the daily review at its time: add no reminder for it.",
+    "saved": "Saved.",
+    "studied": "Topic studied: {topic}. {left} to go.",
+    "study": "Study step. Take the next topic with status `to-study`: explain it, answer doubts, have them retell it, then write its questions with fn \"add_card\" and close it with fn \"mark_studied\".",
+    "time_set": "Daily review {daily}, at {time}.",
+    "all_studied": "Study step, every topic is studied: ask them to bring new material, or review the due cards."
+  },
+  "state": {
+    "fields": {
+      "due": {
+        "label": "Cards due today",
+        "min": 0,
+        "type": "number"
+      },
+      "exam": {
+        "label": "Exam countdown",
+        "type": "text"
+      },
+      "streak": {
+        "label": "Days in a row",
+        "min": 0,
+        "type": "number"
+      },
+      "topics_done": {
+        "label": "Topics studied",
+        "min": 0,
+        "type": "number"
+      },
+      "topics_total": {
+        "label": "Topics in all",
+        "min": 0,
+        "type": "number"
+      },
+      "next": {
+        "label": "The questions due today",
+        "type": "text"
+      }
+    }
+  }
+}

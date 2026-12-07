@@ -1,0 +1,30 @@
+{
+  "id": "jenny.study-together",
+  "kind": "app",
+  "version": "1.0",
+  "tileInk": "#ffffff",
+  "minJenny": 21,
+  "notebook": {"it": "Studiamo-insieme", "en": "Study-together"},
+  "group": {"it": "Studio", "en": "Study"},
+  "title": {"it": "Studiamo insieme", "en": "Study together"},
+  "summary": {
+    "it": "Un quaderno per materia: porti il materiale, lo studi un argomento alla volta con Jenny e ripassi quando serve.",
+    "en": "One notebook per subject: bring the material, study it topic by topic with Jenny, review on schedule."
+  },
+  "description": {
+    "it": "Nasce un quaderno per una materia o un esame. Porti a Jenny PDF, appunti o foto: lei li divide in argomenti, te ne spiega uno alla volta e scrive le domande. Le domande sbagliate tornano il giorno dopo, quelle che sai sempre più tardi. Ogni giorno all'ora che scegli ti chiama per il ripasso, e se metti la data dell'esame tiene il conto alla rovescia. I file restano nella chat del quaderno: l'app tiene solo il testo.",
+    "en": "One notebook per subject or exam. You bring PDFs, notes or photos, Jenny splits them into topics, explains one at a time and writes the questions; missed questions come back tomorrow, known ones later. Daily review at your hour, countdown when an exam date is set. Files stay in the notebook chat: the app keeps text only."
+  },
+  "say": {"it": "aiutami a studiare biologia", "en": "help me study biology"},
+  "preview": [
+    {"who": "user", "text": {
+      "it": "Ho caricato il capitolo 4 sulla cellula, da dove partiamo?",
+      "en": "I loaded chapter 4 on cells, where do we start?"}},
+    {"who": "jenny", "text": {
+      "it": "Salvato come «La cellula», diviso in 3 argomenti. Partiamo dal primo: la membrana. Dimmi con parole tue a cosa serve.",
+      "en": "Filed as Cells, split into 3 topics. Let's take the first: the membrane. Tell me in your words what it does."}},
+    {"who": "user", "text": {
+      "it": "Per oggi basta, domani cosa ripasso?",
+      "en": "Done for today, anything due tomorrow?"}}
+  ]
+}
