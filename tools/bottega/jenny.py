@@ -3,8 +3,8 @@
 Il formato ``.jenny`` è la copia in ``jenny_format.py`` (``format_sync.py`` dice
 perché e come si riallinea): la build la rifà chiunque abbia questo repo. I controlli
 in più di ``check`` (il manifest di un'app, il rilevatore d'italiano) importano Jenny
-dal checkout indicato da ``JENNY_SRC`` (di default il worktree del ramo ``flows``,
-l'unico che ha la bottega): servono a chi scrive un pezzo, non a chi lo verifica.
+dal checkout indicato da ``JENNY_SRC`` (di default il clone di Jenny sul Mac, ramo
+``main``): servono a chi scrive un pezzo, non a chi lo verifica.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
-DEFAULT_SRC = Path.home() / "Documents/GitHub/jenny-android-ai-agent/.claude/worktrees/flows"
+DEFAULT_SRC = Path.home() / "Documents/GitHub/jenny-android-ai-agent"
 
 
 def src() -> Path:

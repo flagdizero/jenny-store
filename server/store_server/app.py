@@ -1,8 +1,8 @@
-"""Le due app: la vetrina pubblica (dietro il tunnel) e l'amministrazione (sul tailnet).
+"""Le due app: la vetrina pubblica e l'amministrazione.
 
-Sono due app su due porte, non due prefissi della stessa: la porta pubblica è l'unica
-che il Cloudflare Tunnel conosce, e quella d'amministrazione si pubblica solo
-sull'indirizzo Tailscale di hps (``docker-compose.yml``). Il token d'amministrazione è il
+Sono due app su due porte, non due prefissi della stessa: quella d'amministrazione si
+pubblica solo dove dice ``STORE_ADMIN_ADDR`` (``docker-compose.yml``; oggi il server gira
+solo sul Mac per le prove, fino al 07/12/2026 anche su hps). Il token d'amministrazione è il
 secondo cancello, non il primo.
 
 Pubblico, solo GET, niente telemetria: nessun cookie, nessun identificativo, nessun IP

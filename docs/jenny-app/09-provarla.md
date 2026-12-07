@@ -15,7 +15,7 @@ cd ~/Documents/GitHub/jenny-store
 .venv/bin/python -m tools.bottega check jenny.come-sto
 ```
 
-Per un'app controlla, con il codice di Jenny (`JENNY_SRC`, il worktree del ramo `flows`):
+Per un'app controlla, con il codice di Jenny (`JENNY_SRC`, il clone di Jenny, ramo `main`):
 
 - il pacchetto: solo i file ammessi, niente percorsi storti, i tetti di dimensione;
 - `app.json` letto come lo legge Jenny quando scrive una bozza: ogni errore del manifest, della
@@ -46,7 +46,7 @@ adb -s emulator-5554 emu avd name          # deve dire jenny_s22
 export ANDROID_SERIAL=emulator-5554
 ```
 
-Serve una build **debug** di Jenny (il ramo `flows`): `run-as` funziona solo lì.
+Serve una build **debug** di Jenny (il ramo `main`): `run-as` funziona solo lì.
 
 **Copiare l'app** (qui `lista-spesa`, dal payload di un pezzo):
 

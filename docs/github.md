@@ -17,7 +17,7 @@ viene ogni pezzo (`source`).
 
 ## Chi controlla cosa
 
-| Prima (server su hps) | Adesso |
+| Prima (server su hps, fino al 07/12/2026) | Adesso |
 |---|---|
 | il server rifiutava un indice con firma sbagliata | `verify` sulla CI, prima di pubblicare |
 | il server rifiutava un file già caricato con altri byte (`409`) | `sign` si ferma; `verify --base` sulla CI |
@@ -58,18 +58,19 @@ Fatto il 07/12/2026:
 - Pages pubblica da GitHub Actions;
 - in Jenny l'indirizzo della bottega è quello di Pages (nessuna release aveva ancora la bottega).
 
-Resta da fare, nell'ordine:
+Poi, lo stesso giorno:
 
-1. **Il primo indice con il codice.** L'indice 17 non dice da quale commit viene ogni pezzo,
-   quindi la prima CI è rossa, ed è giusto. Firma l'indice 18 (`firma jenny store`, o
-   `sign --key main-2026`, commit e push): la CI ricostruisce tutto e pubblica. Poi
-   `https://flagdizero.github.io/jenny-store/v1/index.json` deve dare l'indice 18.
-2. **Spegni hps** quando nessun telefono legge più `jenny-store.flagdizero.com`: sono solo le
-   build di prova di prima (il Titan fino alla sua build nuova; `firma` carica anche lì finché
-   hps risponde). Sul server `cd ~/docker-srv/jenny-store && docker compose down` (il volume
-   `data` resta finché non decidi di cancellarlo), togli la voce da `hps-dashboard/sites.json`
-   e il Public Hostname dal tunnel su Cloudflare. Poi `server/`, `docker-compose.yml`,
-   `Dockerfile`, `publish` e `docs/operations.md` si possono togliere dal repo.
+- l'indice 18, il primo che dice da quale commit viene ogni pezzo, è in vetrina;
+- il Titan ha una build che legge Pages, e il server su hps è spento e tolto: il dominio
+  `jenny-store.flagdizero.com` non porta più da nessuna parte.
+
+`server/` resta nel repo solo per le prove in locale con la chiave di prova
+([09-provarla](jenny-app/09-provarla.md#4-attraverso-la-bottega)).
+
+## Se si perde o si teme rubata la chiave principale
+
+Si firma con la riserva (`spare-2026`), che l'APK conosce già. La release successiva di Jenny
+porta una riserva nuova.
 
 ## Se la CI è rossa
 

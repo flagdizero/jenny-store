@@ -15,7 +15,7 @@ cd ~/Documents/GitHub/jenny-store
 ```
 
 Il codice di Jenny lo prende `tools/bottega/jenny.py` dal checkout indicato da `JENNY_SRC` (di
-default il worktree del ramo `flows`): `jenny_src.module("jenny.apps.executor")` è il modulo vero.
+default il clone di Jenny sul Mac, ramo `main`): `jenny_src.module("jenny.apps.executor")` è il modulo vero.
 Un `async def test_…` gira da solo (`tests/conftest.py`).
 
 ## Il banco

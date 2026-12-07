@@ -12,7 +12,7 @@
 
 **Il server non ha la chiave privata**: accetta un indice solo se la firma torna con una
 delle chiavi pubbliche ammesse, se il ``serial`` sale e se ogni file che cita c'è già con
-l'hash giusto. Chi controlla hps può spegnere la bottega, non far installare altro.
+l'hash giusto. Chi controlla il server può spegnere la bottega, non far installare altro.
 """
 
 from __future__ import annotations

@@ -27,13 +27,13 @@ site/v1/          la vetrina: index.json firmato, p/<id>/<versione>.jenny, c/<sh
 tools/bottega/    la CLI (python -m tools.bottega …), con la copia del formato .jenny
 keys/             chiavi pubbliche; test.private.pem è la chiave di prova, in chiaro apposta
 state/            published-<chiave>.json: versioni pubblicate, da quale commit, ultimo serial
-server/           il server di prima, su hps: resta finché i telefoni di prova non leggono GitHub
+server/           il server della bottega: oggi solo per le prove in locale, con la chiave di prova
 ```
 
 **Per fare una Jenny App: [docs/jenny-app/README.md](docs/jenny-app/README.md).**
 **Per caricare un pezzo nuovo o aggiornarne uno: [docs/caricare-un-pezzo.md](docs/caricare-un-pezzo.md).**
-Il contratto col telefono è in [docs/api.md](docs/api.md); come la vetrina sta su GitHub, e il
-passaggio dal server di hps, in [docs/github.md](docs/github.md).
+Il contratto col telefono è in [docs/api.md](docs/api.md); come la vetrina sta su GitHub in
+[docs/github.md](docs/github.md).
 
 ## La CLI
 
@@ -44,7 +44,7 @@ python -m tools.bottega verify                # la vetrina è il codice che dice
 ```
 
 `check` usa anche il codice di Jenny (il manifest di un'app, il rilevatore d'italiano): punta a
-un checkout del ramo `flows` con `JENNY_SRC`. `build`, `sign` e `verify` no: il formato `.jenny`
+un checkout di Jenny (`main`) con `JENNY_SRC`. `build`, `sign` e `verify` no: il formato `.jenny`
 è copiato in `tools/bottega/jenny_format.py` (`sync-format` lo riallinea).
 
 Regole:

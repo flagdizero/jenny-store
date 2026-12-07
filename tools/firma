@@ -3,7 +3,6 @@
 # Chiede solo la passphrase della chiave main-2026. I passi sono quelli di
 # docs/caricare-un-pezzo.md, nello stesso ordine; al primo che dice di no si ferma.
 # La vetrina è site/v1/: la pubblica la CI di GitHub dopo averla verificata (docs/github.md).
-# Finché hps serve ancora i telefoni di prova di prima, carica anche lì se hps risponde.
 set -euo pipefail
 
 if [ "${1:-} ${2:-}" != "jenny store" ]; then
@@ -13,10 +12,8 @@ fi
 
 REPO="$(cd "$(dirname "$(readlink "$0" || echo "$0")")/.." && pwd)"
 KEY="main-2026"
-HPS_ADMIN="http://100.124.67.77:8201"
 PUBLIC="https://flagdizero.github.io/jenny-store/v1/index.json"
 PY="$REPO/.venv/bin/python"
-TOKEN="$REPO/server/secrets/admin_token"
 
 cd "$REPO"
 step() { printf '\n\033[1m▸ %s\033[0m\n' "$1"; }
@@ -47,18 +44,6 @@ step "Pubblico (commit e push: la CI di GitHub verifica e mette in vetrina)"
 git add site state
 git commit -q -m "Publish index $want"
 git push -q && echo "Push fatto: l'indice $want arriva in vetrina quando la CI è verde."
-
-if curl -s -o /dev/null -m 8 "$HPS_ADMIN/"; then
-  step "Carico anche su hps (per i telefoni di prova di prima)"
-  # Un clone nuovo non ha server/secrets/ (sta fuori dal repo): la cartella si crea qui.
-  if [ ! -f "$TOKEN" ]; then
-    mkdir -p "$(dirname "$TOKEN")" && chmod 700 "$(dirname "$TOKEN")"
-    scp -q hps:docker-srv/jenny-store/server/secrets/admin_token "$TOKEN" && chmod 600 "$TOKEN" \
-      || die "Manca il token admin di hps e non riesco a copiarlo."
-  fi
-  "$PY" -m tools.bottega publish --url "$HPS_ADMIN" \
-    || die "Caricamento su hps non riuscito. L'indice è firmato e spinto: rilancia solo publish."
-fi
 
 step "Guardo da fuori"
 got="$(curl -s -m 15 "$PUBLIC?v=$(date +%s)" | "$PY" -c 'import json,sys;print(json.load(sys.stdin)["serial"])' 2>/dev/null || true)"

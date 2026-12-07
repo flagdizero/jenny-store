@@ -2,7 +2,7 @@
 
 ``state/published-<chiave>.json`` sta nel repo e ricorda, per ogni pezzo, l'hash di
 ogni versione pubblicata e l'ultimo ``serial``: uno per chiave, perché la chiave dice
-anche dove si pubblica (``test`` sul container del Mac, la vera su hps), e le prove non
+anche dove si pubblica (``test`` in ``dist/`` per le prove, la vera in ``site/``), e le prove non
 devono consumare i numeri dell'indice vero. Da lì vengono le due regole che il
 telefono dà per scontate:
 

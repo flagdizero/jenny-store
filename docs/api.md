@@ -22,7 +22,7 @@ nell'APK, poi crede agli hash che l'indice dà per pacchetti e copertine.
 | `GET /healthz`, `GET /readyz` | stato (`readyz` è `503` finché non c'è un indice) |
 
 Errori: `{"error": "<codice>", "message": …}`. `404 not_found`, `404 no_index`,
-`429 slow_down` (solo il server di hps; Pages risponde `404` con una pagina sua).
+`429 slow_down` (solo `server/`, nelle prove in locale; Pages risponde `404` con una pagina sua).
 
 Ogni pezzo è gratis (dal 07/12/2026): niente più `402 payment_soon` né `X-Store-Owner`. Un
 telefono di prima che manda ancora `X-Store-Owner` non cambia niente.
@@ -73,9 +73,10 @@ Regole che il telefono dà per scontate e controlla lo stesso:
 - Un `kind` che il telefono non conosce si salta.
 - I file di una versione pubblicata non cambiano e non si cancellano mai.
 
-## Amministrazione (solo il server di hps, porta separata, solo tailnet)
+## Amministrazione (solo `server/`, nelle prove in locale)
 
-Con la vetrina su GitHub non c'è amministrazione: si pubblica con un push.
+La vetrina vera non ha amministrazione: si pubblica con un push. Queste rotte sono del server
+in `server/`, che oggi gira solo sul Mac per le prove con la chiave di prova.
 
 `Authorization: Bearer <admin_token>`.
 

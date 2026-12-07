@@ -9,7 +9,7 @@ pubblica GitHub, dopo aver controllato che ogni pezzo sia il codice che dice di 
 In breve:
 
 ```bash
-cd ~/Documents/GitHub/jenny-store
+cd ~/Documents/GitHub/jenny-store-public
 .venv/bin/python -m tools.bottega check                       # 1. controlla
 git add catalog && git commit -m "…"                          # 2. il codice, committato
 .venv/bin/python -m tools.bottega sign --key main-2026        # 3. firma (chiede la passphrase)
@@ -17,8 +17,6 @@ git add site state && git commit -m "Publish index N" && git push   # 4. GitHub 
 ```
 
 Il telefono vede il pezzo nuovo la prossima volta che apri la bottega (o al giro giornaliero).
-Finché hps serve ancora i telefoni di prova di prima, dopo il push carica anche lì:
-`.venv/bin/python -m tools.bottega publish --url http://100.124.67.77:8201`.
 
 ---
 
@@ -141,8 +139,8 @@ vincono loro: sul carattere di Jenny, sulle regole che l'utente scrive nel quade
 che sa di lui. Non allentano mai le regole di sicurezza di Jenny. Restano del pezzo: l'editor
 del flusso non le tocca, una versione nuova le sostituisce anche nei quaderni già presi. Il
 pezzo non scrive mai l'`AGENTS.md` del quaderno, che è dell'utente. Esempio:
-`catalog/jenny.come-sto/flow-src/flow.json`. Servono Jenny con questo campo (da `flows`
-dopo il 02/12/2026); una Jenny più vecchia le ignora.
+`catalog/jenny.come-sto/flow-src/flow.json`. Servono Jenny con questo campo (dal 02/12/2026,
+in `main` dal 07/12); una Jenny più vecchia le ignora.
 
 **Un'uscita non si appende a un sì/no che l'utente può negare.** Dopo ogni scrittura il motore
 dice a Jenny di chiedere all'utente il campo che manca e di scrivere quel che risponde. Su un
@@ -187,7 +185,7 @@ Scrivi `package.json` e metti una copertina in `listing/cover.svg`, poi segui il
 ## 3. Pubblicare
 
 ```bash
-cd ~/Documents/GitHub/jenny-store
+cd ~/Documents/GitHub/jenny-store-public
 ```
 
 **Controlla.** Tutti i pezzi, o uno solo:
@@ -254,12 +252,8 @@ Con `--security`, Jenny lo spegne sui telefoni (l'utente può riaccenderlo). I f
 
 ## 6. Le statistiche
 
-Solo finché la bottega è servita da hps: scaricamenti per giorno, pezzo e versione (niente IP,
-niente telefono), dalla porta admin. GitHub Pages non conta niente.
-
-```bash
-curl -s -H "Authorization: Bearer $(cat server/secrets/admin_token)" "http://100.124.67.77:8201/admin/v1/stats?days=30"
-```
+Non ci sono: GitHub Pages non conta gli scaricamenti (fino al 07/12/2026 li contava il server
+su hps).
 
 ## 7. Quando qualcosa dice di no
 
@@ -274,11 +268,11 @@ curl -s -H "Authorization: Bearer $(cat server/secrets/admin_token)" "http://100
 | `commit these first, the index says which commit…` | `catalog/` o `tools/` hanno modifiche non committate | committale, poi `sign` |
 | `already published with other bytes: site/v1/…` | un file della vetrina uscirebbe diverso | alza `version`; non toccare `site/v1/` a mano |
 | una riga rossa di `verify` | vedi la tabella in [github.md](github.md#se-la-ci-è-rossa) | |
-| `version_taken` (da publish, solo hps) | sul server c'è già quella versione con byte diversi | alza `version` e rifirma |
+| `version_taken` (da publish, solo prove in locale) | sul server c'è già quella versione con byte diversi | alza `version` e rifirma |
 | `old_serial` | il server ha già un indice più nuovo | rifirma (`sign` sale di uno) |
-| `bad_signature` / `bad_key` | firmato con una chiave che il server non accetta | firma con `main-2026` (mai `test` verso hps) |
+| `bad_signature` / `bad_key` | firmato con una chiave che il server non accetta | in locale il server vuole `test` in `STORE_ACCEPTED_KEYS` |
 | `missing_file` | l'indice cita un file non caricato | rilancia `publish`: carica tutto prima dell'indice |
-| `unauthorized` | token admin sbagliato o mancante | ricopia `admin_token` da hps |
+| `unauthorized` | token admin sbagliato o mancante | in locale: `server/secrets/admin_token` è quello del container |
 | `refusing to send the admin token to …` | indirizzo non Tailscale né https | usa `http://100.124.67.77:8201` |
 
 ## 8. Le chiavi
@@ -287,5 +281,5 @@ curl -s -H "Authorization: Bearer $(cat server/secrets/admin_token)" "http://100
 - `spare-2026`: la riserva. Non si usa finché la principale non si perde o si teme rubata;
   allora `sign --key spare-2026`, e la release dopo di Jenny porta una riserva nuova.
 - `test`: solo per le prove in locale (il container sul Mac): `sign --key test` scrive in
-  `dist/v1/`, mai nella vetrina, e `publish --trial` carica da lì. `verify` la rifiuta, il server
-  su hps pure, e un APK di release non la conosce.
+  `dist/v1/`, mai nella vetrina, e `publish --trial` carica da lì. `verify` la rifiuta, e un APK di
+  release non la conosce.

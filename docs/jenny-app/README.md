@@ -1,7 +1,7 @@
 # Jenny App: la guida
 
 Tutto quello che serve per fare una Jenny App, provarla e metterla nella bottega, **senza aprire il
-codice di Jenny**. Ogni regola qui è quella vera, presa dal codice del ramo `flows` (formato 3,
+codice di Jenny**. Ogni regola qui è quella vera, presa dal codice del ramo `main` (formato 3,
 dicembre 2026); gli esempi vengono dalle tre app del catalogo (`jenny.come-sto`,
 `jenny.corso-tedesco`, `jenny.viaggio`), ridotti.
 
@@ -101,7 +101,7 @@ Le cartelle in [esempi/](esempi/) sono app piccole, intere e nel formato 3:
 
 ## Fonti (per chi aggiorna la guida)
 
-Le regole vengono da questi file del repo di Jenny (ramo `flows`). Se una cambia, cambia qui.
+Le regole vengono da questi file del repo di Jenny (ramo `main`). Se una cambia, cambia qui.
 
 | Argomento | File |
 |---|---|
