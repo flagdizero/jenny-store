@@ -18,7 +18,7 @@
       "upTo": "1.0"
     }
   ],
-  "serial": 21,
+  "serial": 22,
   "sources": {},
   "versions": {
     "jenny.colloquio": {
@@ -57,6 +57,9 @@
     "jenny.viaggio": {
       "1.2": "a38fccf6dd1ed10d78b50a236d57aa4081994ae17e668c4b057dc6ec7162ef63",
       "2.4": "3ea3d6796ab72ef7755a40663229a08243a7c4062d91c269b657781f6c8fab41"
+    },
+    "jenny.visti-e-letti": {
+      "1.0": "bf1395f73e95201aeb5e700b91827f1c3ebdfb2e7eac44ece7bf899301fa586e"
     }
   }
 }

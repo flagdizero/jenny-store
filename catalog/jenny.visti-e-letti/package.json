@@ -1,0 +1,25 @@
+{
+  "id": "jenny.visti-e-letti",
+  "kind": "app",
+  "version": "1.0",
+  "tileInk": "#ffffff",
+  "minJenny": 21,
+  "notebook": {"it": "Visti-e-letti", "en": "Watched-and-read"},
+  "group": {"it": "Tempo libero", "en": "Free time"},
+  "title": {"it": "Visti e letti", "en": "Watched and read"},
+  "summary": {
+    "it": "Il diario dei tuoi film, serie e libri: Jenny ne parla con te e ogni venerdì te ne consiglia uno.",
+    "en": "The diary of your films, series and books: Jenny talks them over with you and picks one for you every Friday."
+  },
+  "description": {
+    "it": "Nasce un quaderno per quello che guardi e leggi. Racconti a Jenny un film, una serie o un libro e lei lo segna: il titolo, le tue stelline da 1 a 5 e la tua recensione, con le tue parole. Ne parla volentieri, dice la sua e non ti rovina i finali. Più le racconti, meglio conosce i tuoi gusti: ogni venerdì alle 18 ti consiglia un titolo solo, scelto per te, e ti dice perché. Giorno e ora li cambi quando vuoi, o lo spegni. Dallo schermo scrivi e correggi tutto anche da te: il diario, la lista di quel che vuoi vedere, i consigli.",
+    "en": "A notebook is born for what you watch and read. Tell Jenny about a film, a series or a book and she writes it down: the title, your stars from 1 to 5 and your review, in your words. She loves talking them over, says what she thinks and never spoils an ending. The more you tell her, the better she knows your taste: every Friday at 18:00 she picks one title for you and tells you why. Change the day and time whenever you like, or turn it off. On the screen you can write and fix everything yourself: the diary, the list of what you want to see, the picks."
+  },
+  "say": {"it": "ho visto un film che devo raccontarti", "en": "I watched a film I have to tell you about"},
+  "preview": [
+    {"who": "user", "text": {"it": "Ieri ho finito Severance. Che finale.", "en": "I finished Severance yesterday. What an ending."}},
+    {"who": "jenny", "text": {"it": "Vero? Senza dire troppo: te lo aspettavi? E quante stelline gli dai, da 1 a 5?", "en": "Right? Without saying too much: did you see it coming? And how many stars, 1 to 5?"}},
+    {"who": "user", "text": {"it": "5. Non me l'aspettavo per niente", "en": "5. I did not see it coming at all"}},
+    {"who": "jenny", "text": {"it": "Segnato: Severance, cinque stelle. Venerdì ti porto qualcosa su quella strada.", "en": "Noted: Severance, five stars. On Friday I'll bring you something down that road."}}
+  ]
+}

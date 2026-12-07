@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visti e letti</title>
+  <link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+  <script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+  <style>
+    .chips { display: flex; gap: 8px; margin: 14px 0 12px; overflow-x: auto; }
+    .chip { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      border: var(--bw) solid var(--border2); background: var(--bg2); color: var(--text2); }
+    .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+    .house .sheet.rows { padding: 2px 14px; }
+    .item { display: flex; align-items: center; gap: 13px; min-height: 60px; padding: 8px 0; cursor: pointer; }
+    .item + .item { border-top: 1px solid var(--border); }
+    .item > i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--accent-subtle); color: var(--accent); font-size: 19px; }
+    .item > div { flex: 1; min-width: 0; }
+    .item b { display: block; font-size: 15.5px; font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+    .item small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      font-size: 13px; color: var(--text2); }
+    .item.off b { color: var(--text3); }
+    .mark { flex: none; min-width: 34px; text-align: center; font-family: var(--font-num); font-weight: var(--num-weight);
+      font-size: 20px; color: var(--heading); }
+    .mark.stars { font-family: inherit; font-size: 15px; letter-spacing: 1px; color: var(--accent); }
+    .mark.none { font-size: 12px; font-weight: 600; color: var(--text3); font-family: inherit; }
+
+    .pick h2 { margin: 2px 0 2px; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 24px; color: var(--heading); }
+    .pick .by { font-size: 13.5px; color: var(--text2); }
+    .pick p { margin: 12px 0 14px; font-size: 15px; line-height: 1.45; }
+    .answers { display: grid; gap: 8px; }
+    .answers button { min-height: 46px; }
+    .house .cta { margin-top: 16px; }
+    .quiet { display: block; margin: 4px auto 0; border: 0; background: none; color: var(--text2); font-size: 13.5px; min-height: 44px; }
+
+    .blank { display: grid; justify-items: center; gap: 6px; padding: 36px 20px; text-align: center; }
+    .blank i { width: 84px; height: 84px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--accent-subtle); color: var(--accent); font-size: 40px; margin-bottom: 8px; }
+    .blank small { font-size: 13.5px; max-width: 260px; }
+
+    dialog.editor { width: min(100vw - 24px, 460px); max-height: calc(100vh - 24px); overflow-y: auto; padding: 16px 16px 0; }
+    .editor label { display: block; margin: 12px 0 5px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--text3); }
+    .editor input, .editor textarea { width: 100%; box-sizing: border-box; margin: 0; font-size: 16px; }
+    .editor label:first-child { margin-top: 0; }
+    .editor textarea { min-height: 72px; resize: vertical; }
+    .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+    .seg button { min-height: 40px; padding: 0 4px; font-size: 13px; font-weight: 600; background: var(--bg2);
+      border: var(--bw) solid var(--border2); color: var(--text2); }
+    .seg button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .starbar { display: flex; gap: 2px; }
+    .starbar button { flex: none; width: 52px; height: 52px; padding: 0; border: 0; background: none; box-shadow: none;
+      font-size: 36px; line-height: 1; color: var(--text3); }
+    .starbar button.on { color: var(--accent); }
+    .starbar button:active { transform: scale(.9); }
+    .note { margin: 10px 2px 0; font-size: 13px; color: var(--warning); }
+    /* Salva resta a portata anche quando la scheda è più alta dello schermo. */
+    .acts { position: sticky; bottom: 0; display: flex; gap: 8px; margin-top: 8px; padding: 10px 0 16px; background: var(--bg-solid); }
+    .acts button { flex: 1; min-height: 46px; }
+    .acts .del { flex: none; width: 46px; padding: 0; color: var(--error); }
+  </style>
+</head>
+<body class="house has-tabbar">
+  <main id="app"></main>
+  <nav class="tabbar" id="tabs"></nav>
+  <dialog class="editor" id="editor"></dialog>
+  <script>
+    const STRINGS = {
+      it: {
+        tabs: { diario: 'Diario', lista: 'In lista', consigli: 'Consigli' },
+        kinds: { film: 'Film', series: 'Serie', book: 'Libri' }, kind1: { film: 'Film', series: 'Serie', book: 'Libro' },
+        status: { want: 'In lista', going: 'Iniziato', done: 'Finito', dropped: 'Lasciato' },
+        all: 'Tutti', diaryEyebrow: 'Il tuo diario', diaryNone: 'Ancora niente.',
+        diaryCount: (n) => n === 1 ? 'Un titolo finito' : `${n} titoli finiti`,
+        average: (a) => `In media ${a} ★`, noMark: 'senza voto', dropped: 'lasciato', going: 'iniziato',
+        listEyebrow: 'Da vedere e leggere', listNone: 'La lista è vuota.',
+        listCount: (n) => n === 1 ? 'Un titolo ti aspetta' : `${n} titoli ti aspettano`,
+        add: 'Aggiungi un titolo',
+        diaryBlank: 'Scrivi qui cosa hai visto o letto, oppure raccontalo a Jenny: lo segna lei.',
+        listBlank: 'Quello che vuoi vedere o leggere sta qui. Anche i consigli a cui dici di sì.',
+        pickEyebrow: 'Il consiglio di Jenny', pickNone: 'Nessun consiglio in attesa.',
+        pickYes: 'Lo metto in lista', pickSeen: 'Lo conosco già', pickNo: 'Non fa per me',
+        askPick: 'Chiedi un consiglio a Jenny', askPickText: 'Cosa mi consigli stasera?',
+        past: 'I consigli di prima', answers: { yes: 'in lista', seen: 'già visto', no: 'no' , '': 'in attesa' },
+        title: 'Titolo', kind: 'Cos\'è', state: 'A che punto', mark: 'Stelline', review: 'Cosa ne pensi',
+        reviewHint: 'Due righe, con parole tue',
+        save: 'Salva', talk: 'Parlane con Jenny', talkText: (t) => `Parliamo di «${t}»: `,
+        remove: 'Togli', failed: 'Non ci sono riuscita.',
+      },
+      en: {
+        tabs: { diario: 'Diary', lista: 'On the list', consigli: 'Picks' },
+        kinds: { film: 'Films', series: 'Series', book: 'Books' }, kind1: { film: 'Film', series: 'Series', book: 'Book' },
+        status: { want: 'On the list', going: 'Started', done: 'Finished', dropped: 'Dropped' },
+        all: 'All', diaryEyebrow: 'Your diary', diaryNone: 'Nothing yet.',
+        diaryCount: (n) => n === 1 ? 'One title finished' : `${n} titles finished`,
+        average: (a) => `${a} ★ on average`, noMark: 'no mark', dropped: 'dropped', going: 'started',
+        listEyebrow: 'To watch and read', listNone: 'The list is empty.',
+        listCount: (n) => n === 1 ? 'One title is waiting' : `${n} titles are waiting`,
+        add: 'Add a title',
+        diaryBlank: 'Write here what you watched or read, or tell Jenny about it: she writes it down.',
+        listBlank: 'What you want to watch or read lives here. So do the picks you say yes to.',
+        pickEyebrow: 'Jenny\'s pick', pickNone: 'No pick is waiting.',
+        pickYes: 'Put it on my list', pickSeen: 'I know it already', pickNo: 'Not for me',
+        askPick: 'Ask Jenny for a pick', askPickText: 'What do you suggest for tonight?',
+        past: 'Earlier picks', answers: { yes: 'on the list', seen: 'already seen', no: 'no', '': 'waiting' },
+        title: 'Title', kind: 'What it is', state: 'Where you are', mark: 'Stars', review: 'What you think',
+        reviewHint: 'A couple of lines, in your words',
+        save: 'Save', talk: 'Talk about it with Jenny', talkText: (t) => `Let's talk about "${t}": `,
+        remove: 'Remove', failed: 'That did not work.',
+      },
+    };
+    const T = STRINGS[jenny.lang] || STRINGS.en;
+    document.documentElement.lang = STRINGS[jenny.lang] ? jenny.lang : 'en';
+
+    const ICONS = { film: 'ti-movie', series: 'ti-device-tv', book: 'ti-book' };
+    const PAGES = { diario: 'ti-notebook', lista: 'ti-bookmark', consigli: 'ti-sparkles' };
+    const KINDS = ['film', 'series', 'book'];
+    const STATUS = ['want', 'going', 'done', 'dropped'];
+    const CLOSED = ['done', 'dropped'];
+    const STAR = '★', EMPTY = '☆';
+
+    const app = document.getElementById('app');
+    const tabs = document.getElementById('tabs');
+    const editor = document.getElementById('editor');
+    let page = PAGES[jenny.page] ? jenny.page : 'diario';
+    let filter = '';
+    let titles = [];
+    let picks = [];
+    let next = '';
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+    function button(cls, text, onClick) {
+      const b = el('button', cls, text);
+      b.type = 'button';
+      b.addEventListener('click', onClick);
+      return b;
+    }
+    const said = (err) => String((err && err.message) || T.failed).replace(/^Refused:\s*/, '');
+
+    async function load() {
+      try {
+        const [shelf, picked, states] = await Promise.all([
+          jenny.call('titles.query', { limit: 1000 }), jenny.call('picks.query', { limit: 1000 }),
+          jenny.call('state.query', { limit: 1000 })]);
+        titles = shelf.records;
+        picks = picked.records;
+        const last = states.records[states.records.length - 1];
+        next = (last && last.pick) || '';
+      } catch (err) {
+        app.replaceChildren(el('div', 'empty', T.failed));
+        return;
+      }
+      paint();
+    }
+
+    // ── le righe ────────────────────────────────────────────────────────────
+    function item(row) {
+      const r = el('div', 'item' + (row.status === 'dropped' ? ' off' : ''));
+      const body = el('div');
+      body.append(el('b', null, row.title));
+      const under = row.review || [row.by, row.year].filter(Boolean).join(' · ');
+      if (under) body.append(el('small', null, under));
+      r.append(el('i', 'ti ' + ICONS[row.kind]), body);
+      if (row.rating != null) r.append(el('span', 'mark stars', STAR.repeat(Math.min(row.rating, 5)) + EMPTY.repeat(Math.max(5 - row.rating, 0))));
+      else if (row.status !== 'want') r.append(el('span', 'mark none', T[row.status === 'done' ? 'noMark' : row.status]));
+      r.addEventListener('click', () => edit(row));
+      return r;
+    }
+    function sheet(rows) {
+      const s = el('div', 'sheet rows');
+      rows.forEach((row) => s.append(item(row)));
+      return s;
+    }
+    function blank(icon, text) {
+      const b = el('div', 'blank');
+      b.append(el('i', 'ti ' + icon), el('small', null, text));
+      return b;
+    }
+    function chips(rows) {
+      const wrap = el('div', 'chips');
+      const have = KINDS.filter((k) => rows.some((r) => r.kind === k));
+      if (have.length < 2) return null;
+      [''].concat(have).forEach((k) => {
+        wrap.append(button('chip' + (filter === k ? ' on' : ''), k ? T.kinds[k] : T.all, () => { filter = k; paint(); }));
+      });
+      return wrap;
+    }
+    function head(eyebrow, title, sub) {
+      const h = el('div', 'head');
+      h.append(el('div', 'eyebrow', eyebrow), el('h1', null, title));
+      if (sub) h.append(el('div', 'sub', sub));
+      return h;
+    }
+    const newest = (a, b) => String(b.when || b.ts).localeCompare(String(a.when || a.ts)) || String(b.ts).localeCompare(String(a.ts));
+
+    // ── le tre pagine ───────────────────────────────────────────────────────
+    function diary() {
+      const all = titles.filter((r) => CLOSED.includes(r.status)).sort(newest);
+      const done = all.filter((r) => r.status === 'done');
+      const marks = all.filter((r) => r.rating != null).map((r) => r.rating);
+      const avg = marks.length ? (marks.reduce((a, b) => a + b, 0) / marks.length).toFixed(1).replace('.', jenny.lang === 'it' ? ',' : '.') : '';
+      const parts = [head(T.diaryEyebrow, done.length ? T.diaryCount(done.length) : T.diaryNone, avg && T.average(avg))];
+      const bar = chips(all);
+      if (bar) parts.push(bar); else filter = '';
+      const shown = all.filter((r) => !filter || r.kind === filter);
+      parts.push(shown.length ? sheet(shown) : blank('ti-movie', T.diaryBlank));
+      parts.push(button('cta', T.add, () => edit({ status: 'done' })));
+      return parts;
+    }
+    function list() {
+      const all = titles.filter((r) => !CLOSED.includes(r.status))
+        .sort((a, b) => (b.status === 'going') - (a.status === 'going') || String(b.ts).localeCompare(String(a.ts)));
+      const parts = [head(T.listEyebrow, all.length ? T.listCount(all.length) : T.listNone)];
+      const bar = chips(all);
+      if (bar) parts.push(bar); else filter = '';
+      const shown = all.filter((r) => !filter || r.kind === filter);
+      parts.push(shown.length ? sheet(shown) : blank('ti-bookmark', T.listBlank));
+      parts.push(button('cta', T.add, () => edit({ status: 'want' })));
+      return parts;
+    }
+    function suggestions() {
+      const last = picks[picks.length - 1];
+      const open = last && !last.answer ? last : null;
+      const parts = [];
+      if (open) {
+        parts.push(head(T.pickEyebrow, open.title, [T.kind1[open.kind], open.by].filter(Boolean).join(' · ')));
+        const s = el('div', 'sheet pick');
+        s.append(el('p', null, open.why || ''));
+        const answers = el('div', 'answers');
+        const answer = async (value) => {
+          try { await jenny.call('pick_answer', { answer: value }); } catch (err) { /* la pagina riletta dice com'è */ }
+          await load();
+          if (value === 'seen') edit({ title: open.title, kind: open.kind, by: open.by, status: 'done' });
+        };
+        answers.append(button('btn-primary', T.pickYes, () => answer('yes')),
+                       button(null, T.pickSeen, () => answer('seen')),
+                       button(null, T.pickNo, () => answer('no')));
+        s.append(answers);
+        parts.push(s);
+      } else {
+        parts.push(head(T.pickEyebrow, T.pickNone, next));
+      }
+      parts.push(button('cta ghost', T.askPick, () => jenny.discuss(T.askPickText)));
+      const past = picks.filter((p) => p !== open).reverse();
+      if (past.length) {
+        parts.push(el('div', 'lab', T.past));
+        const s = el('div', 'sheet rows');
+        past.forEach((p) => {
+          const r = el('div', 'item');
+          const body = el('div');
+          body.append(el('b', null, p.title), el('small', null, p.why || ''));
+          r.append(el('i', 'ti ' + ICONS[p.kind]), body, el('span', 'mark none', T.answers[p.answer || '']));
+          s.append(r);
+        });
+        parts.push(s);
+      }
+      return parts;
+    }
+
+    function paint() {
+      app.replaceChildren(...(page === 'lista' ? list() : page === 'consigli' ? suggestions() : diary()));
+      tabs.replaceChildren(...Object.keys(PAGES).map((key) => {
+        const b = button(key === page ? 'on' : '', null, () => { page = key; filter = ''; paint(); window.scrollTo(0, 0); });
+        b.append(el('i', 'ti ' + PAGES[key]), T.tabs[key]);
+        return b;
+      }));
+    }
+
+    // ── la scheda di un titolo ──────────────────────────────────────────────
+    function edit(row) {
+      const draft = { title: row.title || '', kind: row.kind || (filter || 'film'), status: row.status || 'done',
+                      rating: row.rating != null ? row.rating : null, review: row.review || '', by: row.by || '' };
+      let note = '';
+
+      function seg(values, labels, key, cls) {
+        const wrap = el('div', 'seg' + (cls ? ' ' + cls : ''));
+        values.forEach((v) => wrap.append(button(draft[key] === v ? 'on' : '', labels ? labels[v] : v, () => { draft[key] = v; draw(); })));
+        return wrap;
+      }
+      function stars() {
+        const wrap = el('div', 'starbar');
+        for (let n = 1; n <= 5; n += 1) {
+          const on = draft.rating != null && n <= draft.rating;
+          const b = button(on ? 'on' : '', on ? STAR : EMPTY, () => { draft.rating = n; draw(); });
+          b.setAttribute('aria-label', String(n));
+          wrap.append(b);
+        }
+        return wrap;
+      }
+      function field(label, node) {
+        const l = el('label', null, label);
+        return [l, node];
+      }
+      function draw() {
+        const title = el('input'); title.value = draft.title; title.maxLength = 200; title.autocomplete = 'off';
+        title.addEventListener('input', () => { draft.title = title.value; });
+        const review = el('textarea'); review.value = draft.review; review.maxLength = 1200; review.placeholder = T.reviewHint;
+        review.addEventListener('input', () => { draft.review = review.value; });
+
+        const parts = [...field(T.title, title), ...field(T.kind, seg(KINDS, T.kind1, 'kind')),
+                       ...field(T.state, seg(STATUS, T.status, 'status'))];
+        if (CLOSED.includes(draft.status)) parts.push(...field(T.mark, stars()));
+        parts.push(...field(T.review, review));
+        if (note) parts.push(el('div', 'note', note));
+
+        const acts = el('div', 'acts');
+        if (row.id) {
+          const del = button('del', null, async () => {
+            try { await jenny.call('titles.delete', { id: row.id }); } catch (err) { /* idem */ }
+            editor.close(); load();
+          });
+          del.setAttribute('aria-label', T.remove); del.append(el('i', 'ti ti-trash'));
+          acts.append(del);
+        }
+        acts.append(button('btn-primary', T.save, save));
+        if (row.id) parts.push(button('quiet', T.talk, () => { editor.close(); jenny.discuss(T.talkText(row.title)); }));
+        parts.push(acts);
+        editor.replaceChildren(...parts);
+      }
+      async function save() {
+        const params = { title: draft.title, kind: draft.kind, status: draft.status };
+        if (row.id) params.record = row.id;
+        if (row.id || draft.review.trim()) params.review = draft.review;
+        if (!row.id && draft.by) params.by = draft.by;
+        if (draft.rating != null && CLOSED.includes(draft.status)) params.rating = draft.rating;
+        try { await jenny.call('log', params); }
+        catch (err) { note = said(err); draw(); return; }
+        page = CLOSED.includes(draft.status) ? 'diario' : 'lista';
+        editor.close(); load();
+      }
+      draw();
+      editor.showModal();
+      // Su un titolo che c'è già la tastiera non si apre da sola: prima si legge.
+      if (row.id && document.activeElement) document.activeElement.blur();
+    }
+
+    window.addEventListener('jenny:data-changed', () => { if (!editor.open) load(); });
+    load();
+  </script>
+</body>
+</html>
