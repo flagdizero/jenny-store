@@ -1,7 +1,7 @@
 {
   "id": "jenny.study-together",
   "kind": "app",
-  "version": "1.0",
+  "version": "1.1",
   "tileInk": "#ffffff",
   "minJenny": 21,
   "notebook": {"it": "Studiamo-insieme", "en": "Study-together"},
