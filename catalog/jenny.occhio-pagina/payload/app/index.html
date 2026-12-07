@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Occhio sulla pagina</title>
+  <link rel="stylesheet" href="/html-mobile/assets/apps/jenny-kit.css">
+  <script src="/html-mobile/assets/apps/jenny-sdk.js"></script>
+  <style>
+    .chips { display: flex; gap: 8px; margin: 14px 0 12px; overflow-x: auto; }
+    .house .sheet.rows { padding: 2px 14px; }
+    .item { display: flex; align-items: center; gap: 13px; min-height: 60px; padding: 8px 0; cursor: pointer; }
+    .item + .item { border-top: 1px solid var(--border); }
+    .item > i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--accent-subtle); color: var(--accent); font-size: 19px; }
+    .item > div { flex: 1; min-width: 0; }
+    .item b { display: block; font-size: 15.5px; font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+    .item small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      font-size: 13px; color: var(--text2); overflow-wrap: anywhere; }
+    .blank { display: grid; justify-items: center; gap: 6px; padding: 36px 20px; text-align: center; }
+    .blank i { width: 84px; height: 84px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--accent-subtle); color: var(--accent); font-size: 40px; margin-bottom: 8px; }
+    .blank small { font-size: 13.5px; max-width: 260px; }
+    dialog.editor { width: min(100vw - 24px, 460px); max-height: calc(100vh - 24px); overflow-y: auto;
+      padding: 16px 16px 0; }
+    .editor label { display: block; margin: 12px 0 5px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--text3); }
+    .editor label:first-child { margin-top: 0; }
+    .editor input, .editor textarea, .editor select { width: 100%; box-sizing: border-box; margin: 0; font-size: 16px; }
+    .editor textarea { min-height: 72px; resize: vertical; }
+    .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+    .seg button { min-height: 40px; padding: 0 4px; font-size: 13px; font-weight: 600; background: var(--bg2);
+      border: var(--bw) solid var(--border2); color: var(--text2); }
+    .seg button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .note { margin: 10px 2px 0; font-size: 13px; color: var(--warning); }
+    .acts { position: sticky; bottom: 0; display: flex; gap: 8px; margin-top: 8px; padding: 10px 0 16px;
+      background: var(--bg-solid); }
+    .acts button { flex: 1; min-height: 46px; }
+    .acts .del { flex: none; width: 46px; padding: 0; color: var(--error); }
+    .house .cta { margin-top: 16px; }
+    .quiet { display: block; margin: 4px auto 0; border: 0; background: none; color: var(--text2);
+      font-size: 13.5px; min-height: 44px; }
+  </style>
+</head>
+<body class="house has-tabbar">
+  <main id="app"></main>
+  <nav class="tabbar" id="tabs"></nav>
+  <dialog class="editor" id="editor"></dialog>
+  <script>
+    const STRINGS = {
+      it: {
+        tabs: { home: 'Controlli', hits: 'Novità' },
+        app: 'Occhio sulla pagina',
+        topNone: 'Niente da guardare.',
+        topSome: (a, h) => h ? `${a} controlli, ${h} novità` : `${a} controlli, niente novità`,
+        lastRun: (t) => t && t !== '—' ? `ultimo giro ${t}` : 'ancora nessun giro',
+        homeEyebrow: 'Le pagine che guardi', homeNone: 'Ancora niente.',
+        hitsEyebrow: 'Le novità', hitsNone: 'Niente novità.',
+        hitsBlank: 'Quando una regola scatta, la trovi qui.',
+        homeBlank: 'Salva un link e dimmi cosa guardare: ci penso io agli orari.',
+        add: 'Nuovo controllo', edit: 'Impostazioni', save: 'Salva',
+        remove: 'Togli', failed: 'Non è andata.', check: 'Ricontrolla',
+        checkNow: 'Chiedi a Jenny di ricontrollare ora',
+        url: 'Link', urlHint: 'https://…', name: 'Nome', nameHint: 'Il prodotto, la casa…',
+        ask: 'Cosa guardare', askHint: 'Avvisami quando scende sotto i 300 euro',
+        rule: 'Regola', target: 'Prezzo o testo', targetHint: '300, oppure le parole da trovare',
+        rules: { auto: 'Dalle parole', below: 'Prezzo sotto', contains: 'Contiene', disappeared: 'Sparisce', changed: 'Cambia' },
+        times: 'Orari dei giri', timesHint: '09:00, 19:00',
+        status: { ok: 'ok', hit: 'novità', error: 'errore' },
+        seen: (s) => s ? `visto: ${s}` : 'mai controllata',
+      },
+      en: {
+        tabs: { home: 'Watches', hits: 'Hits' },
+        app: 'Watch this page',
+        topNone: 'Nothing watched.',
+        topSome: (a, h) => h ? `${a} watches, ${h} hits` : `${a} watches, no hits`,
+        lastRun: (t) => t && t !== '—' ? `last run ${t}` : 'no run yet',
+        homeEyebrow: 'The pages you watch', homeNone: 'Nothing yet.',
+        hitsEyebrow: 'The hits', hitsNone: 'No hits.',
+        hitsBlank: 'When a rule matches, it lands here.',
+        homeBlank: 'Save a link and tell me what to watch for: I keep the schedule.',
+        add: 'New watch', edit: 'Settings', save: 'Save',
+        remove: 'Remove', failed: 'That did not work.', check: 'Recheck',
+        checkNow: 'Ask Jenny to check now',
+        url: 'Link', urlHint: 'https://…', name: 'Name', nameHint: 'The product, the flat…',
+        ask: 'What to watch for', askHint: 'Tell me when it drops under 300 euros',
+        rule: 'Rule', target: 'Price or text', targetHint: '300, or the words to find',
+        rules: { auto: 'From words', below: 'Price under', contains: 'Contains', disappeared: 'Gone', changed: 'Changed' },
+        times: 'Check times', timesHint: '09:00, 19:00',
+        status: { ok: 'ok', hit: 'hit', error: 'error' },
+        seen: (s) => s ? `seen: ${s}` : 'never checked',
+      },
+    };
+    const T = STRINGS[jenny.lang] || STRINGS.en;
+    document.documentElement.lang = STRINGS[jenny.lang] ? jenny.lang : 'en';
+    const RULES = ['auto', 'below', 'contains', 'disappeared', 'changed'];
+    const app = document.getElementById('app');
+    const tabs = document.getElementById('tabs');
+    const editor = document.getElementById('editor');
+    let page = jenny.page === 'hits' ? 'hits' : 'home';
+    let watches = [];
+    let state = {};
+    let times = [];
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function button(cls, text, onClick) {
+      const b = el('button', cls, text);
+      b.type = 'button';
+      b.addEventListener('click', onClick);
+      return b;
+    }
+
+    const said = (err) => String((err && err.message) || T.failed).replace(/^Refused:\s*/, '');
+
+    async function load() {
+      try {
+        const [w, prefs, states] = await Promise.all([
+          jenny.call('watches.query', { limit: 1000 }),
+          jenny.call('prefs.query', { limit: 10 }),
+          jenny.call('state.query', { limit: 10 }),
+        ]);
+        watches = w.records;
+        times = (((prefs.records || [])[0] || {}).times) || [];
+        const all = states.records || [];
+        state = all.length ? all[all.length - 1] : {};
+      } catch (err) {
+        app.replaceChildren(el('div', 'empty', T.failed));
+        return;
+      }
+      paint();
+    }
+
+    function head(eyebrow, title, sub) {
+      const h = el('div', 'head');
+      h.append(el('div', 'eyebrow', eyebrow), el('h1', null, title));
+      if (sub) h.append(el('div', 'sub', sub));
+      return h;
+    }
+
+    function blank(icon, text) {
+      const b = el('div', 'blank');
+      b.append(el('i', 'ti ' + icon), el('small', null, text));
+      return b;
+    }
+
+    function topLine() {
+      const a = watches.length;
+      const h = state.hits || 0;
+      const bits = a ? T.topSome(a, h) : T.topNone;
+      const line = el('div', 'head');
+      line.append(el('div', 'eyebrow', `${bits} · ${T.lastRun(state.last_run)}`));
+      const row = el('div');
+      row.append(button('quiet', T.edit, settings));
+      line.append(row);
+      return line;
+    }
+
+    function badge(status) {
+      const map = { ok: '', hit: 'badge-warn', error: 'badge-err' };
+      return el('span', 'badge ' + (map[status] || ''), (T.status[status] || status));
+    }
+
+    function row(w) {
+      const r = el('div', 'item');
+      const body = el('div');
+      body.append(el('b', null, w.name || w.url),
+        el('small', null, `${w.ask || ''}${w.last_seen ? ' · ' + T.seen(w.last_seen) : ''}`));
+      r.append(el('i', 'ti ti-eye'), body, badge(w.status));
+      r.addEventListener('click', () => {
+        jenny.navigate('#watch', { id: w.id });
+        editWatch(w);
+      });
+      return r;
+    }
+
+    function homePage() {
+      const parts = [topLine(), head(T.homeEyebrow,
+        watches.length ? `${watches.length}` : T.homeNone)];
+      if (!watches.length) parts.push(blank('ti-eye', T.homeBlank));
+      else {
+        const s = el('div', 'sheet rows');
+        watches.forEach((w) => s.append(row(w)));
+        parts.push(s);
+      }
+      parts.push(button('cta', T.add, () => editWatch(null)));
+      return parts;
+    }
+
+    function hitsPage() {
+      const hits = watches.filter((w) => w.status === 'hit');
+      const parts = [topLine(), head(T.hitsEyebrow,
+        hits.length ? `${hits.length}` : T.hitsNone)];
+      if (!hits.length) parts.push(blank('ti-bell', T.hitsBlank));
+      else {
+        const s = el('div', 'sheet rows');
+        hits.forEach((w) => s.append(row(w)));
+        parts.push(s);
+      }
+      return parts;
+    }
+
+    function editWatch(w) {
+      const draft = { url: (w && w.url) || '', name: (w && w.name) || '',
+        ask: (w && w.ask) || '', rule: 'auto', target: (w && w.rule_target) || '' };
+      if (w && w.rule_op) draft.rule = w.rule_op;
+      let note = '';
+
+      function draw() {
+        const url = el('input');
+        url.value = draft.url; url.maxLength = 2000; url.autocomplete = 'off';
+        url.placeholder = T.urlHint;
+        url.addEventListener('input', () => { draft.url = url.value; });
+        const name = el('input');
+        name.value = draft.name; name.maxLength = 80; name.autocomplete = 'off';
+        name.placeholder = T.nameHint;
+        name.addEventListener('input', () => { draft.name = name.value; });
+        const ask = el('textarea');
+        ask.value = draft.ask; ask.maxLength = 500; ask.placeholder = T.askHint;
+        ask.addEventListener('input', () => { draft.ask = ask.value; });
+        const seg = el('div', 'seg');
+        RULES.forEach((k) => seg.append(button(draft.rule === k ? 'on' : '', T.rules[k],
+          () => { draft.rule = k; draw(); })));
+        const target = el('input');
+        target.value = draft.target; target.maxLength = 500; target.autocomplete = 'off';
+        target.placeholder = T.targetHint;
+        target.addEventListener('input', () => { draft.target = target.value; });
+        const parts = [el('label', null, T.url), url, el('label', null, T.name), name,
+          el('label', null, T.ask), ask, el('label', null, T.rule), seg,
+          el('label', null, T.target), target];
+        if (note) parts.push(el('div', 'note', note));
+        parts.push(button('cta ghost', T.checkNow,
+          () => { editor.close(); jenny.discuss(`${T.check}: ${draft.name || draft.url}`); }));
+        const acts = el('div', 'acts');
+        if (w) {
+          const del = button('del', null, async () => {
+            try { await jenny.call('watch_delete', { record: w.id }); }
+            catch (err) { note = said(err); draw(); return; }
+            editor.close(); load();
+          });
+          del.setAttribute('aria-label', T.remove);
+          del.append(el('i', 'ti ti-trash'));
+          acts.append(del);
+        }
+        acts.append(button('btn-primary', T.save, save));
+        parts.push(acts);
+        editor.replaceChildren(...parts);
+      }
+
+      async function save() {
+        const params = { url: draft.url.trim(), ask: draft.ask.trim() };
+        if (draft.name.trim()) params.name = draft.name.trim();
+        if (draft.rule !== 'auto') params.rule_op = draft.rule;
+        if (draft.target.trim()) params.rule_target = draft.target.trim();
+        try {
+          if (w) await jenny.call('watch_update', { record: w.id, ...params });
+          else await jenny.call('watch_add', params);
+        } catch (err) { note = said(err); draw(); return; }
+        editor.close(); load();
+      }
+
+      draw();
+      editor.showModal();
+      if (document.activeElement) document.activeElement.blur();
+    }
+
+    function settings() {
+      const draft = { times: (times.length ? times : ['09:00', '19:00']).join(', ') };
+      let note = '';
+
+      function draw() {
+        const input = el('input');
+        input.value = draft.times; input.autocomplete = 'off'; input.placeholder = T.timesHint;
+        input.addEventListener('input', () => { draft.times = input.value; });
+        const parts = [el('label', null, T.times), input];
+        if (note) parts.push(el('div', 'note', note));
+        const acts = el('div', 'acts');
+        acts.append(button('btn-primary', T.save, async () => {
+          const list = draft.times.split(/[,\s]+/).map((s) => s.trim()).filter(Boolean);
+          try { await jenny.call('set_schedule', { times: list }); }
+          catch (err) { note = said(err); draw(); return; }
+          editor.close(); load();
+        }));
+        parts.push(acts);
+        editor.replaceChildren(...parts);
+      }
+
+      draw();
+      editor.showModal();
+    }
+
+    function paint() {
+      app.replaceChildren(...(page === 'hits' ? hitsPage() : homePage()));
+      const tabsMap = { home: 'ti-eye', hits: 'ti-bell' };
+      tabs.replaceChildren(...Object.keys(tabsMap).map((key) => {
+        const b = button(key === page ? 'on' : '', null,
+          () => { page = key; paint(); window.scrollTo(0, 0); });
+        b.append(el('i', 'ti ' + tabsMap[key]), T.tabs[key]);
+        return b;
+      }));
+    }
+
+    window.addEventListener('popstate', () => { load(); });
+    window.addEventListener('jenny:data-changed', () => { if (!editor.open) load(); });
+    load();
+  </script>
+</body>
+</html>
