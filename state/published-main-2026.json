@@ -18,7 +18,7 @@
       "upTo": "1.1"
     }
   ],
-  "serial": 18,
+  "serial": 19,
   "sources": {
     "jenny.come-sto": {
       "2.3": {
@@ -38,6 +38,13 @@
       "2.3": {
         "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
         "path": "catalog/jenny.corso-tedesco",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      }
+    },
+    "jenny.lista-spesa": {
+      "1.0": {
+        "commit": "cb1f2f2b2ce0af98695959036dbb836198c4f439",
+        "path": "catalog/jenny.lista-spesa",
         "repo": "https://github.com/flagdizero/jenny-store"
       }
     },
@@ -104,6 +111,9 @@
       "2.1": "bc9f557c8cd89aafb12bdf1cb6e00b25cb3eebbc8534dd7b2b600b5268a88c3d",
       "2.2": "973b291cfe8c504a328bc8c78d2a36af93d1993e722b20015b729a2506464f12",
       "2.3": "6621b9b6dfbb7f3ea8b49b1a2262d2661b2773d529385e59d2a7cdf003ddef92"
+    },
+    "jenny.lista-spesa": {
+      "1.0": "dbdd5a016447bbc163f11b49c28b3a6119e4b263feea91bf2d524d3bafb458c0"
     },
     "jenny.note": {
       "1.0": "86f994dc75f2c96681dd22be386c6f8f391a17e985c4dd9dd01e53e744522566",

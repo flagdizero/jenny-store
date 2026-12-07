@@ -1398,6 +1398,203 @@
     },
     {
       "cover": {
+        "sha256": "674323dc8a27cfb28145d8207bbdd52130827d14690d1cc799b94b4378fea652",
+        "size": 2773,
+        "url": "c/674323dc8a27cfb28145d8207bbdd52130827d14690d1cc799b94b4378fea652.svg"
+      },
+      "hasCode": true,
+      "icon": {
+        "sha256": "e1be5234b0b3c08fe76ce77bb2ab1b6eb41ff49411f0cb3afa751c8f498d5992",
+        "size": 1439,
+        "url": "c/e1be5234b0b3c08fe76ce77bb2ab1b6eb41ff49411f0cb3afa751c8f498d5992.svg"
+      },
+      "id": "jenny.lista-spesa",
+      "kind": "app",
+      "meta": {
+        "description": {
+          "en": "Write what is missing and the list suggests what you usually buy: \"tom\" and \"Tomatoes\" is already there. At the shop you tap a row and it moves to the bought ones; at the end one button clears them. No duplicates. Jenny knows how to use it: tell her \"add milk to the shopping list\" and she does, and she can tell you what you usually buy.",
+          "it": "Scrivi cosa manca e la lista ti suggerisce le cose che compri di solito: «pom» e c'è già «Pomodori». Al negozio tocchi una riga e finisce tra i presi; alla fine li svuoti con un tasto. Niente doppioni. Jenny sa usarla: le dici «aggiungi il latte alla spesa» e lo fa, e sa dirti cosa compri di solito."
+        },
+        "format": 2,
+        "group": {
+          "en": "At home",
+          "it": "In casa"
+        },
+        "hosts": [],
+        "id": "jenny.lista-spesa",
+        "kind": "app",
+        "minJenny": 21,
+        "preview": [
+          {
+            "text": {
+              "en": "Put milk and two loaves on the list",
+              "it": "Metti in lista latte e due pagnotte"
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "Done: milk, bread (2). That makes 5 things.",
+              "it": "Fatto: latte, pane (2). Ora sono 5 cose."
+            },
+            "who": "jenny"
+          }
+        ],
+        "say": {
+          "en": "add milk to the shopping list",
+          "it": "aggiungi il latte alla spesa"
+        },
+        "summary": {
+          "en": "What to buy, ticked off as you shop. It remembers what you buy.",
+          "it": "Cosa comprare, da spuntare mentre fai la spesa. Si ricorda quello che compri."
+        },
+        "title": {
+          "en": "Shopping list",
+          "it": "Lista della spesa"
+        },
+        "version": "1.0"
+      },
+      "minJenny": 21,
+      "outline": {
+        "app": {
+          "components": [
+            {
+              "blocks": [
+                {
+                  "columns": {
+                    "qty": {
+                      "label": ""
+                    },
+                    "what": {
+                      "label": ""
+                    }
+                  },
+                  "kind": "table",
+                  "max": 4
+                }
+              ],
+              "collection": "items",
+              "id": "lista",
+              "meta": {
+                "count": true,
+                "label": {
+                  "en": "to buy",
+                  "it": "da comprare"
+                },
+                "where": {
+                  "done": false
+                }
+              },
+              "name": {
+                "en": "To buy",
+                "it": "Da comprare"
+              },
+              "where": {
+                "done": false
+              }
+            }
+          ],
+          "data": {
+            "items": {
+              "fields": {
+                "done": {
+                  "description": "True once it is in the trolley",
+                  "type": "boolean"
+                },
+                "qty": {
+                  "description": "How much, free text (e.g. 2 kg, 3)",
+                  "type": "string"
+                },
+                "what": {
+                  "description": "What to buy, in the user's words",
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "delete": "Remove one item from the list, only when the user asks",
+                "query": "Everything on the list, bought or not",
+                "update": "Tick an item as bought (done: true), untick it, or change its qty"
+              },
+              "required": [
+                "what",
+                "done"
+              ]
+            },
+            "known": {
+              "fields": {
+                "times": {
+                  "description": "How many times it went on the list",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "what": {
+                  "description": "A thing the user has put on the list at least once",
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "Everything the user has ever put on the list, with how many times: what they usually buy"
+              },
+              "required": [
+                "what",
+                "times"
+              ]
+            }
+          },
+          "description": "The household shopping list: what to buy, ticked off as you shop. Remembers everything ever added, to suggest it again",
+          "format": 3,
+          "functions": {
+            "add": {
+              "description": "Put one thing on the shopping list, in the user's words, and remember it for next time. Call it once per thing. Refuses a thing already on the list and not bought.",
+              "params": {
+                "qty": {
+                  "description": "How much, free text (e.g. 2 kg, 3), if the user said it",
+                  "type": "string"
+                },
+                "what": {
+                  "description": "What to buy, in the user's words, without the amount",
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "what"
+              ],
+              "writes": [
+                "items",
+                "known"
+              ]
+            },
+            "clear_bought": {
+              "description": "(screen) Take off the list everything already ticked as bought.",
+              "writes": [
+                "items"
+              ]
+            }
+          },
+          "icon": "ti-shopping-bag",
+          "name": {
+            "en": "Shopping list",
+            "it": "Lista della spesa"
+          }
+        },
+        "hasCode": true,
+        "lives": "general"
+      },
+      "sha256": "dbdd5a016447bbc163f11b49c28b3a6119e4b263feea91bf2d524d3bafb458c0",
+      "size": 8602,
+      "source": {
+        "commit": "cb1f2f2b2ce0af98695959036dbb836198c4f439",
+        "path": "catalog/jenny.lista-spesa",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
+      "url": "p/jenny.lista-spesa/1.0.jenny",
+      "version": "1.0"
+    },
+    {
+      "cover": {
         "sha256": "c218694e6be31ae159d6bc0e3ab6802fad832844a1dc9db2fa04520596ffccdc",
         "size": 2399,
         "url": "c/c218694e6be31ae159d6bc0e3ab6802fad832844a1dc9db2fa04520596ffccdc.svg"
@@ -2906,7 +3103,7 @@
       "version": "2.4"
     }
   ],
-  "published": "2026-12-07T14:53:17Z",
+  "published": "2026-12-07T16:40:02Z",
   "retired": [
     {
       "id": "jenny.colloquio",
@@ -2925,5 +3122,5 @@
       "upTo": "1.1"
     }
   ],
-  "serial": 18
+  "serial": 19
 }
