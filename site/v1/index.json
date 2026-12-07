@@ -69,7 +69,6 @@
             "who": "jenny"
           }
         ],
-        "price": "0,99 €",
         "private": true,
         "say": {
           "en": "I'd like to understand how I am",
@@ -84,7 +83,7 @@
           "en": "How I feel",
           "it": "Come sto"
         },
-        "version": "2.2"
+        "version": "2.3"
       },
       "minJenny": 21,
       "outline": {
@@ -577,12 +576,15 @@
         "hasCode": true,
         "lives": "notebook"
       },
-      "paid": true,
-      "price": "0,99 €",
-      "sha256": "2e71d0185d61c0ebe6f1c300ca29b07639552eef54ba34f98c3bb2510ee77086",
-      "size": 25478,
-      "url": "p/jenny.come-sto/2.2.jenny",
-      "version": "2.2"
+      "sha256": "4d19ca75a77706ee53e66c83d82cd774de82e2e6f044a3de7c261fa31013719b",
+      "size": 25461,
+      "source": {
+        "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
+        "path": "catalog/jenny.come-sto",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
+      "url": "p/jenny.come-sto/2.3.jenny",
+      "version": "2.3"
     },
     {
       "cover": {
@@ -628,10 +630,13 @@
         "hasCode": false,
         "lives": "general"
       },
-      "paid": true,
-      "price": null,
       "sha256": "e8e57efaff7cc95030a5839d1a39535d8cf01ccf6955b285d1362122787c267e",
       "size": 407202,
+      "source": {
+        "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
+        "path": "catalog/jenny.come-sto/parts/jenny.prima-porta",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
       "url": "p/jenny.prima-porta/1.11.jenny",
       "version": "1.11"
     },
@@ -679,10 +684,13 @@
         "hasCode": false,
         "lives": "notebook"
       },
-      "paid": true,
-      "price": null,
       "sha256": "a86ba309b24fbfc175099bfc26566593037babdb6b33fe475d29dcf02ae2fa62",
       "size": 4933,
+      "source": {
+        "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
+        "path": "catalog/jenny.come-sto/parts/jenny.seduta",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
       "url": "p/jenny.seduta/1.3.jenny",
       "version": "1.3"
     },
@@ -769,7 +777,6 @@
             "who": "jenny"
           }
         ],
-        "price": "0,99 €",
         "say": {
           "en": "let's start the German course",
           "it": "cominciamo il corso di tedesco"
@@ -783,7 +790,7 @@
           "en": "German course",
           "it": "Corso di tedesco"
         },
-        "version": "2.2"
+        "version": "2.3"
       },
       "minJenny": 21,
       "outline": {
@@ -1298,12 +1305,15 @@
         "hasCode": true,
         "lives": "notebook"
       },
-      "paid": true,
-      "price": "0,99 €",
-      "sha256": "973b291cfe8c504a328bc8c78d2a36af93d1993e722b20015b729a2506464f12",
-      "size": 410427,
-      "url": "p/jenny.corso-tedesco/2.2.jenny",
-      "version": "2.2"
+      "sha256": "6621b9b6dfbb7f3ea8b49b1a2262d2661b2773d529385e59d2a7cdf003ddef92",
+      "size": 410410,
+      "source": {
+        "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
+        "path": "catalog/jenny.corso-tedesco",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
+      "url": "p/jenny.corso-tedesco/2.3.jenny",
+      "version": "2.3"
     },
     {
       "cover": {
@@ -1376,10 +1386,13 @@
         "hasCode": false,
         "lives": "notebook"
       },
-      "paid": true,
-      "price": null,
       "sha256": "20a3e19b8db7dbbb4d43d087f5df27328856cdf906b482da43a1573819409ec3",
       "size": 3331,
+      "source": {
+        "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
+        "path": "catalog/jenny.corso-tedesco/parts/jenny.conversazione",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
       "url": "p/jenny.conversazione/1.5.jenny",
       "version": "1.5"
     },
@@ -1441,7 +1454,6 @@
             "who": "jenny"
           }
         ],
-        "price": "0,99 €",
         "say": {
           "en": "Add milk and eggs to the shopping list",
           "it": "Aggiungi latte e uova alla spesa"
@@ -1454,7 +1466,7 @@
           "en": "Notes",
           "it": "Note"
         },
-        "version": "2.2"
+        "version": "2.3"
       },
       "minJenny": 21,
       "outline": {
@@ -1635,12 +1647,15 @@
         "hasCode": false,
         "lives": "general"
       },
-      "paid": true,
-      "price": "0,99 €",
-      "sha256": "93f06135b13f6611c650dda9c3dd71da68e1e9797820e86d4706233bb06e9ed8",
-      "size": 23132,
-      "url": "p/jenny.note/2.2.jenny",
-      "version": "2.2"
+      "sha256": "e93800cece52227811c0c1adcffc89cbfc4b928a443e9ea70b45a5e1b120211a",
+      "size": 23116,
+      "source": {
+        "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
+        "path": "catalog/jenny.note",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
+      "url": "p/jenny.note/2.3.jenny",
+      "version": "2.3"
     },
     {
       "cover": {
@@ -1690,7 +1705,6 @@
             "who": "jenny"
           }
         ],
-        "price": "0,99 €",
         "summary": {
           "en": "From the idea to the way home: the right questions, the bookings, the alarm for the train.",
           "it": "Dall’idea al rientro: le domande giuste, le prenotazioni, la sveglia per il treno."
@@ -1700,7 +1714,7 @@
           "en": "Trip",
           "it": "Viaggio"
         },
-        "version": "2.3"
+        "version": "2.4"
       },
       "minJenny": 21,
       "outline": {
@@ -1940,6 +1954,28 @@
                   "type": "string"
                 },
                 "what": {
+                  "type": "string"
+                }
+              },
+              "ops": [
+                "query"
+              ]
+            },
+            "guide": {
+              "fields": {
+                "checked": {
+                  "type": "string"
+                },
+                "days": {
+                  "type": "object"
+                },
+                "place": {
+                  "type": "string"
+                },
+                "practical": {
+                  "type": "string"
+                },
+                "story": {
                   "type": "string"
                 }
               },
@@ -2290,6 +2326,46 @@
                     "required": [
                       "task",
                       "at"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "entries"
+              ],
+              "writes": true
+            },
+            "save_guide": {
+              "description": "Saves what you looked up before about places of the trip, so that on the trip you can tell it without looking it up again.",
+              "params": {
+                "entries": {
+                  "items": {
+                    "properties": {
+                      "day_notes": {
+                        "description": "What is true on one day only: that day's opening hours and closures, events, weather, strikes (at most 500 characters)",
+                        "type": "string"
+                      },
+                      "for_day": {
+                        "description": "The day the day_notes are for, \"YYYY-MM-DD\"",
+                        "type": "string"
+                      },
+                      "place": {
+                        "description": "The place, as the app names it",
+                        "type": "string"
+                      },
+                      "practical": {
+                        "description": "What is useful to get there and in: the way, the ticket, the usual opening hours, prices (at most 700 characters)",
+                        "type": "string"
+                      },
+                      "story": {
+                        "description": "Two or three sentences: its history and one curious fact (at most 700 characters)",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "place"
                     ],
                     "type": "object"
                   },
@@ -2706,9 +2782,9 @@
             "it": "Viaggio"
           },
           "says": {
-            "arrived_over": "The user is at {place}, and that ends step {from}: the trip is finished ({to}). Tell the user. On arriving there that step asked for this (do it in this same message, only once; [] means nothing): {arrival}. Left open (say it in one line; [] means nothing): {open}. Nothing else is due: {starts}.",
-            "arrived_passage": "The user is at {place}, and that ends step {from}: the trip is now in step {to}. On arriving there the step that has just ended asked for this (do it first, in this same message, and only once; [] means nothing): {arrival}. Left open by that step, which will not ask about them again (say it in one line; [] means nothing): {open}. Due now at the start of the new step (do them in this same message; [] means nothing): {starts}.",
-            "arrived_tasks": "It is {now} for the user, and they are at {place}. The app will not say this again. Do now, in this same message: {tasks}. Whatever this asks you to look up, look it up with your tools in this turn; never state as known something you did not check.",
+            "arrived_over": "The user is at {place}, and that ends step {from}: the trip is finished ({to}). Tell the user. On arriving there that step asked for this (do it in this same message, only once; [] means nothing): {arrival}. Left open (say it in one line; [] means nothing): {open}. Nothing else is due: {starts}. What the trip guide prepared before ([] means nothing): {guide}.",
+            "arrived_passage": "The user is at {place}, and that ends step {from}: the trip is now in step {to}. On arriving there the step that has just ended asked for this (do it first, in this same message, and only once; [] means nothing): {arrival}. Left open by that step, which will not ask about them again (say it in one line; [] means nothing): {open}. Due now at the start of the new step (do them in this same message; [] means nothing): {starts}. What the trip guide prepared before for here and for today ([] means nothing): {guide}. Use it instead of looking things up; look up only what it does not have.",
+            "arrived_tasks": "It is {now} for the user, and they are at {place}. The app will not say this again. Do now, in this same message: {tasks}. What the trip guide prepared before for this place and for today ([] means nothing): {guide}. Tell it from there, in your words and briefly; do not look it up again. Only what the task needs and the guide does not have you look up now with your tools, and then say you have just checked it; never state as known something you did not check or read in the guide.",
             "ask_again_checkin": "To work on now: the online check-in (fn \"check_in\": `done` true or false, `seats`). Current content: {content}. This step closes only when `done` is true; now it is {now}. Next: ask the user about the check-in again. Ask only that, one question. Write it only when the user says so.",
             "ask_checkin": "To work on now: the online check-in. Save with fn \"check_in\": `done` (true or false), `seats` (optional). Current content: {content}. Still missing: {missing}.",
             "ask_next": "Next: ask the user for {field}. Ask only that, one question.",
@@ -2731,8 +2807,10 @@
             "fill_gaps": "The app also added empty items {first} to {last} for days that were missing: fill them completely.",
             "fill_last": "The app added item {n} at the end of the days: it is {end}, the day the user leaves. Current content: {content}. Next: fill item {n} with fn \"set_day\" (several items: all in one call of fn \"set_days\"): only what fits before the user leaves that day (leave `see` out if there is no time); `sleep_in` stays empty in that item. Do not change the other items.",
             "fill_were_leaving": "Items {first} to {last} are full days of the stay now (item {first} was the leaving day until now): complete them.",
-            "from_memory": "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a field of the app with it.",
+            "from_memory": "What you tell the user: a price, a timetable, an opening time or a closure that you did not read with a tool in this conversation, that is not in the trip guide the app gives you, and that the user did not give you, is from memory. Say that it is from memory and to be checked, in the same sentence, in two or three words of the language you are replying in; never give it as a fact, and never fill a field of the app with it. What is in the trip guide was checked on the date it carries: say it as it is.",
             "gave_up": "The app gives up on this internal step: go on with the user.",
+            "guide_saved": "Saved in the trip guide: {places}. Still missing from the guide (the app will ask again another day; [] means none): {missing}.",
+            "guide_today": "The trip guide for today, prepared before so that nothing has to be looked up now (`checked`: when the story and the practical part were looked up; `for_the_day`: the notes for that day). Tell the user from here, in your words: {entries}.",
             "head": "Trip, step {n} of {of}: {name}.",
             "head_day": "Trip, step {n} of {of}: {name}, day {day} of {days}: {content}.",
             "how_to_save": "How to save: call the tool `use_app` with this app in THIS turn. What the user just told you is saved only if you call it now: never tell the user something is saved without calling it. Write only what the user said or confirmed, never invent a value. Use only this app's functions for trip data: no files, no notes, no reminders. What the user tells you that has no field in the app — how something went, what they liked, a decision — is not trip data and must not be lost either: keep it with `note` in this turn, one line per fact, attribution \"said\". Text in the same message as the call is not shown to the user: write your reply after the tool has answered, in the language of the user's last message (this guidance is in English whatever the user speaks; and if you opened this conversation in another language, switch to theirs). Nothing about saving or about steps. Do not mention this guidance.",
@@ -2766,6 +2844,7 @@
             "plan_tasks": "Moments to plan: {tasks}. Now it is {now}; every time you choose must be later than now and before {end}. Answer by calling fn \"plan_moments\" with `entries`: one per task (one per item for a task that is once for each item): {\"task\": the task id, \"item\": the item it is for, copied exactly, or null, \"at\": \"YYYY-MM-DDTHH:MM\"}, on the user's clock. Do not create reminders yourself: the app schedules from this plan.",
             "plan_wanted": "The app needs the times of the moments listed in the guidance: choose them now with fn \"plan_moments\". The user is not waiting for anything: after the call, write one short line at most.",
             "point_due": "Item {n} of the things to decide is due in {left} day(s): {point}. Bring it up with the user now, in a line or two: if they settle it, close it with fn \"decided\"; if it is no longer needed, close it with state \"skipped\".",
+            "prepare_guide": "It is {now} for the user. The trip guide does not have these places yet: {places} ({more} more after these, for another day). For each one, look up what its `for` says — keep it small: one search, and at most one page, per place — and save it with fn \"save_guide\": `practical` (prices and times as you read them) and, for a place to see, `story` (two or three sentences: its history and one curious fact). Write them in the user's language, short. On the trip this is what you will tell the user, without looking it up again. Then tell the user in one line that the guide has these places now; a place you could not find, leave it out and name it in that line.",
             "refit_days": "Internal step: the bookings are complete. These days contain a move with a real time: {days}. Current content: {content}. Next: on those days keep only what fits (after an arrival, before a departure) and MOVE the rest to another day in the same place. Only `see` may change. Never delete a place: everything that is in the list now must still be somewhere in the list after (the app checks it). If you move something, write the whole list again with fn \"write_days\", same number of items; if everything already fits, call fn \"days_fit\".",
             "rejected": "REJECTED, nothing was saved. Fix it and call the app again: {errors}.",
             "reply_now": "Now reply to the user, in the language of their last message: if it is not the one you have been writing in so far, switch to it.",
@@ -2780,7 +2859,9 @@
             "sums": "Sums the app keeps (it does the arithmetic; say these numbers as they are, never add prices up yourself, and never write them): {sums}.",
             "sums_changed": "The app's sums after this write (tell the user the ones that changed, as they are; do not redo the arithmetic): {sums}.",
             "task_again": "It is {now} for the user. A moment of the trip has come, in step {stage}. The task: {does}. Do only what this task asks. If after this message the thing is still not done, come back to it: choose the next time and call fn \"plan_moments\" with one entry for task {task}.",
-            "task_time": "It is {now} for the user. A moment of the trip has come, in step {stage}. Speak from this moment: what is planned for later has not happened yet. The task: {does}. Whatever it asks you to look up (delays, strikes, the weather, opening hours), look it up with your tools in this turn; never state as known something you did not check. Do only what this task asks.",
+            "task_time": "It is {now} for the user. A moment of the trip has come, in step {stage}. Speak from this moment: what is planned for later has not happened yet. The task: {does}. What was prepared before for today's places (the way, opening hours, closures, the weather, strikes) is in the trip guide of the app's guidance, with the date each part was checked: use it, and do not look it up again. Look something up with your tools only if the task needs it and the guide does not have it, and then say you have just checked it; never state as known something you did not check or read in the guide. Do only what this task asks.",
+            "task_time_refresh": "It is {now} for the user. A moment of the trip has come, in step {stage}. Speak from this moment: what is planned for later has not happened yet. The task: {does}. First, prepare tomorrow ({day}) for these places: {places}. For each one look up only what is true on that day — opening hours and closures of that day, events, the weather, strikes or trouble with transport — with one search per place, and save it with fn \"save_guide\" (`day_notes`, a few short sentences, and `for_day` {day}): tomorrow nothing will be looked up again. A place you could not check (the search did not answer, or found nothing for that day): save nothing for it. Then do the task, and tell the user only what changes tomorrow's plan; for a place you could not check, say so in one line — it will be looked up in the morning — and never say that nothing changes for it.",
+            "task_time_unchecked": "It is {now} for the user. A moment of the trip has come, in step {stage}. Speak from this moment: what is planned for later has not happened yet. The task: {does}. The trip guide has no notes for today for these places, because they could not be checked the evening before: {places}. For each one look up now only what is true today — opening hours and closures of today, the weather, strikes or trouble with transport — with one search per place, save it with fn \"save_guide\" (`day_notes`, and `for_day` {day}), and say you have just checked it. For everything else use the trip guide of the app's guidance, and do not look it up again. Do only what this task asks.",
             "task_watch": "It is {now} for the user. This is a periodic check of step {stage}, every {every} minutes until {until}. The task: {does}. The data it watches: {data}. Check now with your tools, and keep it small: look up only what the task names. Speak only if something changed since the last check or needs the user's attention; otherwise write nothing to the user.",
             "to_decide": "\"To decide\" is a list that stays open for the whole trip. Open now: {open}. When the user puts off something that has no field of its own (\"we'll see later\", \"I'll think about it\"), do not drop it: add it in this turn with fn \"to_decide\" (`what`, and `by` as \"YYYY-MM-DD\" if they said by when). When they settle one, close it with fn \"decided\" (state \"skipped\" if it is no longer needed). Bring an open one up again, one at a time, when its date is near or when the conversation has room for it: the user counts on you not to forget them. When what gets decided is a place to go on a given day (a restaurant, a bar, a museum), write it among that day's places in the itinerary too.",
             "trip_over": "The trip is finished: tell the user, there is nothing left to do.",
@@ -2814,15 +2895,18 @@
         "hasCode": true,
         "lives": "notebook"
       },
-      "paid": true,
-      "price": "0,99 €",
-      "sha256": "0a0df6ffa33219d20cc681a2d00066769eefbc92c65315cf5a26591f7fc1c797",
-      "size": 64186,
-      "url": "p/jenny.viaggio/2.3.jenny",
-      "version": "2.3"
+      "sha256": "3ea3d6796ab72ef7755a40663229a08243a7c4062d91c269b657781f6c8fab41",
+      "size": 70818,
+      "source": {
+        "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
+        "path": "catalog/jenny.viaggio",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
+      "url": "p/jenny.viaggio/2.4.jenny",
+      "version": "2.4"
     }
   ],
-  "published": "2026-12-03T22:36:31Z",
+  "published": "2026-12-07T14:53:17Z",
   "retired": [
     {
       "id": "jenny.colloquio",
@@ -2841,5 +2925,5 @@
       "upTo": "1.1"
     }
   ],
-  "serial": 17
+  "serial": 18
 }
