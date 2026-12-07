@@ -1,5 +1,6 @@
 # The shop window is site/: every push to main verifies it, and only then publishes it on
-# GitHub Pages (jenny-store.flagdizero.com). `bottega verify` checks the signature, that every
+# GitHub Pages (flagdizero.github.io/jenny-store; never a custom domain: Jenny does not
+# follow the redirect GitHub would add). `bottega verify` checks the signature, that every
 # file the index names is there, that each piece rebuilds byte for byte from the commit it
 # says it comes from, and that nothing published before was changed or removed.
 name: Verify and publish the shop

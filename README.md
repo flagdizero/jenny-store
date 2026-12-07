@@ -4,9 +4,9 @@ The shop of [Jenny](https://github.com/flagdizero/jenny-android-ai-agent), the A
 lives on your Android phone: the apps, skills and guided notebooks you can add from her shop.
 **Every piece is free and its code is here**, in [`catalog/`](catalog/).
 
-What Jenny downloads is [`site/v1/`](site/v1/), served at `jenny-store.flagdizero.com` by GitHub
-Pages. Its `index.json` is signed, and for each piece it names the commit and the folder it was
-built from. Before anything is published, GitHub rebuilds every piece from that commit and
+What Jenny downloads is [`site/v1/`](site/v1/), served by GitHub Pages at
+`flagdizero.github.io/jenny-store`. Its `index.json` is signed, and for each piece it names the
+commit and the folder it was built from. Before anything is published, GitHub rebuilds every piece from that commit and
 checks it is the same file, byte for byte ([the workflow](.github/workflows/shop.yml)). Check it
 yourself:
 
@@ -27,7 +27,7 @@ site/v1/          la vetrina: index.json firmato, p/<id>/<versione>.jenny, c/<sh
 tools/bottega/    la CLI (python -m tools.bottega …), con la copia del formato .jenny
 keys/             chiavi pubbliche; test.private.pem è la chiave di prova, in chiaro apposta
 state/            published-<chiave>.json: versioni pubblicate, da quale commit, ultimo serial
-server/           il server di prima, su hps: resta finché il dominio non passa a GitHub
+server/           il server di prima, su hps: resta finché i telefoni di prova non leggono GitHub
 ```
 
 **Per fare una Jenny App: [docs/jenny-app/README.md](docs/jenny-app/README.md).**

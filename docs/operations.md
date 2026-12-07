@@ -1,8 +1,9 @@
 # La bottega su hps
 
 > **Di passaggio.** Dal 07/12/2026 la vetrina sta nel repo (`site/`) e la serve GitHub Pages
-> ([github.md](github.md)). Questo server resta finché `jenny-store.flagdizero.com` non punta a
-> GitHub; poi si spegne, e questa pagina va via con `server/`.
+> ([github.md](github.md)). Jenny la legge da `flagdizero.github.io/jenny-store`. Questo server
+> resta finché i telefoni di prova di prima, che leggono ancora `jenny-store.flagdizero.com`,
+> non hanno la build nuova; poi si spegne, e questa pagina va via con `server/`.
 
 ## Primo avvio
 

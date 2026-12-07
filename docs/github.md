@@ -1,9 +1,13 @@
 # La bottega su GitHub
 
 Dal 07/12/2026 la vetrina è una cartella del repo, `site/`, servita da GitHub Pages su
-`jenny-store.flagdizero.com`. Il telefono non cambia niente: stesso indirizzo, stesse rotte
-(`/v1/index.json`, `/v1/index.json.sig`, `/v1/p/…`, `/v1/c/…`), stessa firma con le chiavi
-scritte nell'APK.
+`https://flagdizero.github.io/jenny-store/`. Jenny la legge da lì (`DEFAULT_SHOP_URL` in
+`jenny/store/remote.py`): stesse rotte di prima (`/v1/index.json`, `/v1/index.json.sig`,
+`/v1/p/…`, `/v1/c/…`), stessa firma con le chiavi scritte nell'APK.
+
+**Su Pages non si mette un dominio personalizzato.** Con un dominio, GitHub risponde agli
+indirizzi `github.io` con un redirect verso quello, e Jenny non segue i redirect
+(`follow_redirects=False`): la bottega smetterebbe di rispondere.
 
 ## Perché
 
@@ -43,34 +47,29 @@ più il giro della bottega.
 
 ## Il passaggio (una volta)
 
-Fatto nel repo: `site/v1/` contiene tutto quello che hps ha pubblicato (indice 17 compreso,
-controllato file per file contro `state/published-main-2026.json`), meno dieci file caricati e
-mai finiti in un indice. Resta da fare, nell'ordine:
+Fatto il 07/12/2026:
 
-1. **Il repo su GitHub.** Il repo pubblico parte da un solo commit, senza la storia di prima
-   (decisione del 07/12/2026): la storia completa resta privata su Forgejo, nel repo
-   `jenny-store` di prima, da archiviare. Crea `flagdizero/jenny-store` (pubblico) e fai il push
-   del ramo `public` come `main`; da lì GitHub è la casa del repo (la copia sul Mac punta a
-   GitHub, e su Forgejo resta l'archivio).
-2. **Pages.** *Settings → Pages → Source: GitHub Actions*.
-3. **Il primo indice con il codice.** L'indice 17 non dice ancora da quale commit viene ogni
-   pezzo, quindi la prima CI è rossa, ed è giusto. Firma l'indice 18 (`sign --key main-2026`),
-   committa e fai push: la CI ricostruisce tutto e pubblica. Fino al punto 5, carica lo stesso
-   indice anche su hps (`publish --url http://100.124.67.77:8201`): i telefoni sono ancora lì.
-4. **Prova Pages prima del dominio.** `https://flagdizero.github.io/jenny-store/v1/index.json`
-   deve dare l'indice 18, identico a quello di hps.
-5. **Il dominio.** *Settings → Pages → Custom domain*: `jenny-store.flagdizero.com`. Poi su
-   Cloudflare: togli il Public Hostname dal tunnel e metti un record `CNAME jenny-store →
-   flagdizero.github.io`, **solo DNS** (nuvola grigia), finché GitHub non ha emesso il
-   certificato; poi *Enforce HTTPS*. Controlla da fuori:
-   `curl -sI https://jenny-store.flagdizero.com/v1/index.json` deve dire `server: GitHub.com`.
-   Jenny non segue i redirect (`follow_redirects=False`): l'indirizzo deve rispondere da sé,
-   ed è per questo che il dominio resta quello di prima.
-6. **Spegni hps.** Quando il dominio risponde da GitHub, sul server:
-   `cd ~/docker-srv/jenny-store && docker compose down` (il volume `data` resta finché non
-   decidi di cancellarlo), e togli la voce da `hps-dashboard/sites.json`. Poi `server/`,
-   `docker-compose.yml`, `Dockerfile`, `publish` e `docs/operations.md` si possono togliere dal
-   repo.
+- `site/v1/` contiene tutto quello che hps ha pubblicato (indice 17 compreso, controllato file
+  per file contro `state/published-main-2026.json`), meno dieci file caricati e mai finiti in un
+  indice;
+- il repo pubblico `flagdizero/jenny-store` parte da un solo commit, senza la storia di prima:
+  la storia completa resta privata su Forgejo (il repo `jenny-store` di prima, da archiviare), e
+  da qui la casa del repo è GitHub;
+- Pages pubblica da GitHub Actions;
+- in Jenny l'indirizzo della bottega è quello di Pages (nessuna release aveva ancora la bottega).
+
+Resta da fare, nell'ordine:
+
+1. **Il primo indice con il codice.** L'indice 17 non dice da quale commit viene ogni pezzo,
+   quindi la prima CI è rossa, ed è giusto. Firma l'indice 18 (`firma jenny store`, o
+   `sign --key main-2026`, commit e push): la CI ricostruisce tutto e pubblica. Poi
+   `https://flagdizero.github.io/jenny-store/v1/index.json` deve dare l'indice 18.
+2. **Spegni hps** quando nessun telefono legge più `jenny-store.flagdizero.com`: sono solo le
+   build di prova di prima (il Titan fino alla sua build nuova; `firma` carica anche lì finché
+   hps risponde). Sul server `cd ~/docker-srv/jenny-store && docker compose down` (il volume
+   `data` resta finché non decidi di cancellarlo), togli la voce da `hps-dashboard/sites.json`
+   e il Public Hostname dal tunnel su Cloudflare. Poi `server/`, `docker-compose.yml`,
+   `Dockerfile`, `publish` e `docs/operations.md` si possono togliere dal repo.
 
 ## Se la CI è rossa
 

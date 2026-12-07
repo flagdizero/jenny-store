@@ -17,7 +17,7 @@ git add site state && git commit -m "Publish index N" && git push   # 4. GitHub 
 ```
 
 Il telefono vede il pezzo nuovo la prossima volta che apri la bottega (o al giro giornaliero).
-Finché `jenny-store.flagdizero.com` punta ancora a hps, dopo il push carica anche lì:
+Finché hps serve ancora i telefoni di prova di prima, dopo il push carica anche lì:
 `.venv/bin/python -m tools.bottega publish --url http://100.124.67.77:8201`.
 
 ---
@@ -229,7 +229,7 @@ GitHub la stessa verifica precede la pubblicazione: se è rossa, la vetrina rest
 **Verifica da fuori**, dopo qualche minuto (la cache di Pages tiene l'indice dieci minuti):
 
 ```bash
-curl -s "https://jenny-store.flagdizero.com/v1/index.json?v=$(date +%s)" | grep -o '"serial": [0-9]*'
+curl -s "https://flagdizero.github.io/jenny-store/v1/index.json?v=$(date +%s)" | grep -o '"serial": [0-9]*'
 ```
 
 ---

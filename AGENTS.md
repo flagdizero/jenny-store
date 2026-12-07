@@ -2,7 +2,7 @@
 
 Il repo della bottega di Jenny: i pezzi (`catalog/`), la CLI che li costruisce, controlla e firma
 (`tools/bottega/`), la vetrina che Jenny scarica (`site/`, servita da GitHub Pages) e il server
-di prima (`server/`, finché il dominio non passa a GitHub). **Pubblico** (open source,
+di prima (`server/`, finché i telefoni di prova non leggono GitHub). **Pubblico** (open source,
 AGPL-3.0): niente dati personali in nessun file. Ogni pezzo è gratis (dal 07/12/2026).
 
 ## Prima di fare un'app, una skill o un flusso

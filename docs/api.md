@@ -1,6 +1,6 @@
 # Contratto HTTP della bottega
 
-Base pubblica: `https://jenny-store.flagdizero.com/v1/`. Solo GET, niente cookie, niente
+Base pubblica: `https://flagdizero.github.io/jenny-store/v1/` (fino al 07/12/2026 `https://jenny-store.flagdizero.com/v1/`, il server di hps). Solo GET, niente cookie, niente
 identificativi del telefono. Sono file statici: dal 07/12/2026 la cartella `site/v1/` del repo,
 servita da GitHub Pages ([github.md](github.md)); prima, il server in `server/` su hps, che
 rispondeva alle stesse rotte.
