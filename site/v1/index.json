@@ -3101,9 +3101,552 @@
       },
       "url": "p/jenny.viaggio/2.4.jenny",
       "version": "2.4"
+    },
+    {
+      "cover": {
+        "sha256": "dabe043f6138690b4fff3fef594b3a305b301fd24113a9e963cdc4927f41f62e",
+        "size": 2196,
+        "url": "c/dabe043f6138690b4fff3fef594b3a305b301fd24113a9e963cdc4927f41f62e.svg"
+      },
+      "hasCode": true,
+      "icon": {
+        "sha256": "623ddf26bd470fbca2e1237f179fe3202bca65c33800c0cd28acdef5f8e0ad74",
+        "size": 1436,
+        "url": "c/623ddf26bd470fbca2e1237f179fe3202bca65c33800c0cd28acdef5f8e0ad74.svg"
+      },
+      "id": "jenny.visti-e-letti",
+      "kind": "app",
+      "meta": {
+        "description": {
+          "en": "A notebook is born for what you watch and read. Tell Jenny about a film, a series or a book and she writes it down: the title, your stars from 1 to 5 and your review, in your words. She loves talking them over, says what she thinks and never spoils an ending. The more you tell her, the better she knows your taste: every Friday at 18:00 she picks one title for you and tells you why. Change the day and time whenever you like, or turn it off. On the screen you can write and fix everything yourself: the diary, the list of what you want to see, the picks.",
+          "it": "Nasce un quaderno per quello che guardi e leggi. Racconti a Jenny un film, una serie o un libro e lei lo segna: il titolo, le tue stelline da 1 a 5 e la tua recensione, con le tue parole. Ne parla volentieri, dice la sua e non ti rovina i finali. Più le racconti, meglio conosce i tuoi gusti: ogni venerdì alle 18 ti consiglia un titolo solo, scelto per te, e ti dice perché. Giorno e ora li cambi quando vuoi, o lo spegni. Dallo schermo scrivi e correggi tutto anche da te: il diario, la lista di quel che vuoi vedere, i consigli."
+        },
+        "format": 2,
+        "group": {
+          "en": "Free time",
+          "it": "Tempo libero"
+        },
+        "hosts": [],
+        "id": "jenny.visti-e-letti",
+        "kind": "app",
+        "minJenny": 21,
+        "notebook": {
+          "en": "Watched-and-read",
+          "it": "Visti-e-letti"
+        },
+        "preview": [
+          {
+            "text": {
+              "en": "I finished Severance yesterday. What an ending.",
+              "it": "Ieri ho finito Severance. Che finale."
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "Right? Without saying too much: did you see it coming? And how many stars, 1 to 5?",
+              "it": "Vero? Senza dire troppo: te lo aspettavi? E quante stelline gli dai, da 1 a 5?"
+            },
+            "who": "jenny"
+          },
+          {
+            "text": {
+              "en": "5. I did not see it coming at all",
+              "it": "5. Non me l'aspettavo per niente"
+            },
+            "who": "user"
+          },
+          {
+            "text": {
+              "en": "Noted: Severance, five stars. On Friday I'll bring you something down that road.",
+              "it": "Segnato: Severance, cinque stelle. Venerdì ti porto qualcosa su quella strada."
+            },
+            "who": "jenny"
+          }
+        ],
+        "say": {
+          "en": "I watched a film I have to tell you about",
+          "it": "ho visto un film che devo raccontarti"
+        },
+        "summary": {
+          "en": "The diary of your films, series and books: Jenny talks them over with you and picks one for you every Friday.",
+          "it": "Il diario dei tuoi film, serie e libri: Jenny ne parla con te e ogni venerdì te ne consiglia uno."
+        },
+        "tileInk": "#ffffff",
+        "title": {
+          "en": "Watched and read",
+          "it": "Visti e letti"
+        },
+        "version": "1.0"
+      },
+      "minJenny": 21,
+      "outline": {
+        "app": {
+          "components": [
+            {
+              "blocks": [
+                {
+                  "columns": {
+                    "stars": {
+                      "label": ""
+                    },
+                    "title": {
+                      "label": ""
+                    }
+                  },
+                  "kind": "table",
+                  "max": 4
+                }
+              ],
+              "collection": "titles",
+              "id": "diario",
+              "meta": {
+                "count": true,
+                "label": {
+                  "en": "finished",
+                  "it": "finiti"
+                },
+                "where": {
+                  "status": "done"
+                }
+              },
+              "name": {
+                "en": "Watched and read",
+                "it": "Visti e letti"
+              },
+              "opens": "diario",
+              "where": {
+                "status": "done"
+              }
+            },
+            {
+              "blocks": [
+                {
+                  "field": "pick",
+                  "kind": "note",
+                  "lines": 3
+                }
+              ],
+              "id": "consiglio",
+              "name": {
+                "en": "The pick",
+                "it": "Il consiglio"
+              },
+              "opens": "consigli"
+            },
+            {
+              "blocks": [
+                {
+                  "columns": {
+                    "title": {
+                      "label": ""
+                    }
+                  },
+                  "kind": "table",
+                  "max": 4
+                }
+              ],
+              "collection": "titles",
+              "id": "lista",
+              "meta": {
+                "count": true,
+                "label": {
+                  "en": "on the list",
+                  "it": "in lista"
+                },
+                "where": {
+                  "status": "want"
+                }
+              },
+              "name": {
+                "en": "To watch and read",
+                "it": "Da vedere e leggere"
+              },
+              "opens": "lista",
+              "where": {
+                "status": "want"
+              }
+            }
+          ],
+          "conducts": true,
+          "data": {
+            "card": {
+              "fields": {
+                "stage": {
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "(screen) The card of the notebook: the step, the taste, the weekly pick."
+              }
+            },
+            "picks": {
+              "fields": {
+                "answer": {
+                  "description": "Empty until the user answers",
+                  "enum": [
+                    "",
+                    "yes",
+                    "seen",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "by": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "film",
+                    "series",
+                    "book"
+                  ],
+                  "type": "string"
+                },
+                "on": {
+                  "description": "The day of the pick, YYYY-MM-DD",
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "why": {
+                  "description": "Why it is for them, as you told them",
+                  "type": "string"
+                }
+              },
+              "ops": {
+                "query": "Every title you picked for the user, with their answer, oldest first"
+              }
+            },
+            "titles": {
+              "fields": {
+                "by": {
+                  "description": "Director, author or creator",
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "film",
+                    "series",
+                    "book"
+                  ],
+                  "type": "string"
+                },
+                "rating": {
+                  "description": "The user's stars, 1 to 5",
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "review": {
+                  "description": "What the user said about it, in their words",
+                  "type": "string"
+                },
+                "stars": {
+                  "description": "The stars as the board shows them, written by the app",
+                  "type": "string"
+                },
+                "status": {
+                  "description": "want: on the list; going: started; done: finished; dropped: given up",
+                  "enum": [
+                    "want",
+                    "going",
+                    "done",
+                    "dropped"
+                  ],
+                  "type": "string"
+                },
+                "title": {
+                  "description": "The title, as the user calls it",
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "when": {
+                  "description": "The day they finished or dropped it, YYYY-MM-DD",
+                  "type": "string"
+                },
+                "year": {
+                  "type": "integer"
+                }
+              },
+              "ops": {
+                "delete": "Take a title off the shelf, only when the user asks",
+                "query": "The shelf: every title with its status, mark and review, oldest first. Filter by `kind` or `status`"
+              },
+              "required": [
+                "title",
+                "kind",
+                "status"
+              ]
+            }
+          },
+          "description": "Runs the notebook of the user's films, series and books: keeps every title with their mark and their review, holds what you learn of their taste, and once a week has you pick one title for them.",
+          "format": 3,
+          "functions": {
+            "go_to": {
+              "description": "The notebook's path sheet calls it when the user picks a step. Not for you to call.",
+              "params": {
+                "copy": {
+                  "type": "string"
+                },
+                "phase": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "phase"
+              ],
+              "writes": [
+                "card"
+              ]
+            },
+            "log": {
+              "description": "Writes a title on the shelf, or changes the one already there (same title and kind): what the user finished, dropped, started or wants to watch or read. Pass only what the user said. With a mark or a review and no `status`, the title counts as finished.",
+              "params": {
+                "by": {
+                  "description": "Director, author or creator: fill it yourself when you are sure, the user does not have to say it",
+                  "maxLength": 120,
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "film",
+                    "series",
+                    "book"
+                  ],
+                  "type": "string"
+                },
+                "rating": {
+                  "description": "The user's stars from 1 to 5, only if they gave them. A mark on another scale (7/10) is not theirs to convert: ask for the stars",
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "record": {
+                  "description": "(screen) The id of the title being edited",
+                  "type": "string"
+                },
+                "review": {
+                  "description": "What the user said about it, in their words and their language: never yours",
+                  "maxLength": 4000,
+                  "type": "string"
+                },
+                "status": {
+                  "description": "want: on the list; going: started; done: finished; dropped: given up",
+                  "enum": [
+                    "want",
+                    "going",
+                    "done",
+                    "dropped"
+                  ],
+                  "type": "string"
+                },
+                "title": {
+                  "description": "The title, as the user calls it",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "when": {
+                  "description": "The day they finished or dropped it, YYYY-MM-DD, if it was not today",
+                  "type": "string"
+                },
+                "year": {
+                  "description": "Year it came out, if you are sure",
+                  "maximum": 2200,
+                  "minimum": 1000,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "title",
+                "kind"
+              ],
+              "writes": [
+                "titles",
+                "picks"
+              ]
+            },
+            "pick_answer": {
+              "description": "Records what the user said about your latest pick: `yes` puts it on their list, `seen` means they already know it, `no` that it is not for them.",
+              "params": {
+                "answer": {
+                  "enum": [
+                    "yes",
+                    "seen",
+                    "no"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer"
+              ],
+              "writes": [
+                "picks",
+                "titles"
+              ]
+            },
+            "refresh": {
+              "description": "Counts the shelf again after a change.",
+              "on": [
+                "write"
+              ]
+            },
+            "set_prefs": {
+              "description": "Saves what you understood of the user's taste, and whether and when they want the weekly pick. Pass only the fields that change.",
+              "params": {
+                "day": {
+                  "description": "The day of the weekly pick (default friday)",
+                  "enum": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday",
+                    "sunday"
+                  ],
+                  "type": "string"
+                },
+                "taste": {
+                  "description": "Their taste in a few lines, for you: what they love, what they cannot stand, which kinds they follow. Write the whole text again",
+                  "maxLength": 1200,
+                  "type": "string"
+                },
+                "time": {
+                  "description": "Its time, HH:MM (default 18:00)",
+                  "type": "string"
+                },
+                "weekly": {
+                  "description": "Whether they want one title picked for them every week",
+                  "type": "boolean"
+                }
+              },
+              "writes": [
+                "card"
+              ]
+            },
+            "start": {
+              "description": "The app was just placed on the notebook.",
+              "on": [
+                "start"
+              ]
+            },
+            "suggest": {
+              "description": "Records the one title you pick for the user, before you tell them. Refuses a title they have finished or dropped, or one you already picked: then choose another.",
+              "params": {
+                "by": {
+                  "description": "Director, author or creator",
+                  "maxLength": 120,
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "film",
+                    "series",
+                    "book"
+                  ],
+                  "type": "string"
+                },
+                "title": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "why": {
+                  "description": "Why it is for them, in the user's language, in a line or two",
+                  "maxLength": 600,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "kind",
+                "why"
+              ],
+              "writes": [
+                "picks"
+              ]
+            },
+            "update": {
+              "description": "A new version was installed.",
+              "on": [
+                "update"
+              ]
+            },
+            "wake": {
+              "description": "The time of the weekly pick.",
+              "on": [
+                "wake"
+              ]
+            },
+            "where_are_we": {
+              "description": "Says again which step the notebook is in and what to do now."
+            }
+          },
+          "icon": "ti-movie",
+          "lives": "notebook",
+          "name": {
+            "en": "Watched and read",
+            "it": "Visti e letti"
+          },
+          "says": {
+            "answered_no": "Noted: it will not be picked again. If they say why, write `taste` again with fn \"set_prefs\".",
+            "answered_seen": "Noted: they already know it. Ask how it was and write it with fn \"log\", with their mark.",
+            "answered_yes": "It is on their list now. When they have watched or read it, ask how it was.",
+            "ask_mark": "There is no mark on it yet: ask once how many stars, from 1 to 5, and save it with fn \"log\". If they would rather not give one, leave it.",
+            "crossed": "That closed the step: the diary is open.",
+            "diary": "The diary is open: talk about what they watch and read, and write it down. When you learn something new about what they like, write `taste` again with fn \"set_prefs\". When they ask what to watch or read, choose one title for them and record it with fn \"suggest\" before you tell them.",
+            "hello": "This notebook has just been set up as the user's diary of films, series and books, with you as the friend they talk them over with. Greet them in one or two lines and ask for a film, a series or a book they loved lately.",
+            "logged": "On the shelf: {what}.",
+            "moved_by_hand": "The user moved the notebook by hand to the step {to}: say it in one line, and go on from what that step needs.",
+            "offer_weekly": "They have not been asked about the weekly pick yet: when it fits, offer it once (one title chosen for them every Friday at 18:00, or another day and time) and save the answer with fn \"set_prefs\", field `weekly`.",
+            "open_pick": "Your pick still waiting for an answer: {pick}. When they answer, record it with fn \"pick_answer\".",
+            "pick_time": "It is the time of the weekly pick. Choose ONE title for the user, a film, a series or a book, that they have not seen or read. They loved: {loved}. They did not like: {disliked}. Already on their list: {wanted}. Already picked, never again: {picked}. Their taste, as you wrote it: {taste}. It can be one from their list if this is its week, otherwise something they do not know yet. First record it with fn \"suggest\": it refuses a title they already know, and then you choose another. Then tell them in three or four lines: the title, who made it, and why it is for them, tied to something they loved. Nothing past the premise. Ask whether they are in.",
+            "picked": "Recorded as your pick. Tell them now, if you have not: the title, who made it, why it is for them. When they answer, fn \"pick_answer\": `yes` puts it on their list, `seen` if they already know it, `no` if it is not for them.",
+            "rules": "This notebook is where the user keeps what they watch and read, and you are the friend they talk it over with. - Talk like a friend who loves films, series and books: have opinions, say what you think and why, disagree kindly when you do, ask what struck them. Short answers and one question at a time: never a lecture, never facts nobody asked for. - No spoilers: unless a title is `done` on their shelf, give away nothing past its premise. - When they say they finished, dropped, started or want something, write it with fn \"log\" in the same turn: `review` is what they said about it, in their words, never yours. Never guess a mark. - Before you say whether they have seen or read something, look at the shelf (`titles.query`), not at your memory. - The app itself opens the weekly pick at its time: add no reminder for it.",
+            "saved": "Saved.",
+            "shelf": "On the shelf: {done} finished or dropped, {want} on the list or started. The latest: {latest}. Their taste, as you wrote it: {taste}. Weekly pick: {weekly}.",
+            "tastes": "First get to know their taste, as a chat and not a form: ask for a few titles they loved and one they could not stand, one question at a time, and write each with fn \"log\". After three or four titles, write what you understood with fn \"set_prefs\", field `taste`, and offer the weekly pick: one title chosen for them every Friday at 18:00, or another day and time if they prefer. Save their answer with fn \"set_prefs\": `weekly` true or false, and `day` and `time` only if they asked for others. Saving `weekly` closes this step.",
+            "weekly_set": "Weekly pick: {weekly}. Tell them when it comes; the app opens it by itself."
+          },
+          "state": {
+            "fields": {
+              "done": {
+                "label": "Titles finished or dropped",
+                "min": 0,
+                "type": "number"
+              },
+              "pick": {
+                "label": "The pick waiting for an answer, or when the next one comes",
+                "type": "text"
+              },
+              "want": {
+                "label": "Titles on the list or started",
+                "min": 0,
+                "type": "number"
+              }
+            }
+          }
+        },
+        "hasCode": true,
+        "lives": "notebook"
+      },
+      "sha256": "bf1395f73e95201aeb5e700b91827f1c3ebdfb2e7eac44ece7bf899301fa586e",
+      "size": 20662,
+      "source": {
+        "commit": "5f92d8e9cd3d5d5d05b73531ef58752513c11c87",
+        "path": "catalog/jenny.visti-e-letti",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      },
+      "url": "p/jenny.visti-e-letti/1.0.jenny",
+      "version": "1.0"
     }
   ],
-  "published": "2026-12-07T16:40:02Z",
+  "published": "2026-12-07T17:23:09Z",
   "retired": [
     {
       "id": "jenny.colloquio",
@@ -3122,5 +3665,5 @@
       "upTo": "1.1"
     }
   ],
-  "serial": 19
+  "serial": 20
 }

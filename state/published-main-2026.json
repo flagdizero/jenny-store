@@ -18,7 +18,7 @@
       "upTo": "1.1"
     }
   ],
-  "serial": 19,
+  "serial": 20,
   "sources": {
     "jenny.come-sto": {
       "2.3": {
@@ -73,6 +73,13 @@
       "2.4": {
         "commit": "f55bfd65e7613aa0b4039e062741aa405ba23c10",
         "path": "catalog/jenny.viaggio",
+        "repo": "https://github.com/flagdizero/jenny-store"
+      }
+    },
+    "jenny.visti-e-letti": {
+      "1.0": {
+        "commit": "5f92d8e9cd3d5d5d05b73531ef58752513c11c87",
+        "path": "catalog/jenny.visti-e-letti",
         "repo": "https://github.com/flagdizero/jenny-store"
       }
     }
@@ -153,6 +160,9 @@
       "2.2": "fa0a634a8e321ea65e8aab8fd4f03a1f7d164d1afec99d8fedc8753c4d2fa43b",
       "2.3": "0a0df6ffa33219d20cc681a2d00066769eefbc92c65315cf5a26591f7fc1c797",
       "2.4": "3ea3d6796ab72ef7755a40663229a08243a7c4062d91c269b657781f6c8fab41"
+    },
+    "jenny.visti-e-letti": {
+      "1.0": "bf1395f73e95201aeb5e700b91827f1c3ebdfb2e7eac44ece7bf899301fa586e"
     }
   }
 }
